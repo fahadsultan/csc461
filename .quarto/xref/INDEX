@@ -1,0 +1,38 @@
+{
+  "index.qmd": {
+    "index.html": "ad947ea6"
+  },
+  "about.qmd": {
+    "about.html": "f2edcd09"
+  },
+  "regularlanguages.md": {
+    "regularlanguages.html": "f818fbad"
+  },
+  "automata.md": {
+    "automata.html": "c4521dab"
+  },
+  "intro.md": {
+    "intro.html": "f82f172d"
+  },
+  "contextfree.md": {
+    "contextfree.html": "b455eefa"
+  },
+  "computabilitytheory.md": {
+    "computabilitytheory.html": "1db637ce"
+  },
+  "churchturing.md": {
+    "churchturing.html": "d2975c1c"
+  },
+  "reducability.md": {
+    "reducability.html": "ee0462cb"
+  },
+  "decidability.md": {
+    "decidability.html": "3dc938af"
+  },
+  "complexitytheory.md": {
+    "complexitytheory.html": "1570a167"
+  },
+  "intractability.md": {
+    "intractability.html": "10fccd7a"
+  }
+}

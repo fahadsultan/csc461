@@ -1,0 +1,52 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  favicon: favicon.png
+  title: ""
+  navbar:
+    logo: logo.png
+    background: dark
+    left:
+      - href: index.qmd
+        text: Home
+      - about.qmd
+  sidebar:
+    - id: test
+      title: "Test"
+      background: dark
+      collapse-level: 2
+      contents:
+        - about.qmd
+        - intro.md
+        - section: 
+          href: automata.md
+          contents: 
+          - regularlanguages.md
+          - contextfree.md
+        - section: 
+          href: computabilitytheory.md
+          contents: 
+          - churchturing.md
+          - decidability.md
+          - reducability.md
+        - section: 
+          href: complexitytheory.md
+          contents: 
+          - intractability.md
+format:
+  html:
+    theme:
+      - darkly
+      - custom.scss
+    css: styles.css
+    toc: true
+    # monobackgroundcolor: "#CCCCFF"
+    monobackgroundcolor: "black"
+    highlight-style: monokai #atom-one, github, dracula, monokai
+    anchor-sections: true
+    smooth-scroll: true
+    # number-sections: true
+
+
