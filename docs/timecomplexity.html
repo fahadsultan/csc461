@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.56">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Time Complexity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./logo.png" alt="" class="navbar-logo">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-syllabus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Syllabus</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-syllabus">    
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./timecomplexity.html">Time Complexity</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dfa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finite Automata</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nondeterminism.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nondeterminism</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regularexpressions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Regular Expressions</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nonregular.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonregular Languages</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contextfreegrammar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Context-Free Grammars</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pushdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pushdown Automata</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contextfreelanguages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Properties and Applications of Context-Free Languages</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./turingmachines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Turing Machines</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./universalturing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Variants and Universal Turing Machines</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./decidable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Decidable Problems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./undecidability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Undecidability</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./undecidableproblems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reducibility and More Undecidable Problems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./timecomplexity.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Time Complexity</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-next-question-how-efficiently-can-we-compute" id="toc-the-next-question-how-efficiently-can-we-compute" class="nav-link active" data-scroll-target="#the-next-question-how-efficiently-can-we-compute"><span class="header-section-number">1</span> The next question: how efficiently can we compute?</a>
+  <ul class="collapse">
+  <li><a href="#tractable-and-intractable-problems" id="toc-tractable-and-intractable-problems" class="nav-link" data-scroll-target="#tractable-and-intractable-problems"><span class="header-section-number">1.1</span> Tractable and intractable problems</a></li>
+  </ul></li>
+  <li><a href="#describing-growth-with-asymptotic-notation" id="toc-describing-growth-with-asymptotic-notation" class="nav-link" data-scroll-target="#describing-growth-with-asymptotic-notation"><span class="header-section-number">2</span> Describing growth with asymptotic notation</a>
+  <ul class="collapse">
+  <li><a href="#big-o-notation" id="toc-big-o-notation" class="nav-link" data-scroll-target="#big-o-notation"><span class="header-section-number">2.1</span> Big-O notation</a></li>
+  <li><a href="#the-input-size-issue" id="toc-the-input-size-issue" class="nav-link" data-scroll-target="#the-input-size-issue"><span class="header-section-number">2.2</span> The input-size issue</a></li>
+  <li><a href="#algorithms-versus-problems" id="toc-algorithms-versus-problems" class="nav-link" data-scroll-target="#algorithms-versus-problems"><span class="header-section-number">2.3</span> Algorithms versus problems</a></li>
+  </ul></li>
+  <li><a href="#measuring-time-on-turing-machines" id="toc-measuring-time-on-turing-machines" class="nav-link" data-scroll-target="#measuring-time-on-turing-machines"><span class="header-section-number">3</span> Measuring time on Turing machines</a>
+  <ul class="collapse">
+  <li><a href="#do-machine-details-matter" id="toc-do-machine-details-matter" class="nav-link" data-scroll-target="#do-machine-details-matter"><span class="header-section-number">3.1</span> Do machine details matter?</a></li>
+  </ul></li>
+  <li><a href="#the-class-p" id="toc-the-class-p" class="nav-link" data-scroll-target="#the-class-p"><span class="header-section-number">4</span> The class P</a></li>
+  <li><a href="#nondeterminism-and-the-class-np" id="toc-nondeterminism-and-the-class-np" class="nav-link" data-scroll-target="#nondeterminism-and-the-class-np"><span class="header-section-number">5</span> Nondeterminism and the class NP</a>
+  <ul class="collapse">
+  <li><a href="#examples-of-certificates" id="toc-examples-of-certificates" class="nav-link" data-scroll-target="#examples-of-certificates"><span class="header-section-number">5.1</span> Examples of certificates</a></li>
+  <li><a href="#what-about-no-instances" id="toc-what-about-no-instances" class="nav-link" data-scroll-target="#what-about-no-instances"><span class="header-section-number">5.2</span> What about no-instances?</a></li>
+  </ul></li>
+  <li><a href="#two-puzzle-examples" id="toc-two-puzzle-examples" class="nav-link" data-scroll-target="#two-puzzle-examples"><span class="header-section-number">6</span> Two puzzle examples</a>
+  <ul class="collapse">
+  <li><a href="#the-smiley-puzzle" id="toc-the-smiley-puzzle" class="nav-link" data-scroll-target="#the-smiley-puzzle"><span class="header-section-number">6.1</span> The Smiley Puzzle</a></li>
+  <li><a href="#the-pegboard-puzzle" id="toc-the-pegboard-puzzle" class="nav-link" data-scroll-target="#the-pegboard-puzzle"><span class="header-section-number">6.2</span> The pegboard puzzle</a>
+  <ul class="collapse">
+  <li><a href="#decision-versus-search" id="toc-decision-versus-search" class="nav-link" data-scroll-target="#decision-versus-search"><span class="header-section-number">6.2.1</span> Decision versus search</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#bounds-must-be-interpreted-carefully" id="toc-bounds-must-be-interpreted-carefully" class="nav-link" data-scroll-target="#bounds-must-be-interpreted-carefully"><span class="header-section-number">7</span> Bounds must be interpreted carefully</a></li>
+  <li><a href="#boolean-satisfiability" id="toc-boolean-satisfiability" class="nav-link" data-scroll-target="#boolean-satisfiability"><span class="header-section-number">8</span> Boolean satisfiability</a></li>
+  <li><a href="#polynomial-time-reductions" id="toc-polynomial-time-reductions" class="nav-link" data-scroll-target="#polynomial-time-reductions"><span class="header-section-number">9</span> Polynomial-time reductions</a></li>
+  <li><a href="#np-hardness-and-np-completeness" id="toc-np-hardness-and-np-completeness" class="nav-link" data-scroll-target="#np-hardness-and-np-completeness"><span class="header-section-number">10</span> NP-hardness and NP-completeness</a></li>
+  <li><a href="#example-reduction-3sat-to-clique" id="toc-example-reduction-3sat-to-clique" class="nav-link" data-scroll-target="#example-reduction-3sat-to-clique"><span class="header-section-number">11</span> Example reduction: 3SAT to Clique</a>
+  <ul class="collapse">
+  <li><a href="#why-the-reduction-works" id="toc-why-the-reduction-works" class="nav-link" data-scroll-target="#why-the-reduction-works"><span class="header-section-number">11.1</span> Why the reduction works</a></li>
+  </ul></li>
+  <li><a href="#the-p-versus-np-question" id="toc-the-p-versus-np-question" class="nav-link" data-scroll-target="#the-p-versus-np-question"><span class="header-section-number">12</span> The P versus NP question</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">13</span> Chapter summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Time Complexity</h1>
+<p class="subtitle lead">From efficient algorithms to NP-completeness</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-next-question-how-efficiently-can-we-compute" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> The next question: how efficiently can we compute?</h1>
+<p>Computability theory asks whether a problem can be solved by any algorithm at all. Complexity theory asks a more practical question:</p>
+<blockquote class="blockquote">
+<p>If a problem is computable, how many resources are required to solve it?</p>
+</blockquote>
+<p>The resource studied in this chapter is primarily <strong>time</strong>, measured as a function of the size of the input. This leads to some of the central questions in computer science:</p>
+<ul>
+<li>Which problems have efficient algorithms?</li>
+<li>Which problems appear to require enormous amounts of time?</li>
+<li>How can we compare problems even before we know their best algorithms?</li>
+<li>If a proposed solution is easy to check, must it also be easy to find?</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section7chapter7/originals/image1.png" class="img-fluid figure-img" style="width:45.0%" alt="Homer Simpson surrounded by P versus NP notation"></p>
+<figcaption>Homer contemplates P versus NP</figcaption>
+</figure>
+</div>
+<p>The last question is the famous <strong>P versus NP problem</strong>. It remains open.</p>
+<section id="tractable-and-intractable-problems" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="tractable-and-intractable-problems"><span class="header-section-number">1.1</span> Tractable and intractable problems</h2>
+<p>Informally, a problem is called <strong>tractable</strong> when it can be solved with a feasible amount of computation and <strong>intractable</strong> when known algorithms require resources that grow too quickly. In classical complexity theory, polynomial-time computation is used as the mathematical dividing line:</p>
+<ul>
+<li>Polynomial growth: <span class="math inline">\(n\)</span>, <span class="math inline">\(n^2\)</span>, <span class="math inline">\(n^3\)</span>, and more generally <span class="math inline">\(n^k\)</span> for a fixed constant <span class="math inline">\(k\)</span>.</li>
+<li>Exponential growth: <span class="math inline">\(2^n\)</span>, <span class="math inline">\(3^n\)</span>, <span class="math inline">\(n!\)</span>, and similar functions.</li>
+</ul>
+<p>This is a theoretical convention, not a promise about actual running time. An <span class="math inline">\(n^{100}\)</span> algorithm is polynomial but impractical, while an exponential algorithm may work well on small inputs. Nevertheless, polynomial time is robust across reasonable machine models and generally scales much better.</p>
+<p>The <a href="https://complexityzoo.net/Complexity_Zoo">Complexity Zoo</a> catalogs the many complexity classes that arise when we vary the available resources and computational model.</p>
+</section>
+</section>
+<section id="describing-growth-with-asymptotic-notation" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Describing growth with asymptotic notation</h1>
+<p>Asymptotic analysis focuses on how resource use grows for large inputs. It ignores constant factors and lower-order terms so that algorithms can be compared independently of a particular processor or programming language.</p>
+<section id="big-o-notation" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="big-o-notation"><span class="header-section-number">2.1</span> Big-O notation</h2>
+<p>Let <span class="math inline">\(f,g:\mathbb{N}\to\mathbb{R}_{\ge 0}\)</span>. We say</p>
+<p><span class="math display">\[
+f \in O(g)
+\]</span></p>
+<p>if there are constants <span class="math inline">\(c&gt;0\)</span> and <span class="math inline">\(n_0\)</span> such that</p>
+<p><span class="math display">\[
+0 \le f(n) \le c\,g(n) \qquad \text{for every } n\ge n_0.
+\]</span></p>
+<p>Thus Big-O gives an asymptotic <strong>upper bound</strong>. For example,</p>
+<p><span class="math display">\[
+12n^2+n \in O(n^3),
+\]</span></p>
+<p>although the tighter statement is <span class="math inline">\(12n^2+n\in\Theta(n^2)\)</span>.</p>
+<p>Related notation includes:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Notation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(O(g)\)</span></td>
+<td>asymptotic upper bound</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\Omega(g)\)</span></td>
+<td>asymptotic lower bound</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\Theta(g)\)</span></td>
+<td>matching upper and lower bounds</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(o(g)\)</span></td>
+<td>strict asymptotic upper bound</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-input-size-issue" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="the-input-size-issue"><span class="header-section-number">2.2</span> The input-size issue</h2>
+<p>Suppose an algorithm adds the integers from <span class="math inline">\(1\)</span> through <span class="math inline">\(m\)</span> using a loop. It executes <span class="math inline">\(O(m)\)</span> iterations. But complexity is measured in terms of the <strong>length of the encoded input</strong>, not necessarily its numeric value.</p>
+<p>If <span class="math inline">\(m\)</span> is written in binary, its encoding has</p>
+<p><span class="math display">\[
+n=\lceil\log_2(m+1)\rceil
+\]</span></p>
+<p>bits. Therefore <span class="math inline">\(m\)</span> can be as large as approximately <span class="math inline">\(2^n\)</span>, and the loop takes <span class="math inline">\(O(2^n)\)</span> time as a function of input length. This distinction is crucial: an algorithm that is linear in a number’s value can be exponential in the number of bits used to represent it.</p>
+</section>
+<section id="algorithms-versus-problems" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="algorithms-versus-problems"><span class="header-section-number">2.3</span> Algorithms versus problems</h2>
+<p>An algorithm has a running-time bound. A problem’s time complexity refers to the best possible algorithm for that problem under the chosen model.</p>
+<p>For example, a particular sorting algorithm may take <span class="math inline">\(O(n^2)\)</span> time, but comparison sorting can be done in <span class="math inline">\(O(n\log n)\)</span> time and also has an <span class="math inline">\(\Omega(n\log n)\)</span> lower bound. Algorithms such as radix sort can do better only by exploiting additional assumptions about how keys are represented.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section7chapter7/originals/image10.jpg" class="img-fluid figure-img" style="width:75.0%" alt="Table comparing approximate running times for common complexity functions"></p>
+<figcaption>Approximate growth of common running-time functions</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="measuring-time-on-turing-machines" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Measuring time on Turing machines</h1>
+<p>For a deterministic Turing machine <span class="math inline">\(M\)</span>, the running time <span class="math inline">\(t_M(n)\)</span> is the maximum number of steps that <span class="math inline">\(M\)</span> takes on any input of length <span class="math inline">\(n\)</span>. We normally require a decider to halt on every input.</p>
+<p>For a function <span class="math inline">\(t:\mathbb{N}\to\mathbb{N}\)</span>, define</p>
+<p><span class="math display">\[
+\operatorname{TIME}(t(n))
+=
+\{L \mid L \text{ is decided by a deterministic TM in } O(t(n)) \text{ time}\}.
+\]</span></p>
+<section id="do-machine-details-matter" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="do-machine-details-matter"><span class="header-section-number">3.1</span> Do machine details matter?</h2>
+<p>Reasonable variants of the Turing-machine model may change running time, but usually only polynomially:</p>
+<ul>
+<li>A multitape Turing machine running in time <span class="math inline">\(t(n)\)</span> can be simulated by a standard single-tape machine in <span class="math inline">\(O(t(n)^2)\)</span> time.</li>
+<li>A nondeterministic Turing machine running in time <span class="math inline">\(t(n)\)</span> can be simulated deterministically by exploring its computation tree in <span class="math inline">\(2^{O(t(n))}\)</span> time.</li>
+</ul>
+<p>The first result helps explain why polynomial time is regarded as machine-independent. The second reveals a potentially exponential gap between deterministic and nondeterministic computation.</p>
+</section>
+</section>
+<section id="the-class-p" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> The class P</h1>
+<p>The class <span class="math inline">\(P\)</span> contains the languages decidable in polynomial time by a deterministic Turing machine:</p>
+<p><span class="math display">\[
+P=\bigcup_{k\ge 1}\operatorname{TIME}(n^k).
+\]</span></p>
+<p>Examples include many familiar problems involving arithmetic, graph traversal, shortest paths, minimum spanning trees, and primality testing. In 2002, the AKS algorithm established that primality testing is in <span class="math inline">\(P\)</span>.</p>
+<p>Why privilege polynomial time?</p>
+<ol type="1">
+<li>Polynomial-time algorithms are closed under composition.</li>
+<li>Their status is stable across standard computational models.</li>
+<li>They often correspond to algorithms that scale meaningfully in practice.</li>
+</ol>
+<p>Still, <span class="math inline">\(P\)</span> is a mathematical model of feasibility rather than a perfect description of it.</p>
+</section>
+<section id="nondeterminism-and-the-class-np" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Nondeterminism and the class NP</h1>
+<p>A nondeterministic machine can be imagined as branching among possible choices. It accepts if <strong>at least one</strong> computation branch accepts. Its running time is the length of the longest branch.</p>
+<p>The class <span class="math inline">\(NP\)</span> is</p>
+<p><span class="math display">\[
+NP=\bigcup_{k\ge 1}\operatorname{NTIME}(n^k).
+\]</span></p>
+<p>An equivalent and often more useful definition uses verification:</p>
+<blockquote class="blockquote">
+<p>A language is in <span class="math inline">\(NP\)</span> if every yes-instance has a polynomial-size certificate that a deterministic polynomial-time verifier can check.</p>
+</blockquote>
+<p>Formally, <span class="math inline">\(L\in NP\)</span> if there is a polynomial-time verifier <span class="math inline">\(V\)</span> and a polynomial <span class="math inline">\(p\)</span> such that</p>
+<p><span class="math display">\[
+w\in L
+\iff
+\text{there exists a certificate } c,
+\quad |c|\le p(|w|),
+\quad V(w,c)=1.
+\]</span></p>
+<p>The certificate does not need to explain how it was found. It only supplies enough evidence for efficient checking.</p>
+<section id="examples-of-certificates" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="examples-of-certificates"><span class="header-section-number">5.1</span> Examples of certificates</h2>
+<ul>
+<li><strong>Clique:</strong> For a graph <span class="math inline">\(G\)</span> and integer <span class="math inline">\(k\)</span>, the certificate is a set of <span class="math inline">\(k\)</span> vertices. Check that every pair is joined by an edge.</li>
+<li><strong>Hamiltonian path:</strong> The certificate is an ordering of all vertices. Check that each vertex appears once and consecutive vertices are adjacent.</li>
+<li><strong>Subset sum:</strong> The certificate identifies a subset. Add its values and compare the result with the target.</li>
+<li><strong>Satisfiability:</strong> The certificate is a truth assignment. Evaluate the formula under that assignment.</li>
+</ul>
+<p>Every problem in <span class="math inline">\(P\)</span> is also in <span class="math inline">\(NP\)</span>: the verifier can simply solve the problem and ignore the certificate. Hence</p>
+<p><span class="math display">\[
+P\subseteq NP.
+\]</span></p>
+<p>Whether the reverse inclusion holds is unknown.</p>
+</section>
+<section id="what-about-no-instances" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="what-about-no-instances"><span class="header-section-number">5.2</span> What about no-instances?</h2>
+<p>The definition of <span class="math inline">\(NP\)</span> provides efficiently checkable evidence for yes-instances. The class <span class="math inline">\(coNP\)</span> contains complements of languages in <span class="math inline">\(NP\)</span> and captures problems whose no-instances have this kind of evidence. It is not known whether</p>
+<p><span class="math display">\[
+NP=coNP.
+\]</span></p>
+</section>
+</section>
+<section id="two-puzzle-examples" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Two puzzle examples</h1>
+<section id="the-smiley-puzzle" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="the-smiley-puzzle"><span class="header-section-number">6.1</span> The Smiley Puzzle</h2>
+<p>The Smiley Puzzle asks whether a board of colored smiley pieces can be arranged to satisfy the puzzle’s rules. A completed arrangement is a certificate: a verifier checks the placement and all local constraints in polynomial time.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section7chapter7/originals/image13.jpeg" class="img-fluid figure-img" style="width:55.0%" alt="Grid of colored smiley puzzle pieces"></p>
+<figcaption>The Smiley Puzzle pieces</figcaption>
+</figure>
+</div>
+<p>This shows that the decision version of the puzzle is in <span class="math inline">\(NP\)</span>. It does <strong>not</strong>, by itself, show that the puzzle is NP-complete; that conclusion additionally requires an NP-hardness reduction.</p>
+</section>
+<section id="the-pegboard-puzzle" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="the-pegboard-puzzle"><span class="header-section-number">6.2</span> The pegboard puzzle</h2>
+<p>In the pegboard puzzle, a legal move jumps one peg over another into an empty hole and removes the jumped peg. The decision problem asks whether a given position can be reduced to a single peg.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section7chapter7/originals/image15.jpeg" class="img-fluid figure-img" style="width:55.0%" alt="Triangular pegboard puzzle with colored pegs"></p>
+<figcaption>Triangular pegboard puzzle</figcaption>
+</figure>
+</div>
+<p>A proposed sequence of moves is a certificate. The verifier checks that every move is legal and that the final position contains one peg. Because each move removes a peg, any successful sequence has polynomial length.</p>
+<section id="decision-versus-search" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="decision-versus-search"><span class="header-section-number">6.2.1</span> Decision versus search</h3>
+<p>The decision question asks only whether a solution exists; the search problem asks for the moves themselves. If we had a polynomial-time decision algorithm, we could recover a solution by trying the possible first moves and asking which resulting position remains solvable. Repeating this process uses only polynomially many decision calls because the branching factor and solution length are polynomially bounded.</p>
+</section>
+</section>
+</section>
+<section id="bounds-must-be-interpreted-carefully" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Bounds must be interpreted carefully</h1>
+<p>Suppose the only algorithm we know for a puzzle tries exponentially many possibilities. This establishes an exponential <strong>upper bound</strong>:</p>
+<p><span class="math display">\[
+T(n)\in O(2^n).
+\]</span></p>
+<p>It does not establish that every algorithm requires exponential time. To rule out polynomial algorithms, we would need an appropriate lower bound. This distinction is especially important for NP-complete problems:</p>
+<blockquote class="blockquote">
+<p>Finding a polynomial-time algorithm for even one NP-complete problem would prove <span class="math inline">\(P=NP\)</span>.</p>
+</blockquote>
+<p>No such algorithm is known, but neither has anyone proved that none can exist.</p>
+</section>
+<section id="boolean-satisfiability" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Boolean satisfiability</h1>
+<p>A Boolean formula is <strong>satisfiable</strong> if some assignment to its variables makes the formula true. The language</p>
+<p><span class="math display">\[
+SAT=\{\langle\varphi\rangle\mid \varphi \text{ is a satisfiable Boolean formula}\}
+\]</span></p>
+<p>is in <span class="math inline">\(NP\)</span>: a truth assignment is a certificate, and evaluating a formula is efficient.</p>
+<p>In <strong>3SAT</strong>, the formula is in conjunctive normal form and every clause contains three literals. For example,</p>
+<p><span class="math display">\[
+(x_1\lor \neg x_2\lor x_4)
+\land
+(\neg x_1\lor x_3\lor x_5).
+\]</span></p>
+</section>
+<section id="polynomial-time-reductions" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Polynomial-time reductions</h1>
+<p>A polynomial-time mapping reduction from language <span class="math inline">\(A\)</span> to language <span class="math inline">\(B\)</span>, written</p>
+<p><span class="math display">\[
+A\le_P B,
+\]</span></p>
+<p>is a polynomial-time computable function <span class="math inline">\(f\)</span> satisfying</p>
+<p><span class="math display">\[
+w\in A \iff f(w)\in B.
+\]</span></p>
+<p>The direction matters. The reduction transforms instances of <span class="math inline">\(A\)</span> into instances of <span class="math inline">\(B\)</span>, so an efficient algorithm for <span class="math inline">\(B\)</span> would yield an efficient algorithm for <span class="math inline">\(A\)</span>. Thus <span class="math inline">\(B\)</span> is at least as hard as <span class="math inline">\(A\)</span> under this reduction.</p>
+</section>
+<section id="np-hardness-and-np-completeness" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> NP-hardness and NP-completeness</h1>
+<p>A problem <span class="math inline">\(B\)</span> is <strong>NP-hard</strong> if every problem in <span class="math inline">\(NP\)</span> polynomial-time reduces to it. It is <strong>NP-complete</strong> if</p>
+<ol type="1">
+<li><span class="math inline">\(B\in NP\)</span>, and</li>
+<li><span class="math inline">\(B\)</span> is NP-hard.</li>
+</ol>
+<p>The Cook–Levin theorem states:</p>
+<blockquote class="blockquote">
+<p><strong>SAT is NP-complete.</strong></p>
+</blockquote>
+<p>The proof encodes the accepting computation history of any polynomial-time nondeterministic Turing machine as a Boolean formula. Once one NP-complete problem is known, new NP-completeness results can be established through chains of reductions.</p>
+<p>To prove that a new problem <span class="math inline">\(B\)</span> is NP-complete, the standard recipe is:</p>
+<ol type="1">
+<li>Show that <span class="math inline">\(B\in NP\)</span> by describing a polynomial-time verifier.</li>
+<li>Choose a known NP-complete problem <span class="math inline">\(A\)</span>.</li>
+<li>Construct a polynomial-time reduction <span class="math inline">\(A\le_P B\)</span>.</li>
+<li>Prove both directions: yes-instances map to yes-instances and no-instances map to no-instances.</li>
+</ol>
+<p>Reducing <span class="math inline">\(B\)</span> to a known hard problem would only show that <span class="math inline">\(B\)</span> is no harder than that problem; it would not establish that <span class="math inline">\(B\)</span> is NP-hard.</p>
+</section>
+<section id="example-reduction-3sat-to-clique" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Example reduction: 3SAT to Clique</h1>
+<p>The <strong>Clique</strong> problem asks whether an undirected graph <span class="math inline">\(G\)</span> contains a set of <span class="math inline">\(k\)</span> vertices that are all pairwise adjacent.</p>
+<p>Given a 3CNF formula <span class="math inline">\(\varphi\)</span> with <span class="math inline">\(k\)</span> clauses, construct a graph as follows:</p>
+<ol type="1">
+<li>Create one vertex for every literal occurrence in every clause.</li>
+<li>Connect two vertices when they come from different clauses and their literals are not contradictory.</li>
+<li>Ask whether the graph contains a clique of size <span class="math inline">\(k\)</span>.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section7chapter7/originals/image17.png" class="img-fluid figure-img" style="width:58.0%" alt="Graph containing several densely connected groups of vertices"></p>
+<figcaption>Graph used to illustrate the Clique problem</figcaption>
+</figure>
+</div>
+<section id="why-the-reduction-works" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="why-the-reduction-works"><span class="header-section-number">11.1</span> Why the reduction works</h2>
+<p>Suppose <span class="math inline">\(\varphi\)</span> is satisfiable. In each clause, choose one literal made true by the satisfying assignment. No two chosen literals contradict each other, so their vertices are connected. The <span class="math inline">\(k\)</span> selected vertices form a clique.</p>
+<p>Conversely, suppose the graph has a clique of size <span class="math inline">\(k\)</span>. Vertices within the same clause were never connected, so the clique contains exactly one vertex from each clause. Because contradictory literals were not connected, the selected literals can be made simultaneously true. Extending those choices to a truth assignment satisfies every clause.</p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\varphi\in 3SAT
+\iff
+\langle G,k\rangle\in CLIQUE,
+\]</span></p>
+<p>and the construction is polynomial in the size of <span class="math inline">\(\varphi\)</span>. Since 3SAT is NP-complete and Clique is in <span class="math inline">\(NP\)</span>, Clique is NP-complete.</p>
+</section>
+</section>
+<section id="the-p-versus-np-question" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> The P versus NP question</h1>
+<p>The central unresolved question is</p>
+<p><span class="math display">\[
+P\stackrel{?}{=}NP.
+\]</span></p>
+<ul>
+<li>If <span class="math inline">\(P=NP\)</span>, every problem whose solutions can be checked efficiently can also be solved efficiently.</li>
+<li>If <span class="math inline">\(P\ne NP\)</span>, some problems have efficiently verifiable solutions but no polynomial-time solving algorithm.</li>
+</ul>
+<p>The question is one of the Clay Mathematics Institute’s Millennium Prize Problems. A correct proof carries a one-million-dollar prize, but its significance extends much further: it would reshape our understanding of algorithms, optimization, automated reasoning, cryptography, and mathematical discovery.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section7chapter7/slides/slide-36.png" class="img-fluid figure-img" style="width:75.0%" alt="Slide connecting Hilbert's program to the Millennium Prize Problems"></p>
+<figcaption>David Hilbert and a book about the Millennium Prize Problems</figcaption>
+</figure>
+</div>
+</section>
+<section id="chapter-summary" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Chapter summary</h1>
+<ul>
+<li>Complexity theory measures the resources required to solve computable problems.</li>
+<li>Asymptotic notation describes growth as input length increases.</li>
+<li><span class="math inline">\(P\)</span> contains problems decidable deterministically in polynomial time.</li>
+<li><span class="math inline">\(NP\)</span> contains problems whose yes-instances have polynomial-size, polynomial-time-checkable certificates.</li>
+<li><span class="math inline">\(P\subseteq NP\)</span>, but whether <span class="math inline">\(P=NP\)</span> is unknown.</li>
+<li>Polynomial-time reductions compare problem difficulty.</li>
+<li>NP-complete problems are both in <span class="math inline">\(NP\)</span> and at least as hard as every problem in <span class="math inline">\(NP\)</span>.</li>
+<li>SAT was the first problem proved NP-complete; many other problems inherit NP-completeness through reductions.</li>
+<li>An exponential algorithm is only an upper bound unless a matching lower bound is proved.</li>
+</ul>
+<p>The broader lesson is that computation is not only about what machines <strong>can</strong> do. It is also about what they can do with enough efficiency to matter.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

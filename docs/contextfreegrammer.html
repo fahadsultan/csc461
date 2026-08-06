@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.56">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Context-Free Grammars</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./logo.png" alt="" class="navbar-logo">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-syllabus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Syllabus</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-syllabus">    
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#moving-beyond-finite-state" id="toc-moving-beyond-finite-state" class="nav-link active" data-scroll-target="#moving-beyond-finite-state">Moving beyond finite state</a></li>
+  <li><a href="#why-build-abstract-models" id="toc-why-build-abstract-models" class="nav-link" data-scroll-target="#why-build-abstract-models">Why build abstract models?</a></li>
+  <li><a href="#modeling-language" id="toc-modeling-language" class="nav-link" data-scroll-target="#modeling-language">Modeling language</a></li>
+  <li><a href="#recursion-creates-unbounded-structure" id="toc-recursion-creates-unbounded-structure" class="nav-link" data-scroll-target="#recursion-creates-unbounded-structure">Recursion creates unbounded structure</a></li>
+  <li><a href="#language-cognition-and-computation" id="toc-language-cognition-and-computation" class="nav-link" data-scroll-target="#language-cognition-and-computation">Language, cognition, and computation</a></li>
+  <li><a href="#recognizers-and-generators" id="toc-recognizers-and-generators" class="nav-link" data-scroll-target="#recognizers-and-generators">Recognizers and generators</a></li>
+  <li><a href="#context-free-grammars-as-recursive-definitions" id="toc-context-free-grammars-as-recursive-definitions" class="nav-link" data-scroll-target="#context-free-grammars-as-recursive-definitions">Context-free grammars as recursive definitions</a></li>
+  <li><a href="#palindromes" id="toc-palindromes" class="nav-link" data-scroll-target="#palindromes">Palindromes</a></li>
+  <li><a href="#equal-numbers-in-sequence" id="toc-equal-numbers-in-sequence" class="nav-link" data-scroll-target="#equal-numbers-in-sequence">Equal numbers in sequence</a></li>
+  <li><a href="#formal-definition-of-a-cfg" id="toc-formal-definition-of-a-cfg" class="nav-link" data-scroll-target="#formal-definition-of-a-cfg">Formal definition of a CFG</a></li>
+  <li><a href="#context-free-languages" id="toc-context-free-languages" class="nav-link" data-scroll-target="#context-free-languages">Context-free languages</a></li>
+  <li><a href="#why-context-free-grammars-matter" id="toc-why-context-free-grammars-matter" class="nav-link" data-scroll-target="#why-context-free-grammars-matter">Why context-free grammars matter</a></li>
+  <li><a href="#deriving-strings" id="toc-deriving-strings" class="nav-link" data-scroll-target="#deriving-strings">Deriving strings</a></li>
+  <li><a href="#parse-trees-and-derivation-order" id="toc-parse-trees-and-derivation-order" class="nav-link" data-scroll-target="#parse-trees-and-derivation-order">Parse trees and derivation order</a></li>
+  <li><a href="#more-grammar-reading-examples" id="toc-more-grammar-reading-examples" class="nav-link" data-scroll-target="#more-grammar-reading-examples">More grammar-reading examples</a></li>
+  <li><a href="#designing-cfgs" id="toc-designing-cfgs" class="nav-link" data-scroll-target="#designing-cfgs">Designing CFGs</a></li>
+  <li><a href="#closure-properties-of-cfls" id="toc-closure-properties-of-cfls" class="nav-link" data-scroll-target="#closure-properties-of-cfls">Closure properties of CFLs</a></li>
+  <li><a href="#cfls-are-not-closed-under-everything" id="toc-cfls-are-not-closed-under-everything" class="nav-link" data-scroll-target="#cfls-are-not-closed-under-everything">CFLs are not closed under everything</a></li>
+  <li><a href="#ambiguous-grammars" id="toc-ambiguous-grammars" class="nav-link" data-scroll-target="#ambiguous-grammars">Ambiguous grammars</a></li>
+  <li><a href="#removing-ambiguity" id="toc-removing-ambiguity" class="nav-link" data-scroll-target="#removing-ambiguity">Removing ambiguity</a></li>
+  <li><a href="#chomsky-normal-form" id="toc-chomsky-normal-form" class="nav-link" data-scroll-target="#chomsky-normal-form">Chomsky normal form</a></li>
+  <li><a href="#why-normal-form-is-useful" id="toc-why-normal-form-is-useful" class="nav-link" data-scroll-target="#why-normal-form-is-useful">Why normal form is useful</a></li>
+  <li><a href="#proving-that-a-grammar-is-correct" id="toc-proving-that-a-grammar-is-correct" class="nav-link" data-scroll-target="#proving-that-a-grammar-is-correct">Proving that a grammar is correct</a></li>
+  <li><a href="#correctness-example-0n1nnge0" id="toc-correctness-example-0n1nnge0" class="nav-link" data-scroll-target="#correctness-example-0n1nnge0">Correctness example: <span class="math inline">\(\{0^n1^n:n\ge0\}\)</span></a></li>
+  <li><a href="#correctness-example-an-even-number-of-zeros" id="toc-correctness-example-an-even-number-of-zeros" class="nav-link" data-scroll-target="#correctness-example-an-even-number-of-zeros">Correctness example: an even number of zeros</a></li>
+  <li><a href="#the-larger-grammar-hierarchy" id="toc-the-larger-grammar-hierarchy" class="nav-link" data-scroll-target="#the-larger-grammar-hierarchy">The larger grammar hierarchy</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check your understanding</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Context-Free Grammars</h1>
+<p class="subtitle lead">Recursive language descriptions, derivations, ambiguity, and correctness</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="moving-beyond-finite-state" class="level2">
+<h2 class="anchored" data-anchor-id="moving-beyond-finite-state">Moving beyond finite state</h2>
+<p>Finite automata recognize the regular languages, but many natural computational patterns are not regular:</p>
+<ul>
+<li>matched quantities, such as <span class="math inline">\(\{a^nb^n:n\ge0\}\)</span>;</li>
+<li>balanced delimiters;</li>
+<li>nested expressions; and</li>
+<li>palindromes.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-1/slides/slide-2.png" class="img-fluid figure-img" style="width:66.0%"></p>
+<figcaption>Regular languages occupy only part of the larger space of languages.</figcaption>
+</figure>
+</div>
+<p>These languages require a form of memory that can grow with the input. Our next language-description model is the <strong>context-free grammar</strong> (CFG), and the corresponding machine model will be the <strong>pushdown automaton</strong> (PDA), which adds a stack to finite-state control.</p>
+</section>
+<section id="why-build-abstract-models" class="level2">
+<h2 class="anchored" data-anchor-id="why-build-abstract-models">Why build abstract models?</h2>
+<p>The history of automata theory connects attempts to model calculation, language, and even aspects of human cognition.</p>
+<p>Alan Turing’s machines modeled the essential steps performed by human “computers.” McCulloch and Pitts modeled simplified neural activity, and Stephen Kleene studied how finite automata could represent events in neural networks.</p>
+<div class="quarto-figure quarto-figure-right">
+<figure class="figure">
+<p><img src="images/section2-1/stephen-kleene.png" class="img-fluid figure-img" style="width:28.0%"></p>
+<figcaption>Stephen Kleene (1909–1994).</figcaption>
+</figure>
+</div>
+<p>Kleene emphasized a general scientific strategy: when reality is too complicated to understand all at once, isolate a manageable domain, construct an approximate model, and then understand that model thoroughly.</p>
+<p>The goal is not to claim that the abstraction captures every detail. It is to identify which conclusions follow from its assumptions.</p>
+</section>
+<section id="modeling-language" class="level2">
+<h2 class="anchored" data-anchor-id="modeling-language">Modeling language</h2>
+<p>Noam Chomsky developed mathematical models of grammar that profoundly influenced linguistics and computer science.</p>
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><img src="images/section2-1/noam-chomsky.png" class="img-fluid figure-img" style="width:28.0%"></p>
+<figcaption>Noam Chomsky.</figcaption>
+</figure>
+</div>
+<p>A <strong>generative grammar</strong> describes how larger structures can be produced by repeatedly applying replacement rules:</p>
+<p><span class="math display">\[
+\text{pattern}\rightarrow\text{replacement}.
+\]</span></p>
+<p>For example, a simplified grammar might contain rules such as</p>
+<p><span class="math display">\[
+S\rightarrow NP\ VP,
+\]</span></p>
+<p><span class="math display">\[
+NP\rightarrow Adj\ N,
+\]</span></p>
+<p><span class="math display">\[
+VP\rightarrow V\ Adv.
+\]</span></p>
+<p>Lexical rules then replace grammatical categories with words:</p>
+<p><span class="math display">\[
+Adj\rightarrow\texttt{colorless}\mid\texttt{green},
+\]</span></p>
+<p><span class="math display">\[
+N\rightarrow\texttt{ideas},\qquad
+V\rightarrow\texttt{sleep},\qquad
+Adv\rightarrow\texttt{furiously}.
+\]</span></p>
+<p>One possible derivation yields Chomsky’s famous syntactically well-formed but semantically peculiar sentence:</p>
+<blockquote class="blockquote">
+<p>Colorless green ideas sleep furiously.</p>
+</blockquote>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-1/syntax-tree.png" class="img-fluid figure-img" style="width:48.0%"></p>
+<figcaption>A syntax tree generated by phrase-structure rules.</figcaption>
+</figure>
+</div>
+<p>The example separates <strong>form</strong> from <strong>meaning</strong>: a grammar can characterize structural well-formedness without deciding whether a sentence is sensible.</p>
+</section>
+<section id="recursion-creates-unbounded-structure" class="level2">
+<h2 class="anchored" data-anchor-id="recursion-creates-unbounded-structure">Recursion creates unbounded structure</h2>
+<p>Compare these noun-phrase rules:</p>
+<p><span class="math display">\[
+NP\rightarrow Adj\ N
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+NP\rightarrow Adj\ NP\mid N.
+\]</span></p>
+<p>The first permits one adjective. The recursive second rule permits arbitrarily many adjectives because <span class="math inline">\(NP\)</span> can contain another <span class="math inline">\(NP\)</span>.</p>
+<p>Recursion is the source of a grammar’s ability to generate infinitely many structures from finitely many rules. Similar recursive organization appears in nested program blocks, arithmetic expressions, lists, trees, and function calls.</p>
+</section>
+<section id="language-cognition-and-computation" class="level2">
+<h2 class="anchored" data-anchor-id="language-cognition-and-computation">Language, cognition, and computation</h2>
+<p>The role of recursion in human language has motivated debate about which linguistic abilities are uniquely human and how they might have evolved. Research involving Kanzi and Sue Savage-Rumbaugh explored symbol learning and combinatorial communication in bonobos.</p>
+<div>
+
+</div>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-1/kanzi-savage-rumbaugh.png" class="img-fluid figure-img"></p>
+<figcaption>Kanzi working with Sue Savage-Rumbaugh using a lexigram board.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-1/kanzi-language-chart.png" class="img-fluid figure-img"></p>
+<figcaption>A chart from the original lecture concerning Kanzi’s vocabulary and combinatorial utterances.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>These questions provide historical motivation, but our mathematical objective is narrower: understand what different formal grammar systems can generate.</p>
+</section>
+<section id="recognizers-and-generators" class="level2">
+<h2 class="anchored" data-anchor-id="recognizers-and-generators">Recognizers and generators</h2>
+<p>Machines and grammars provide two complementary views of language.</p>
+<section id="machine-view" class="level3">
+<h3 class="anchored" data-anchor-id="machine-view">Machine view</h3>
+<p>A string belongs to a language when a machine <strong>accepts</strong> it. The power of a machine model is described by the languages its machines can recognize.</p>
+</section>
+<section id="grammar-view" class="level3">
+<h3 class="anchored" data-anchor-id="grammar-view">Grammar view</h3>
+<p>A string belongs to a language when a grammar can <strong>generate</strong> it. The power of a grammar model is described by the languages its grammars can generate.</p>
+<p>For regular languages, finite automata are recognizers and regular expressions are textual descriptions. For context-free languages, pushdown automata are recognizers and context-free grammars are generators.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Language class</th>
+<th>Recognizing machine</th>
+<th>Textual or generative representation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Regular</td>
+<td>Finite automaton</td>
+<td>Regular expression</td>
+</tr>
+<tr class="even">
+<td>Context-free</td>
+<td>Pushdown automaton</td>
+<td>Context-free grammar</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="context-free-grammars-as-recursive-definitions" class="level2">
+<h2 class="anchored" data-anchor-id="context-free-grammars-as-recursive-definitions">Context-free grammars as recursive definitions</h2>
+<p>A CFG is a compact way to write a recursive definition of a language.</p>
+<p>When designing a grammar, ask:</p>
+<ol type="1">
+<li><strong>Base case:</strong> What are the shortest strings in the language?</li>
+<li><strong>Recursive case:</strong> How can a smaller valid string be expanded into a larger valid string?</li>
+</ol>
+<section id="example-101" class="level3">
+<h3 class="anchored" data-anchor-id="example-101">Example: <span class="math inline">\(101^*\)</span></h3>
+<p>The shortest string is <code>10</code>. Longer strings are formed by appending <code>1</code>s:</p>
+<p><span class="math display">\[
+S\rightarrow10\mid S1.
+\]</span></p>
+</section>
+<section id="example-0010" class="level3">
+<h3 class="anchored" data-anchor-id="example-0010">Example: <span class="math inline">\((00)^*10\)</span></h3>
+<p>The shortest string is <code>10</code>. Longer strings are formed by adding <code>00</code> to the front:</p>
+<p><span class="math display">\[
+S\rightarrow10\mid00S.
+\]</span></p>
+</section>
+<section id="example-01010" class="level3">
+<h3 class="anchored" data-anchor-id="example-01010">Example: <span class="math inline">\(01^*0(10)^*\)</span></h3>
+<p>Break the language into two concatenated pieces:</p>
+<p><span class="math display">\[
+S\rightarrow AB,
+\]</span></p>
+<p><span class="math display">\[
+A\rightarrow0\mid A1,
+\]</span></p>
+<p><span class="math display">\[
+B\rightarrow0\mid B10.
+\]</span></p>
+<p>Variable <span class="math inline">\(A\)</span> generates <span class="math inline">\(01^*\)</span>, while <span class="math inline">\(B\)</span> generates <span class="math inline">\(0(10)^*\)</span>.</p>
+</section>
+<section id="example-101-1" class="level3">
+<h3 class="anchored" data-anchor-id="example-101-1">Example: <span class="math inline">\((10^*1)^*\)</span></h3>
+<p>One grammar is</p>
+<p><span class="math display">\[
+S\rightarrow\varepsilon\mid SAB,
+\]</span></p>
+<p><span class="math display">\[
+A\rightarrow1\mid A0,
+\]</span></p>
+<p><span class="math display">\[
+B\rightarrow1.
+\]</span></p>
+<p>Each <span class="math inline">\(AB\)</span> contributes one block from <span class="math inline">\(10^*1\)</span>, and the <span class="math inline">\(S\)</span> rule permits any number of blocks.</p>
+</section>
+</section>
+<section id="palindromes" class="level2">
+<h2 class="anchored" data-anchor-id="palindromes">Palindromes</h2>
+<p>Over <span class="math inline">\(\Sigma=\{a,b\}\)</span>, palindromes have the recursive definition:</p>
+<ul>
+<li><span class="math inline">\(\varepsilon\)</span>, <span class="math inline">\(a\)</span>, and <span class="math inline">\(b\)</span> are palindromes;</li>
+<li>if <span class="math inline">\(w\)</span> is a palindrome, then <span class="math inline">\(awa\)</span> and <span class="math inline">\(bwb\)</span> are palindromes; and</li>
+<li>no other strings are palindromes.</li>
+</ul>
+<p>The corresponding grammar is</p>
+<p><span class="math display">\[
+S\rightarrow\varepsilon\mid a\mid b\mid aSa\mid bSb.
+\]</span></p>
+<p>This captures both even- and odd-length palindromes. The recursive variable remembers the need to match the symbol placed at the beginning with the symbol placed at the end.</p>
+</section>
+<section id="equal-numbers-in-sequence" class="level2">
+<h2 class="anchored" data-anchor-id="equal-numbers-in-sequence">Equal numbers in sequence</h2>
+<p>The classic nonregular language</p>
+<p><span class="math display">\[
+\{a^nb^n:n\ge0\}
+\]</span></p>
+<p>has the simple CFG</p>
+<p><span class="math display">\[
+S\rightarrow\varepsilon\mid aSb.
+\]</span></p>
+<p>Each recursive step adds one <code>a</code> and one <code>b</code>, preserving equality while maintaining the required order.</p>
+</section>
+<section id="formal-definition-of-a-cfg" class="level2">
+<h2 class="anchored" data-anchor-id="formal-definition-of-a-cfg">Formal definition of a CFG</h2>
+<p>A context-free grammar is a four-tuple</p>
+<p><span class="math display">\[
+G=(V,\Sigma,R,S),
+\]</span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(V\)</span> is a finite set of <strong>variables</strong>, or nonterminal symbols;</li>
+<li><span class="math inline">\(\Sigma\)</span> is a finite set of <strong>terminal symbols</strong>, with <span class="math inline">\(V\cap\Sigma=\varnothing\)</span>;</li>
+<li><span class="math inline">\(R\)</span> is a finite set of <strong>production rules</strong>; and</li>
+<li><span class="math inline">\(S\in V\)</span> is the start variable.</li>
+</ul>
+<p>Each production has the form</p>
+<p><span class="math display">\[
+A\rightarrow\alpha,
+\]</span></p>
+<p>where <span class="math inline">\(A\in V\)</span> and <span class="math inline">\(\alpha\in(V\cup\Sigma)^*\)</span>.</p>
+<p>The empty string <span class="math inline">\(\varepsilon\)</span> is not a terminal symbol. It denotes an empty right-hand side and may be produced by a rule such as <span class="math inline">\(A\rightarrow\varepsilon\)</span>.</p>
+<p>Several productions with the same left side are commonly combined using a vertical bar:</p>
+<p><span class="math display">\[
+A\rightarrow\alpha_1\mid\alpha_2\mid\cdots\mid\alpha_k.
+\]</span></p>
+<p>The grammar is called <strong>context-free</strong> because the variable <span class="math inline">\(A\)</span> may be replaced regardless of the symbols surrounding it.</p>
+</section>
+<section id="context-free-languages" class="level2">
+<h2 class="anchored" data-anchor-id="context-free-languages">Context-free languages</h2>
+<p>A language is <strong>context-free</strong> if some CFG generates it.</p>
+<p>CFGs can generate every regular language and some nonregular languages. For comparison:</p>
+<p><span class="math display">\[
+0^*1^*
+\]</span></p>
+<p>can be generated by</p>
+<p><span class="math display">\[
+S\rightarrow AB,qquad
+A\rightarrow\varepsilon\mid A0,qquad
+B\rightarrow\varepsilon\mid B1,
+\]</span></p>
+<p>whereas</p>
+<p><span class="math display">\[
+\{0^n1^n:n\ge0\}
+\]</span></p>
+<p>can be generated by</p>
+<p><span class="math display">\[
+S\rightarrow\varepsilon\mid0S1.
+\]</span></p>
+<p>Thus the regular languages form a proper subset of the context-free languages:</p>
+<p><span class="math display">\[
+\mathrm{REG}\subsetneq\mathrm{CFL}.
+\]</span></p>
+</section>
+<section id="why-context-free-grammars-matter" class="level2">
+<h2 class="anchored" data-anchor-id="why-context-free-grammars-matter">Why context-free grammars matter</h2>
+<p>CFGs were motivated partly by natural-language structure, but they became central to programming languages. They describe constructs such as:</p>
+<ul>
+<li>nested parentheses and braces;</li>
+<li>arithmetic expressions;</li>
+<li>conditional statements;</li>
+<li>blocks and scopes; and</li>
+<li>recursive syntactic structures.</li>
+</ul>
+<p>Natural languages often require contextual and semantic constraints that CFGs alone do not capture. For programming-language syntax, however, CFGs are exceptionally useful.</p>
+<p>Our two main design questions are:</p>
+<ol type="1">
+<li>Given a grammar, which strings can it generate?</li>
+<li>Given a language, can we construct a grammar that generates exactly it?</li>
+</ol>
+</section>
+<section id="deriving-strings" class="level2">
+<h2 class="anchored" data-anchor-id="deriving-strings">Deriving strings</h2>
+<p>A <strong>derivation</strong> is a sequence of rule applications beginning with the start variable and ending with a string of terminals.</p>
+<p>Consider</p>
+<p><span class="math display">\[
+S\rightarrow AB,
+\]</span></p>
+<p><span class="math display">\[
+A\rightarrow\varepsilon\mid1A,
+\]</span></p>
+<p><span class="math display">\[
+B\rightarrow\varepsilon\mid1B0.
+\]</span></p>
+<p>Variable <span class="math inline">\(A\)</span> generates <span class="math inline">\(1^i\)</span>, while <span class="math inline">\(B\)</span> generates <span class="math inline">\(1^j0^j\)</span>. Therefore,</p>
+<p><span class="math display">\[
+L(G)=\{1^{i+j}0^j:i,j\ge0\}
+=
+\{1^m0^n:m\ge n\ge0\}.
+\]</span></p>
+<p>A leftmost derivation of <code>1110</code> is</p>
+<p><span class="math display">\[
+S\Rightarrow AB
+\Rightarrow1AB
+\Rightarrow11AB
+\Rightarrow11B
+\Rightarrow111B0
+\Rightarrow1110.
+\]</span></p>
+<p>At each step, the leftmost remaining variable is replaced.</p>
+</section>
+<section id="parse-trees-and-derivation-order" class="level2">
+<h2 class="anchored" data-anchor-id="parse-trees-and-derivation-order">Parse trees and derivation order</h2>
+<p>A <strong>parse tree</strong> records the hierarchical structure of a derivation:</p>
+<ul>
+<li>the root is the start variable;</li>
+<li>internal nodes are variables;</li>
+<li>children show the right side of the production used; and</li>
+<li>leaves, read from left to right, form the derived string.</li>
+</ul>
+<p>Different rule-application orders may describe the same parse tree.</p>
+<ul>
+<li>In a <strong>leftmost derivation</strong>, replace the leftmost variable at each step.</li>
+<li>In a <strong>rightmost derivation</strong>, replace the rightmost variable at each step.</li>
+</ul>
+<p>The structural parse tree—not the incidental order in which independent replacements are performed—determines the interpretation.</p>
+</section>
+<section id="more-grammar-reading-examples" class="level2">
+<h2 class="anchored" data-anchor-id="more-grammar-reading-examples">More grammar-reading examples</h2>
+<section id="recursive-insertion" class="level3">
+<h3 class="anchored" data-anchor-id="recursive-insertion">Recursive insertion</h3>
+<p>Consider</p>
+<p><span class="math display">\[
+S\rightarrow0\mid001S\mid S001\mid S11.
+\]</span></p>
+<p>Every derivation begins with <code>0</code> and repeatedly adds one of the listed substrings to the left or right. To characterize the language precisely, identify an invariant preserved by every rule and then determine whether that invariant is sufficient.</p>
+</section>
+<section id="arithmetic-expressions" class="level3">
+<h3 class="anchored" data-anchor-id="arithmetic-expressions">Arithmetic expressions</h3>
+<p>The grammar</p>
+<p><span class="math display">\[
+S\rightarrow S+S\mid S-S\mid S*S\mid S/S\mid(S)\mid a
+\]</span></p>
+<p>generates arithmetic expressions over the identifier <code>a</code>. It does not specify conventional precedence or associativity, which makes it ambiguous.</p>
+</section>
+</section>
+<section id="designing-cfgs" class="level2">
+<h2 class="anchored" data-anchor-id="designing-cfgs">Designing CFGs</h2>
+<p>Useful strategies include:</p>
+<ul>
+<li>translate a recursive definition directly;</li>
+<li>divide the language into simpler pieces;</li>
+<li>use closure under union, concatenation, and star;</li>
+<li>check whether the language is regular and convert a regular representation;</li>
+<li>identify substrings whose quantities must be linked; and</li>
+<li>use a rule of the form <span class="math inline">\(R\rightarrow uRv\)</span> to add related material on both sides.</li>
+</ul>
+<p>For example,</p>
+<p><span class="math display">\[
+R\rightarrow\varepsilon\mid0R1
+\]</span></p>
+<p>links one <code>0</code> with one later <code>1</code>.</p>
+<section id="design-exercises" class="level3">
+<h3 class="anchored" data-anchor-id="design-exercises">Design exercises</h3>
+<p>Construct CFGs for:</p>
+<ol type="1">
+<li><span class="math inline">\(0^*11^*0(0\cup1)^*\)</span>;</li>
+<li><span class="math inline">\((000)^*11\)</span>;</li>
+<li><span class="math inline">\(1^*0(1\cup01^*0)^*\)</span>;</li>
+<li><span class="math inline">\((a\cup ba)b^*a\)</span>;</li>
+<li><span class="math inline">\(\{0^n1^n:n\ge0\}\)</span>;</li>
+<li><span class="math inline">\(\{0^i1^j:i&gt;j\}\)</span>;</li>
+<li><span class="math inline">\(\{a^ib^jc^k:i=j+k\}\)</span>;</li>
+<li><span class="math inline">\(\{0^i1^j0^k:j&gt;i+k\}\)</span>; and</li>
+<li>balanced braces.</li>
+</ol>
+<p>For linked counts, decide which symbols should be introduced by the same recursive production.</p>
+</section>
+</section>
+<section id="closure-properties-of-cfls" class="level2">
+<h2 class="anchored" data-anchor-id="closure-properties-of-cfls">Closure properties of CFLs</h2>
+<blockquote class="blockquote">
+<p><strong>Theorem.</strong> If <span class="math inline">\(L_1\)</span> and <span class="math inline">\(L_2\)</span> are context-free, then so are</p>
+<p><span class="math display">\[L_1\cup L_2,\qquad L_1L_2,\qquad L_1^*.\]</span></p>
+</blockquote>
+<p>Suppose grammars <span class="math inline">\(G_1\)</span> and <span class="math inline">\(G_2\)</span> have distinct variables and start variables <span class="math inline">\(S_1\)</span> and <span class="math inline">\(S_2\)</span>.</p>
+<section id="union" class="level3">
+<h3 class="anchored" data-anchor-id="union">Union</h3>
+<p>Add a new start variable <span class="math inline">\(S\)</span> and the rule</p>
+<p><span class="math display">\[
+S\rightarrow S_1\mid S_2.
+\]</span></p>
+</section>
+<section id="concatenation" class="level3">
+<h3 class="anchored" data-anchor-id="concatenation">Concatenation</h3>
+<p>Add a new start variable with</p>
+<p><span class="math display">\[
+S\rightarrow S_1S_2.
+\]</span></p>
+</section>
+<section id="kleene-star" class="level3">
+<h3 class="anchored" data-anchor-id="kleene-star">Kleene star</h3>
+<p>Add a new start variable with</p>
+<p><span class="math display">\[
+S\rightarrow\varepsilon\mid SS_1.
+\]</span></p>
+<p>Because regular expressions are built from individual symbols, <span class="math inline">\(\varepsilon\)</span>, <span class="math inline">\(\varnothing\)</span>, union, concatenation, and star, these constructions also prove that every regular language is context-free.</p>
+</section>
+</section>
+<section id="cfls-are-not-closed-under-everything" class="level2">
+<h2 class="anchored" data-anchor-id="cfls-are-not-closed-under-everything">CFLs are not closed under everything</h2>
+<p>Let</p>
+<p><span class="math display">\[
+L_1=\{1^i2^i3^j:i,j\ge0\}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+L_2=\{1^i2^j3^j:i,j\ge0\}.
+\]</span></p>
+<p>Both languages are context-free, but</p>
+<p><span class="math display">\[
+L_1\cap L_2=\{1^n2^n3^n:n\ge0\},
+\]</span></p>
+<p>which is not context-free. Therefore, CFLs are <strong>not closed under intersection</strong>.</p>
+<p>If CFLs were closed under complement, De Morgan’s law</p>
+<p><span class="math display">\[
+A\cap B=\overline{\overline{A}\cup\overline{B}}
+\]</span></p>
+<p>would imply closure under intersection. Because they are not closed under intersection, CFLs cannot be closed under complement either.</p>
+<p>This is an important contrast with regular languages.</p>
+</section>
+<section id="ambiguous-grammars" class="level2">
+<h2 class="anchored" data-anchor-id="ambiguous-grammars">Ambiguous grammars</h2>
+<p>A grammar is <strong>ambiguous</strong> if some string in its language has two distinct parse trees. Equivalently, the string has two distinct leftmost derivations.</p>
+<p>Consider</p>
+<p><span class="math display">\[
+S\rightarrow S+S\mid S*S\mid(S)\mid a.
+\]</span></p>
+<p>The string</p>
+<pre class="text"><code>a+a*a</code></pre>
+<p>can be parsed as either</p>
+<p><span class="math display">\[
+a+(a*a)
+\]</span></p>
+<p>or</p>
+<p><span class="math display">\[
+(a+a)*a.
+\]</span></p>
+<p>The grammar therefore fails to encode multiplication precedence.</p>
+<p>Other ambiguity exercises include:</p>
+<p><span class="math display">\[
+S\rightarrow SS\mid\{S\}\mid\varepsilon,
+\]</span></p>
+<p><span class="math display">\[
+S\rightarrow SS\mid a\mid b,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+S\rightarrow ABA,qquad
+A\rightarrow aA\mid\varepsilon,qquad
+B\rightarrow bB\mid\varepsilon.
+\]</span></p>
+<p>To prove ambiguity, exhibit one string and two distinct parse trees or leftmost derivations.</p>
+</section>
+<section id="removing-ambiguity" class="level2">
+<h2 class="anchored" data-anchor-id="removing-ambiguity">Removing ambiguity</h2>
+<p>Ambiguity is usually a property of a grammar rather than its language. A language may have both ambiguous and unambiguous grammars. Some context-free languages, however, are <strong>inherently ambiguous</strong>: every CFG generating them is ambiguous.</p>
+<p>For balanced braces, an unambiguous grammar is</p>
+<p><span class="math display">\[
+S\rightarrow\{S\}S\mid\varepsilon.
+\]</span></p>
+<p>The first pair of matching braces and the remainder of the string are uniquely separated.</p>
+<p>For arithmetic expressions, encode precedence with separate variables:</p>
+<p><span class="math display">\[
+E\rightarrow E+T\mid T,
+\]</span></p>
+<p><span class="math display">\[
+T\rightarrow T*F\mid F,
+\]</span></p>
+<p><span class="math display">\[
+F\rightarrow(E)\mid a.
+\]</span></p>
+<p>Here multiplication is nested more deeply than addition, so it binds more tightly. The left recursion makes both operators left-associative.</p>
+<p>Unambiguous grammars matter because compilers need a unique structural interpretation of a program.</p>
+</section>
+<section id="chomsky-normal-form" class="level2">
+<h2 class="anchored" data-anchor-id="chomsky-normal-form">Chomsky normal form</h2>
+<p>A CFG is in <strong>Chomsky normal form</strong> (CNF) when every production has one of these forms:</p>
+<p><span class="math display">\[
+A\rightarrow BC
+\]</span></p>
+<p>or</p>
+<p><span class="math display">\[
+A\rightarrow a,
+\]</span></p>
+<p>where <span class="math inline">\(A,B,C\)</span> are variables and <span class="math inline">\(a\)</span> is a terminal. The special rule <span class="math inline">\(S\rightarrow\varepsilon\)</span> may be allowed when <span class="math inline">\(\varepsilon\)</span> belongs to the language, provided the start variable does not appear on a right-hand side.</p>
+<blockquote class="blockquote">
+<p><strong>Theorem.</strong> Every context-free language is generated by some CFG in Chomsky normal form.</p>
+</blockquote>
+<p>The standard conversion removes or replaces:</p>
+<ul>
+<li>epsilon productions;</li>
+<li>unit productions such as <span class="math inline">\(A\rightarrow B\)</span>;</li>
+<li>useless variables;</li>
+<li>terminals mixed into long right-hand sides; and</li>
+<li>right-hand sides containing more than two variables.</li>
+</ul>
+</section>
+<section id="why-normal-form-is-useful" class="level2">
+<h2 class="anchored" data-anchor-id="why-normal-form-is-useful">Why normal form is useful</h2>
+<p>A CNF derivation of a nonempty string of length <span class="math inline">\(k\)</span> has a binary parse tree with:</p>
+<ul>
+<li><span class="math inline">\(k\)</span> leaves corresponding to terminal productions; and</li>
+<li><span class="math inline">\(k-1\)</span> internal branching productions.</li>
+</ul>
+<p>Thus it uses exactly <span class="math inline">\(2k-1\)</span> production steps.</p>
+<p>This bounded structure supports algorithms for the <strong>membership problem</strong>:</p>
+<blockquote class="blockquote">
+<p>Given a CFG <span class="math inline">\(G\)</span> and a string <span class="math inline">\(w\)</span>, is <span class="math inline">\(w\in L(G)\)</span>?</p>
+</blockquote>
+<p>The CYK algorithm, for example, uses CNF to solve membership with dynamic programming. This is an early example of connecting a formal model with questions of decidability and algorithmic complexity.</p>
+</section>
+<section id="proving-that-a-grammar-is-correct" class="level2">
+<h2 class="anchored" data-anchor-id="proving-that-a-grammar-is-correct">Proving that a grammar is correct</h2>
+<p>Given a proposed grammar <span class="math inline">\(G\)</span> for a target language <span class="math inline">\(L\)</span>, examples are not enough. We must prove set equality:</p>
+<p><span class="math display">\[
+L=L(G).
+\]</span></p>
+<p>This requires both inclusions.</p>
+<section id="completeness-lsubseteq-lg" class="level3">
+<h3 class="anchored" data-anchor-id="completeness-lsubseteq-lg">Completeness: <span class="math inline">\(L\subseteq L(G)\)</span></h3>
+<p>Every intended string can be generated by the grammar. A proof usually uses induction to explain how to derive arbitrary strings in <span class="math inline">\(L\)</span>.</p>
+</section>
+<section id="soundness-lgsubseteq-l" class="level3">
+<h3 class="anchored" data-anchor-id="soundness-lgsubseteq-l">Soundness: <span class="math inline">\(L(G)\subseteq L\)</span></h3>
+<p>Every string generated by the grammar has the required property. A proof usually uses induction on the derivation or parse tree and considers every possible production.</p>
+<p>The two directions answer different questions:</p>
+<ul>
+<li>Does the grammar generate <strong>enough</strong> strings?</li>
+<li>Does the grammar generate <strong>only</strong> correct strings?</li>
+</ul>
+</section>
+</section>
+<section id="correctness-example-0n1nnge0" class="level2">
+<h2 class="anchored" data-anchor-id="correctness-example-0n1nnge0">Correctness example: <span class="math inline">\(\{0^n1^n:n\ge0\}\)</span></h2>
+<p>Let</p>
+<p><span class="math display">\[
+G:S\rightarrow\varepsilon\mid0S1
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+L=\{0^n1^n:n\ge0\}.
+\]</span></p>
+<section id="prove-lsubseteq-lg" class="level3">
+<h3 class="anchored" data-anchor-id="prove-lsubseteq-lg">Prove <span class="math inline">\(L\subseteq L(G)\)</span></h3>
+<p>We use induction on <span class="math inline">\(n\)</span>.</p>
+<ul>
+<li><p><strong>Base case:</strong> For <span class="math inline">\(n=0\)</span>, <span class="math inline">\(0^01^0=\varepsilon\)</span>, and <span class="math inline">\(S\Rightarrow\varepsilon\)</span>.</p></li>
+<li><p><strong>Inductive hypothesis:</strong> Assume <span class="math inline">\(S\Rightarrow^*0^n1^n\)</span>.</p></li>
+<li><p><strong>Inductive step:</strong> Then</p>
+<p><span class="math display">\[
+S\Rightarrow0S1\Rightarrow^*0(0^n1^n)1=0^{n+1}1^{n+1}.
+\]</span></p></li>
+</ul>
+<p>Therefore, every string in <span class="math inline">\(L\)</span> is generated by <span class="math inline">\(G\)</span>.</p>
+</section>
+<section id="prove-lgsubseteq-l" class="level3">
+<h3 class="anchored" data-anchor-id="prove-lgsubseteq-l">Prove <span class="math inline">\(L(G)\subseteq L\)</span></h3>
+<p>Use induction on the number of recursive applications of <span class="math inline">\(S\rightarrow0S1\)</span>.</p>
+<ul>
+<li>Applying it zero times and then using <span class="math inline">\(S\rightarrow\varepsilon\)</span> produces <span class="math inline">\(\varepsilon=0^01^0\)</span>.</li>
+<li>If <span class="math inline">\(n\)</span> applications produce <span class="math inline">\(0^n1^n\)</span>, one additional application produces <span class="math inline">\(0^{n+1}1^{n+1}\)</span>.</li>
+</ul>
+<p>No other productions exist, so every generated string belongs to <span class="math inline">\(L\)</span>. Hence</p>
+<p><span class="math display">\[
+L(G)=\{0^n1^n:n\ge0\}.
+\]</span></p>
+</section>
+</section>
+<section id="correctness-example-an-even-number-of-zeros" class="level2">
+<h2 class="anchored" data-anchor-id="correctness-example-an-even-number-of-zeros">Correctness example: an even number of zeros</h2>
+<p>Consider</p>
+<p><span class="math display">\[
+G:S\rightarrow\varepsilon\mid S1\mid S0S0.
+\]</span></p>
+<p>We claim that <span class="math inline">\(G\)</span> generates exactly the binary strings containing an even number of <code>0</code>s.</p>
+<section id="soundness" class="level3">
+<h3 class="anchored" data-anchor-id="soundness">Soundness</h3>
+<p>Proceed by induction on the parse tree.</p>
+<ul>
+<li><p><span class="math inline">\(S\rightarrow\varepsilon\)</span> contributes zero <code>0</code>s.</p></li>
+<li><p>If <span class="math inline">\(S\Rightarrow^*w\)</span> has an even number of <code>0</code>s, then <span class="math inline">\(S1\Rightarrow^*w1\)</span> has the same number.</p></li>
+<li><p>If two occurrences of <span class="math inline">\(S\)</span> derive <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span>, each with an even number of <code>0</code>s, then</p>
+<p><span class="math display">\[
+S0S0\Rightarrow^*u0v0
+\]</span></p>
+<p>has an even number from <span class="math inline">\(u\)</span>, an even number from <span class="math inline">\(v\)</span>, and two additional <code>0</code>s.</p></li>
+</ul>
+<p>Thus every generated string has an even number of <code>0</code>s.</p>
+</section>
+<section id="completeness" class="level3">
+<h3 class="anchored" data-anchor-id="completeness">Completeness</h3>
+<p>For the reverse inclusion, induct on string length and consider how a target string can be decomposed:</p>
+<ul>
+<li>a final <code>1</code> can be produced with <span class="math inline">\(S\rightarrow S1\)</span>;</li>
+<li>when the string contains <code>0</code>s, select two <code>0</code>s that divide it into portions with even-zero structure and use <span class="math inline">\(S\rightarrow S0S0\)</span>; and</li>
+<li>the empty string uses <span class="math inline">\(S\rightarrow\varepsilon\)</span>.</li>
+</ul>
+<p>This direction requires more care because we must show that every arrangement of an even number of <code>0</code>s admits a decomposition matching one of the productions.</p>
+</section>
+<section id="example-derivation" class="level3">
+<h3 class="anchored" data-anchor-id="example-derivation">Example derivation</h3>
+<p>The string <code>010100</code> can be generated by recursively decomposing it around pairs of <code>0</code>s:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-1/slides/slide-42.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>A derivation of <code>010100</code> using the grammar <span class="math inline">\(S\rightarrow\varepsilon\mid S1\mid S0S0\)</span>.</figcaption>
+</figure>
+</div>
+<p>The construction used to derive the string mirrors the cases used in the inductive completeness proof.</p>
+</section>
+</section>
+<section id="the-larger-grammar-hierarchy" class="level2">
+<h2 class="anchored" data-anchor-id="the-larger-grammar-hierarchy">The larger grammar hierarchy</h2>
+<p>Context-free grammars are more powerful than regular expressions, but they still impose a major restriction: the left-hand side of every rule must be one variable.</p>
+<p>More general grammar systems relax this restriction:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Grammar type</th>
+<th>Representative production</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Context-free</td>
+<td><span class="math inline">\(A\rightarrow BCD\)</span> or <span class="math inline">\(A\rightarrow a\)</span></td>
+</tr>
+<tr class="even">
+<td>Context-sensitive</td>
+<td><span class="math inline">\(XAY\rightarrow XBCDY\)</span></td>
+</tr>
+<tr class="odd">
+<td>Unrestricted</td>
+<td><span class="math inline">\(XAY\rightarrow BCD\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-1/slides/slide-44.png" class="img-fluid figure-img" style="width:68.0%"></p>
+<figcaption>Context-free languages form another region inside the full space of languages.</figcaption>
+</figure>
+</div>
+<p>The next machine model—the pushdown automaton—will explain operationally why CFGs can handle nested and matched structures that finite automata cannot.</p>
+</section>
+<section id="check-your-understanding" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h2>
+<ol type="1">
+<li>How is a grammar a recursive definition of a language?</li>
+<li>What is the difference between a terminal and a variable?</li>
+<li>Why is <span class="math inline">\(\varepsilon\)</span> not a terminal symbol?</li>
+<li>What does a parse tree capture that a derivation sequence may obscure?</li>
+<li>How can two different derivation orders represent the same parse tree?</li>
+<li>What makes a grammar ambiguous?</li>
+<li>Why are CFLs not closed under intersection or complement?</li>
+<li>Why must grammar correctness be proved in two directions?</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

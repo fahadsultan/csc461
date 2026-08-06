@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.56">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Finite Automata</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./logo.png" alt="" class="navbar-logo">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-syllabus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Syllabus</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-syllabus">    
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./dfa.html">Finite Automata</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dfa.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Finite Automata</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nondeterminism.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nondeterminism</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regularexpressions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Regular Expressions</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nonregular.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonregular Languages</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#two-opening-problems" id="toc-two-opening-problems" class="nav-link active" data-scroll-target="#two-opening-problems">Two opening problems</a></li>
+  <li><a href="#models-of-computation" id="toc-models-of-computation" class="nav-link" data-scroll-target="#models-of-computation">Models of computation</a></li>
+  <li><a href="#recall-languages-as-problems" id="toc-recall-languages-as-problems" class="nav-link" data-scroll-target="#recall-languages-as-problems">Recall: languages as problems</a></li>
+  <li><a href="#deterministic-finite-automata" id="toc-deterministic-finite-automata" class="nav-link" data-scroll-target="#deterministic-finite-automata">Deterministic finite automata</a></li>
+  <li><a href="#tracing-a-dfa" id="toc-tracing-a-dfa" class="nav-link" data-scroll-target="#tracing-a-dfa">Tracing a DFA</a></li>
+  <li><a href="#dfas-in-practice" id="toc-dfas-in-practice" class="nav-link" data-scroll-target="#dfas-in-practice">DFAs in practice</a></li>
+  <li><a href="#dfa-design-example" id="toc-dfa-design-example" class="nav-link" data-scroll-target="#dfa-design-example">DFA design example</a></li>
+  <li><a href="#more-dfa-design-exercises" id="toc-more-dfa-design-exercises" class="nav-link" data-scroll-target="#more-dfa-design-exercises">More DFA design exercises</a></li>
+  <li><a href="#regular-languages" id="toc-regular-languages" class="nav-link" data-scroll-target="#regular-languages">Regular languages</a></li>
+  <li><a href="#formal-definition-of-a-dfa" id="toc-formal-definition-of-a-dfa" class="nav-link" data-scroll-target="#formal-definition-of-a-dfa">Formal definition of a DFA</a></li>
+  <li><a href="#extending-the-transition-function-to-strings" id="toc-extending-the-transition-function-to-strings" class="nav-link" data-scroll-target="#extending-the-transition-function-to-strings">Extending the transition function to strings</a></li>
+  <li><a href="#closure-properties-of-regular-languages" id="toc-closure-properties-of-regular-languages" class="nav-link" data-scroll-target="#closure-properties-of-regular-languages">Closure properties of regular languages</a></li>
+  <li><a href="#closure-under-complement" id="toc-closure-under-complement" class="nav-link" data-scroll-target="#closure-under-complement">Closure under complement</a></li>
+  <li><a href="#closure-under-union" id="toc-closure-under-union" class="nav-link" data-scroll-target="#closure-under-union">Closure under union</a></li>
+  <li><a href="#why-concatenation-is-trickier" id="toc-why-concatenation-is-trickier" class="nav-link" data-scroll-target="#why-concatenation-is-trickier">Why concatenation is trickier</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check your understanding</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Finite Automata</h1>
+<p class="subtitle lead">Deterministic machines, language recognition, and closure properties</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="two-opening-problems" class="level2">
+<h2 class="anchored" data-anchor-id="two-opening-problems">Two opening problems</h2>
+<p>Consider these two programming problems:</p>
+<ol type="1">
+<li>Design a program that takes any input word and outputs <code>1</code> when the length of the word is a multiple of four, and <code>0</code> otherwise.</li>
+<li>Design a program that sorts any input sequence of <span class="math inline">\(n\)</span> words, where <span class="math inline">\(n\)</span> may be any natural number.</li>
+</ol>
+<p>How should we measure the complexity of each program? The second problem naturally leads us to count operations as the input grows. The first invites a different question: <strong>how much memory must a machine retain while reading the input?</strong></p>
+<p>To determine whether a word’s length is divisible by four, we do not need to remember the entire word or even its exact length. We only need to remember the current remainder modulo four. Four possible situations—and therefore four states—are enough.</p>
+<p>This is the central idea behind a <strong>finite automaton</strong>: computation using a fixed, finite amount of memory.</p>
+</section>
+<section id="models-of-computation" class="level2">
+<h2 class="anchored" data-anchor-id="models-of-computation">Models of computation</h2>
+<p>The purpose of a computational model is to isolate the essential capabilities of computers and programs so that we can reason about them mathematically.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Machine</th>
+<th>Memory or capability</th>
+<th>Associated languages</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Finite automaton</td>
+<td>A finite set of states</td>
+<td>Regular languages</td>
+</tr>
+<tr class="even">
+<td>Pushdown automaton</td>
+<td>A finite control plus a stack</td>
+<td>Context-free languages</td>
+</tr>
+<tr class="odd">
+<td>Turing machine</td>
+<td>A finite control plus an unbounded tape</td>
+<td>Recursive and recursively enumerable languages</td>
+</tr>
+</tbody>
+</table>
+<p>Finite automata are our first—and least powerful—model.</p>
+</section>
+<section id="recall-languages-as-problems" class="level2">
+<h2 class="anchored" data-anchor-id="recall-languages-as-problems">Recall: languages as problems</h2>
+<p>For a language <span class="math inline">\(L\)</span> and an input string <span class="math inline">\(s\)</span>, language recognition asks:</p>
+<blockquote class="blockquote">
+<p>Is <span class="math inline">\(s\in L\)</span>?</p>
+</blockquote>
+<p>A machine <span class="math inline">\(M\)</span> <strong>recognizes</strong> <span class="math inline">\(L\)</span> if it can correctly answer this question for every possible string <span class="math inline">\(s\)</span>.</p>
+<p>The power of a model of computation can therefore be described by the set of languages its machines can recognize. In this setting:</p>
+<ul>
+<li>a <strong>language</strong> represents a decision problem;</li>
+<li>a string represents a possible input; and</li>
+<li>language recognition represents computation.</li>
+</ul>
+</section>
+<section id="deterministic-finite-automata" class="level2">
+<h2 class="anchored" data-anchor-id="deterministic-finite-automata">Deterministic finite automata</h2>
+<p>A <strong>deterministic finite automaton</strong> (DFA) consists of:</p>
+<ol type="1">
+<li>a finite set of states;</li>
+<li>one designated start state;</li>
+<li>a set of accepting states; and</li>
+<li>a transition function that specifies exactly one next state for each combination of current state and input symbol.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section1-1/slides/slide-5.png" class="img-fluid figure-img" style="width:72.0%"></p>
+<figcaption>The first DFA from the lecture. An incoming arrow marks the start state, and a double circle marks an accepting state.</figcaption>
+</figure>
+</div>
+<p>The machine begins in its start state and reads the input from left to right. Each symbol determines which transition it follows. After the final symbol, the machine accepts precisely when its current state is an accepting state.</p>
+</section>
+<section id="tracing-a-dfa" class="level2">
+<h2 class="anchored" data-anchor-id="tracing-a-dfa">Tracing a DFA</h2>
+<p>Consider the following two-state machine and trace the input <code>101</code> one symbol at a time.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section1-1/slides/slide-6.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>A two-state DFA tracing exercise.</figcaption>
+</figure>
+</div>
+<p>The <strong>language of a machine</strong>, written <span class="math inline">\(L(M)\)</span>, is the set of all strings that the machine accepts:</p>
+<p><span class="math display">\[
+L(M)=\{w\in\Sigma^* : M\text{ accepts }w\}.
+\]</span></p>
+<p>To describe this machine’s language, ask what must be true about a string for its computation to finish in the accepting state.</p>
+<p>Here is a second example:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section1-1/slides/slide-7.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>A three-state DFA language-identification exercise.</figcaption>
+</figure>
+</div>
+<p>Changing only which states are accepting changes the language—even if every transition remains unchanged.</p>
+</section>
+<section id="dfas-in-practice" class="level2">
+<h2 class="anchored" data-anchor-id="dfas-in-practice">DFAs in practice</h2>
+<p>Many systems can be modeled as finite-state machines:</p>
+<ul>
+<li>an on/off switch;</li>
+<li>an automatic door controller;</li>
+<li>an elevator controller;</li>
+<li>word search in a text editor;</li>
+<li>basic email-address validation;</li>
+<li>a newspaper vending machine; and</li>
+<li>pattern-based computer-virus detection.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section1-1/automatic-door.gif" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>An automatic door is a simple example of a system whose behavior can be represented by a finite number of states.</figcaption>
+</figure>
+</div>
+<p>The physical system itself is not literally a DFA. The DFA is a useful abstraction of the states the system can occupy and the events that move it from one state to another.</p>
+</section>
+<section id="dfa-design-example" class="level2">
+<h2 class="anchored" data-anchor-id="dfa-design-example">DFA design example</h2>
+<p>Design a DFA that recognizes strings over <span class="math inline">\(\{0,1\}\)</span> containing an even number of <code>1</code>s.</p>
+<p>The machine only needs to remember one fact about the prefix read so far:</p>
+<ul>
+<li><strong>even:</strong> the number of <code>1</code>s seen so far is even;</li>
+<li><strong>odd:</strong> the number of <code>1</code>s seen so far is odd.</li>
+</ul>
+<p>The even state is both the start state and an accepting state because the empty string <span class="math inline">\(\varepsilon\)</span> contains zero <code>1</code>s. Reading <code>0</code> does not change the parity, while reading <code>1</code> switches between the two states.</p>
+<section id="design-strategy" class="level3">
+<h3 class="anchored" data-anchor-id="design-strategy">Design strategy</h3>
+<p>When designing a DFA:</p>
+<ol type="1">
+<li><strong>Understand the target language.</strong> List strings that belong and strings that do not. Remember to consider <span class="math inline">\(\varepsilon\)</span>.</li>
+<li><strong>Decide what the machine must remember.</strong> Give each distinguishable situation its own state.</li>
+<li><strong>State the meaning of every state.</strong> A state should summarize the relevant property of the input prefix read so far.</li>
+<li><strong>Define every transition.</strong> A DFA must have a transition for every state-symbol pair.</li>
+<li><strong>Trace examples.</strong> Test both accepting and rejecting inputs, including boundary cases.</li>
+</ol>
+</section>
+</section>
+<section id="more-dfa-design-exercises" class="level2">
+<h2 class="anchored" data-anchor-id="more-dfa-design-exercises">More DFA design exercises</h2>
+<p>For strings over <span class="math inline">\(\{0,1\}\)</span>, construct a DFA for each language:</p>
+<ol type="1">
+<li>strings containing exactly two <code>1</code>s;</li>
+<li>strings beginning with <code>01</code>;</li>
+<li>strings ending with <code>01</code>;</li>
+<li>strings beginning and ending with the same symbol;</li>
+<li>strings containing the substring <code>01</code>;</li>
+<li>strings not containing the substring <code>00</code>.</li>
+</ol>
+<p>For each machine, describe what every state means before drawing its transitions.</p>
+<p>Then ask: because a language is a set, how could we modify a DFA for <span class="math inline">\(L\)</span> to obtain one for its complement <span class="math inline">\(\overline{L}\)</span>?</p>
+</section>
+<section id="regular-languages" class="level2">
+<h2 class="anchored" data-anchor-id="regular-languages">Regular languages</h2>
+<p>A language is <strong>regular</strong> if some DFA recognizes it.</p>
+<p>This is a definition, not yet a characterization of what regular languages “look like.” Examples include:</p>
+<ul>
+<li>strings beginning with <code>01</code>;</li>
+<li>strings ending with <code>01</code>;</li>
+<li>strings containing <code>01</code>;</li>
+<li>all strings of length two; and</li>
+<li>the finite language <span class="math inline">\(\{0,11\}\)</span>.</li>
+</ul>
+<section id="finite-and-infinite-languages" class="level3">
+<h3 class="anchored" data-anchor-id="finite-and-infinite-languages">Finite and infinite languages</h3>
+<p>Every finite language is regular. Given finitely many strings, we can construct a finite collection of state paths that accepts exactly those strings.</p>
+<p>A DFA can also recognize an infinite language. Cycles allow the same finite collection of states to process strings of arbitrarily large length. The <strong>number of states</strong> is finite; the language need not be.</p>
+</section>
+</section>
+<section id="formal-definition-of-a-dfa" class="level2">
+<h2 class="anchored" data-anchor-id="formal-definition-of-a-dfa">Formal definition of a DFA</h2>
+<p>A deterministic finite automaton is a five-tuple</p>
+<p><span class="math display">\[
+A=(Q,\Sigma,\delta,q_0,F),
+\]</span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(Q\)</span> is a finite set of states;</li>
+<li><span class="math inline">\(\Sigma\)</span> is a finite input alphabet;</li>
+<li><span class="math inline">\(\delta:Q\times\Sigma\rightarrow Q\)</span> is the transition function;</li>
+<li><span class="math inline">\(q_0\in Q\)</span> is the start state; and</li>
+<li><span class="math inline">\(F\subseteq Q\)</span> is the set of accepting states.</li>
+</ul>
+<p>Defining a DFA requires specifying all five components. A state diagram communicates them compactly:</p>
+<ul>
+<li>circles represent states;</li>
+<li>the unattached incoming arrow identifies <span class="math inline">\(q_0\)</span>;</li>
+<li>double circles identify the states in <span class="math inline">\(F\)</span>; and</li>
+<li>labeled arrows represent values of <span class="math inline">\(\delta\)</span>.</li>
+</ul>
+</section>
+<section id="extending-the-transition-function-to-strings" class="level2">
+<h2 class="anchored" data-anchor-id="extending-the-transition-function-to-strings">Extending the transition function to strings</h2>
+<p>The transition function <span class="math inline">\(\delta\)</span> consumes one symbol. To describe an entire computation, define the <strong>extended transition function</strong></p>
+<p><span class="math display">\[
+\delta^*:Q\times\Sigma^*\rightarrow Q.
+\]</span></p>
+<p>It returns the state reached after starting in state <span class="math inline">\(q\)</span> and reading an entire string <span class="math inline">\(w\)</span>.</p>
+<p>Because strings are recursively defined, <span class="math inline">\(\delta^*\)</span> is also defined recursively.</p>
+<section id="base-case" class="level3">
+<h3 class="anchored" data-anchor-id="base-case">Base case</h3>
+<p>Reading the empty string does not change the state:</p>
+<p><span class="math display">\[
+\delta^*(q,\varepsilon)=q.
+\]</span></p>
+</section>
+<section id="recursive-case" class="level3">
+<h3 class="anchored" data-anchor-id="recursive-case">Recursive case</h3>
+<p>Every nonempty string can be written as <span class="math inline">\(wa\)</span>, where <span class="math inline">\(w\in\Sigma^*\)</span> and <span class="math inline">\(a\in\Sigma\)</span>. First process <span class="math inline">\(w\)</span>, then process its final symbol <span class="math inline">\(a\)</span>:</p>
+<p><span class="math display">\[
+\delta^*(q,wa)=\delta\bigl(\delta^*(q,w),a\bigr).
+\]</span></p>
+<p>The language recognized by <span class="math inline">\(A\)</span> is therefore</p>
+<p><span class="math display">\[
+L(A)=\{w\in\Sigma^*: \delta^*(q_0,w)\in F\}.
+\]</span></p>
+<p>Equivalently,</p>
+<p><span class="math display">\[
+w\in L(A) \iff \delta^*(q_0,w)\in F.
+\]</span></p>
+</section>
+</section>
+<section id="closure-properties-of-regular-languages" class="level2">
+<h2 class="anchored" data-anchor-id="closure-properties-of-regular-languages">Closure properties of regular languages</h2>
+<p>Languages are sets of strings, so familiar set operations can be applied to them. If applying an operation to regular languages always produces another regular language, the regular languages are <strong>closed</strong> under that operation.</p>
+<p>Important operations include:</p>
+<ul>
+<li>union: <span class="math inline">\(A\cup B\)</span>;</li>
+<li>intersection: <span class="math inline">\(A\cap B\)</span>;</li>
+<li>complement: <span class="math inline">\(\overline{A}\)</span>;</li>
+<li>concatenation: <span class="math inline">\(AB\)</span>; and</li>
+<li>Kleene star: <span class="math inline">\(A^*\)</span>.</li>
+</ul>
+<p>The Kleene star contains every string formed by concatenating zero or more strings from <span class="math inline">\(A\)</span>. For example, if</p>
+<p><span class="math display">\[
+A=\{0,11\},
+\]</span></p>
+<p>then</p>
+<p><span class="math display">\[
+A^*=\{\varepsilon,0,11,00,011,110,1111,\ldots\}.
+\]</span></p>
+</section>
+<section id="closure-under-complement" class="level2">
+<h2 class="anchored" data-anchor-id="closure-under-complement">Closure under complement</h2>
+<p><strong>Theorem.</strong> The class of regular languages is closed under complement.</p>
+<p><strong>Proof by construction.</strong> Suppose <span class="math inline">\(L\)</span> is regular. Then a DFA</p>
+<p><span class="math display">\[
+M=(Q,\Sigma,\delta,q_0,F)
+\]</span></p>
+<p>recognizes <span class="math inline">\(L\)</span>. Construct</p>
+<p><span class="math display">\[
+\overline{M}=(Q,\Sigma,\delta,q_0,Q\setminus F).
+\]</span></p>
+<p>The new DFA has the same states and transitions but reverses the accepting status of every state. If <span class="math inline">\(M\)</span> rejects a string, <span class="math inline">\(\overline{M}\)</span> accepts it, and vice versa. Thus</p>
+<p><span class="math display">\[
+L(\overline{M})=\overline{L},
+\]</span></p>
+<p>so <span class="math inline">\(\overline{L}\)</span> is regular. <span class="math inline">\(\square\)</span></p>
+<p>The construction assumes that the DFA’s transition function is total, as required by the formal definition.</p>
+</section>
+<section id="closure-under-union" class="level2">
+<h2 class="anchored" data-anchor-id="closure-under-union">Closure under union</h2>
+<p><strong>Theorem.</strong> The class of regular languages is closed under union.</p>
+<p>Suppose DFAs</p>
+<p><span class="math display">\[
+M_1=(Q_1,\Sigma,\delta_1,q_1,F_1)
+\quad\text{and}\quad
+M_2=(Q_2,\Sigma,\delta_2,q_2,F_2)
+\]</span></p>
+<p>recognize <span class="math inline">\(A_1\)</span> and <span class="math inline">\(A_2\)</span>. Construct a product machine whose states are pairs:</p>
+<p><span class="math display">\[
+M=(Q_1\times Q_2,\Sigma,\delta,(q_1,q_2),F).
+\]</span></p>
+<p>The machine simulates both original DFAs simultaneously:</p>
+<p><span class="math display">\[
+\delta((r_1,r_2),a)
+=
+(\delta_1(r_1,a),\delta_2(r_2,a)).
+\]</span></p>
+<p>It should accept when either component machine accepts, so</p>
+<p><span class="math display">\[
+F=(F_1\times Q_2)\cup(Q_1\times F_2).
+\]</span></p>
+<p>Induction on <span class="math inline">\(|x|\)</span> establishes that</p>
+<p><span class="math display">\[
+\delta^*((r_1,r_2),x)
+=
+(\delta_1^*(r_1,x),\delta_2^*(r_2,x)).
+\]</span></p>
+<p>Therefore, <span class="math inline">\(M\)</span> accepts exactly when <span class="math inline">\(M_1\)</span> accepts or <span class="math inline">\(M_2\)</span> accepts, and</p>
+<p><span class="math display">\[
+L(M)=A_1\cup A_2.
+\]</span></p>
+</section>
+<section id="why-concatenation-is-trickier" class="level2">
+<h2 class="anchored" data-anchor-id="why-concatenation-is-trickier">Why concatenation is trickier</h2>
+<p>To recognize <span class="math inline">\(A_1A_2\)</span>, a machine must accept an input <span class="math inline">\(w\)</span> when it can be split as</p>
+<p><span class="math display">\[
+w=xy,
+\]</span></p>
+<p>where <span class="math inline">\(x\in A_1\)</span> and <span class="math inline">\(y\in A_2\)</span>.</p>
+<p>The difficulty is that the correct split point may not be known while the input is being read. A straightforward product of two DFAs cannot simply decide when the first machine should stop and the second should begin.</p>
+<p>This problem motivates a more flexible model—<strong>nondeterministic finite automata</strong>—which will make closure under concatenation much easier to demonstrate.</p>
+</section>
+<section id="check-your-understanding" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h2>
+<ol type="1">
+<li>Why does a DFA have a fixed amount of memory even when its input may be arbitrarily long?</li>
+<li>What property of the input prefix does each state represent in the even-number-of-<code>1</code>s machine?</li>
+<li>Why does swapping accepting and rejecting states produce the complement language?</li>
+<li>Why does the union construction require ordered pairs of states?</li>
+<li>What makes concatenation harder than union for deterministic machines?</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

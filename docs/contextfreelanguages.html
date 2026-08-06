@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.56">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Properties and Applications of Context-Free Languages</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./logo.png" alt="" class="navbar-logo">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-syllabus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Syllabus</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-syllabus">    
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./contextfreelanguages.html">Properties and Applications of Context-Free Languages</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dfa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finite Automata</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nondeterminism.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nondeterminism</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+ <span class="menu-text">regularexpressions.qmd</span>
+  </li>
+        <li class="sidebar-item">
+ <span class="menu-text">nonregular.qmd</span>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contextfreegrammar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Context-Free Grammars</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pushdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pushdown Automata</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contextfreelanguages.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Properties and Applications of Context-Free Languages</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./turingmachines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Turing Machines</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#properties-of-context-free-languages" id="toc-properties-of-context-free-languages" class="nav-link active" data-scroll-target="#properties-of-context-free-languages">Properties of Context-Free Languages</a>
+  <ul class="collapse">
+  <li><a href="#some-languages-are-not-context-free" id="toc-some-languages-are-not-context-free" class="nav-link" data-scroll-target="#some-languages-are-not-context-free">Some languages are not context-free</a></li>
+  <li><a href="#closure-properties" id="toc-closure-properties" class="nav-link" data-scroll-target="#closure-properties">Closure properties</a></li>
+  <li><a href="#intersection-with-a-regular-language" id="toc-intersection-with-a-regular-language" class="nav-link" data-scroll-target="#intersection-with-a-regular-language">Intersection with a regular language</a></li>
+  <li><a href="#why-familiar-dfa-closure-proofs-fail-for-pdas" id="toc-why-familiar-dfa-closure-proofs-fail-for-pdas" class="nav-link" data-scroll-target="#why-familiar-dfa-closure-proofs-fail-for-pdas">Why familiar DFA closure proofs fail for PDAs</a></li>
+  </ul></li>
+  <li><a href="#deterministic-context-free-languages" id="toc-deterministic-context-free-languages" class="nav-link" data-scroll-target="#deterministic-context-free-languages">Deterministic Context-Free Languages</a>
+  <ul class="collapse">
+  <li><a href="#dpdas-and-dcfls" id="toc-dpdas-and-dcfls" class="nav-link" data-scroll-target="#dpdas-and-dcfls">DPDAs and DCFLs</a></li>
+  <li><a href="#using-complement-to-separate-dcfl-from-cfl" id="toc-using-complement-to-separate-dcfl-from-cfl" class="nav-link" data-scroll-target="#using-complement-to-separate-dcfl-from-cfl">Using complement to separate DCFL from CFL</a></li>
+  </ul></li>
+  <li><a href="#applications-compilers" id="toc-applications-compilers" class="nav-link" data-scroll-target="#applications-compilers">Applications: Compilers</a>
+  <ul class="collapse">
+  <li><a href="#from-source-code-to-structure" id="toc-from-source-code-to-structure" class="nav-link" data-scroll-target="#from-source-code-to-structure">From source code to structure</a></li>
+  <li><a href="#scanning-regular-structure" id="toc-scanning-regular-structure" class="nav-link" data-scroll-target="#scanning-regular-structure">Scanning: regular structure</a></li>
+  <li><a href="#parsing-context-free-structure" id="toc-parsing-context-free-structure" class="nav-link" data-scroll-target="#parsing-context-free-structure">Parsing: context-free structure</a></li>
+  <li><a href="#why-the-generic-pda-construction-is-impractical" id="toc-why-the-generic-pda-construction-is-impractical" class="nav-link" data-scroll-target="#why-the-generic-pda-construction-is-impractical">Why the generic PDA construction is impractical</a></li>
+  <li><a href="#predictive-parsing-example" id="toc-predictive-parsing-example" class="nav-link" data-scroll-target="#predictive-parsing-example">Predictive parsing example</a></li>
+  <li><a href="#parse-tables" id="toc-parse-tables" class="nav-link" data-scroll-target="#parse-tables">Parse tables</a></li>
+  <li><a href="#the-problem-of-left-recursion" id="toc-the-problem-of-left-recursion" class="nav-link" data-scroll-target="#the-problem-of-left-recursion">The problem of left recursion</a></li>
+  <li><a href="#eliminating-immediate-left-recursion" id="toc-eliminating-immediate-left-recursion" class="nav-link" data-scroll-target="#eliminating-immediate-left-recursion">Eliminating immediate left recursion</a></li>
+  <li><a href="#the-problem-of-common-prefixes" id="toc-the-problem-of-common-prefixes" class="nav-link" data-scroll-target="#the-problem-of-common-prefixes">The problem of common prefixes</a></li>
+  <li><a href="#left-factoring" id="toc-left-factoring" class="nav-link" data-scroll-target="#left-factoring">Left factoring</a></li>
+  <li><a href="#ll1-grammars" id="toc-ll1-grammars" class="nav-link" data-scroll-target="#ll1-grammars">LL(1) grammars</a></li>
+  <li><a href="#putting-the-pieces-together" id="toc-putting-the-pieces-together" class="nav-link" data-scroll-target="#putting-the-pieces-together">Putting the pieces together</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check your understanding</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Properties and Applications of Context-Free Languages</h1>
+<p class="subtitle lead">Non-CFLs, deterministic CFLs, and predictive parsing</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="properties-of-context-free-languages" class="level1">
+<h1>Properties of Context-Free Languages</h1>
+<section id="some-languages-are-not-context-free" class="level2">
+<h2 class="anchored" data-anchor-id="some-languages-are-not-context-free">Some languages are not context-free</h2>
+<p>Pushdown automata are more powerful than finite automata, but one stack still imposes limits. A stack is well suited to one nested or matched dependency; it struggles when several independent, unbounded relationships must be enforced simultaneously.</p>
+<p>Examples of languages that are not context-free include:</p>
+<p><span class="math display">\[
+\{a^ib^ic^i:i\ge1\},
+\]</span></p>
+<p><span class="math display">\[
+\{ww:w\in\{a,b\}^*\},
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\{xcx:x\in\{a,b\}^*\}.
+\]</span></p>
+<p>The difficulties are instructive:</p>
+<ul>
+<li><span class="math inline">\(a^ib^ic^i\)</span> requires one count to agree across three separated blocks;</li>
+<li><span class="math inline">\(ww\)</span> requires remembering an arbitrary first half in its original order;</li>
+<li><span class="math inline">\(xcx\)</span> requires reproducing an arbitrary string rather than its reversal; and</li>
+<li>semantic programming-language requirements such as “declare a variable before use” or “the number of arguments must match the number of parameters” may depend on information beyond context-free syntax.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-3-2-4/slides/slide-2.png" class="img-fluid figure-img" style="width:72.0%"></p>
+<figcaption>Examples motivating the boundary of the context-free languages.</figcaption>
+</figure>
+</div>
+<p>There is a pumping lemma for context-free languages, but its decomposition is more complicated than the regular pumping lemma because a PDA can coordinate two regions of a string using its stack. Other tools, such as closure arguments and Ogden’s lemma, are also useful for proving that languages are not context-free.</p>
+</section>
+<section id="closure-properties" class="level2">
+<h2 class="anchored" data-anchor-id="closure-properties">Closure properties</h2>
+<p>The context-free languages are closed under the three <strong>regular operations</strong>:</p>
+<p><span class="math display">\[
+L_1\cup L_2,
+\qquad
+L_1L_2,
+\qquad
+L_1^*.
+\]</span></p>
+<p>These closures follow directly from CFG constructions or nondeterministic PDA constructions.</p>
+<p>However, CFLs are not closed under intersection or complement.</p>
+<section id="not-closed-under-intersection" class="level3">
+<h3 class="anchored" data-anchor-id="not-closed-under-intersection">Not closed under intersection</h3>
+<p>Consider</p>
+<p><span class="math display">\[
+L_1=\{a^ib^ic^j:i,j\ge1\}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+L_2=\{a^ib^jc^j:i,j\ge1\}.
+\]</span></p>
+<p>Each language is context-free: <span class="math inline">\(L_1\)</span> matches the numbers of <code>a</code>s and <code>b</code>s, while <span class="math inline">\(L_2\)</span> matches the numbers of <code>b</code>s and <code>c</code>s. But</p>
+<p><span class="math display">\[
+L_1\cap L_2
+=
+\{a^ib^ic^i:i\ge1\},
+\]</span></p>
+<p>which is not context-free. Therefore, CFLs are not closed under intersection.</p>
+</section>
+<section id="not-closed-under-complement" class="level3">
+<h3 class="anchored" data-anchor-id="not-closed-under-complement">Not closed under complement</h3>
+<p>Suppose CFLs were closed under complement. Because they are closed under union, De Morgan’s law would give</p>
+<p><span class="math display">\[
+L_1\cap L_2
+=
+\overline{\overline{L_1}\cup\overline{L_2}},
+\]</span></p>
+<p>which would make them closed under intersection. This contradicts the preceding example. Therefore, CFLs are not closed under complement.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-3-2-4/slides/slide-3.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Closure properties of context-free languages.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="intersection-with-a-regular-language" class="level2">
+<h2 class="anchored" data-anchor-id="intersection-with-a-regular-language">Intersection with a regular language</h2>
+<p>CFLs are not closed under intersection with one another, but they satisfy an important restricted closure property:</p>
+<blockquote class="blockquote">
+<p><strong>Theorem.</strong> If <span class="math inline">\(L_1\)</span> is context-free and <span class="math inline">\(L_2\)</span> is regular, then <span class="math inline">\(L_1\cap L_2\)</span> is context-free.</p>
+</blockquote>
+<section id="product-construction-intuition" class="level3">
+<h3 class="anchored" data-anchor-id="product-construction-intuition">Product construction intuition</h3>
+<p>Let a PDA recognize <span class="math inline">\(L_1\)</span> and a DFA recognize <span class="math inline">\(L_2\)</span>. Construct a new PDA whose finite control stores a pair</p>
+<p><span class="math display">\[
+(q_P,q_D),
+\]</span></p>
+<p>where <span class="math inline">\(q_P\)</span> is the current PDA state and <span class="math inline">\(q_D\)</span> is the current DFA state. The new machine:</p>
+<ul>
+<li>simulates the PDA’s state and stack behavior;</li>
+<li>updates the DFA component whenever an input symbol is consumed; and</li>
+<li>accepts only when both components accept.</li>
+</ul>
+<p>This succeeds because only one component uses a stack. Attempting the same construction with two arbitrary PDAs would require tracking two independent stacks, which is more powerful than a PDA.</p>
+</section>
+</section>
+<section id="why-familiar-dfa-closure-proofs-fail-for-pdas" class="level2">
+<h2 class="anchored" data-anchor-id="why-familiar-dfa-closure-proofs-fail-for-pdas">Why familiar DFA closure proofs fail for PDAs</h2>
+<section id="intersection" class="level3">
+<h3 class="anchored" data-anchor-id="intersection">Intersection</h3>
+<p>For DFAs, the product construction stores a pair of states. For PDAs, simulating two machines would require a pair of states <strong>and two stacks</strong>. A standard PDA has only one stack, and encoding two independently changing stack tops in one stack is not generally possible.</p>
+</section>
+<section id="complement" class="level3">
+<h3 class="anchored" data-anchor-id="complement">Complement</h3>
+<p>For a complete DFA, every input follows one computation path, so swapping accepting and rejecting states produces the complement.</p>
+<p>For an NPDA, acceptance means that <strong>some</strong> branch accepts. Swapping final and nonfinal states does not transform</p>
+<p><span class="math display">\[
+\exists\text{ an accepting branch}
+\]</span></p>
+<p>into</p>
+<p><span class="math display">\[
+\text{no branch accepts}.
+\]</span></p>
+<p>Branches can also crash, loop through <span class="math inline">\(\varepsilon\)</span>-moves, or finish in different configurations. The DFA argument therefore does not carry over.</p>
+</section>
+</section>
+</section>
+<section id="deterministic-context-free-languages" class="level1">
+<h1>Deterministic Context-Free Languages</h1>
+<section id="dpdas-and-dcfls" class="level2">
+<h2 class="anchored" data-anchor-id="dpdas-and-dcfls">DPDAs and DCFLs</h2>
+<p>A <strong>deterministic pushdown automaton</strong> (DPDA) has at most one legal move from any configuration. Informally, it may not face a choice between multiple transitions, including a choice between consuming input and taking an <span class="math inline">\(\varepsilon\)</span>-transition.</p>
+<p>A language recognized by some DPDA is a <strong>deterministic context-free language</strong> (DCFL).</p>
+<p>Examples include:</p>
+<ul>
+<li>balanced delimiters;</li>
+<li><span class="math inline">\(\{a^nb^n:n\ge0\}\)</span>; and</li>
+<li><span class="math inline">\(\{w\#w^R:w\in\Sigma^*\}\)</span>, where <code>#</code> marks the midpoint.</li>
+</ul>
+<p>Unmarked palindromes require guessing the midpoint and illustrate why nondeterminism can be essential.</p>
+<p>The containment is strict:</p>
+<p><span class="math display">\[
+\mathrm{DCFL}\subsetneq\mathrm{CFL}.
+\]</span></p>
+<p>Unlike CFLs in general, DCFLs are closed under complement, subject to the usual care that the DPDA be placed in a suitable complete form and that end-of-input behavior be explicit.</p>
+</section>
+<section id="using-complement-to-separate-dcfl-from-cfl" class="level2">
+<h2 class="anchored" data-anchor-id="using-complement-to-separate-dcfl-from-cfl">Using complement to separate DCFL from CFL</h2>
+<p>Because DCFLs are closed under complement, any CFL whose complement is not context-free cannot be deterministic context-free.</p>
+<p>Consider</p>
+<p><span class="math display">\[
+A=\{a^ib^jc^k:i\ne j\text{ or }j\ne k,\ i,j,k\ge0\}.
+\]</span></p>
+<p>This language is context-free: it is a union of languages that detect one of the two inequalities.</p>
+<p>Assume for contradiction that <span class="math inline">\(A\)</span> is a DCFL. Then <span class="math inline">\(\overline{A}\)</span> would also be a DCFL and hence a CFL. Intersect it with the regular language <span class="math inline">\(a^*b^*c^*\)</span>:</p>
+<p><span class="math display">\[
+\overline{A}\cap a^*b^*c^*
+=
+\{a^nb^nc^n:n\ge0\}.
+\]</span></p>
+<p>Because CFLs are closed under intersection with regular languages, the right-hand language would be context-free. It is not. Therefore, <span class="math inline">\(A\)</span> is context-free but not deterministic context-free.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-3-2-4/slides/slide-6.png" class="img-fluid figure-img" style="width:72.0%"></p>
+<figcaption>A closure-based proof that a particular CFL is not a DCFL.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="applications-compilers" class="level1">
+<h1>Applications: Compilers</h1>
+<section id="from-source-code-to-structure" class="level2">
+<h2 class="anchored" data-anchor-id="from-source-code-to-structure">From source code to structure</h2>
+<p>Formal-language theory underlies the front end of a compiler:</p>
+<pre class="text"><code>source code → scanner → token stream → parser → parse tree</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-3-2-4/slides/slide-7.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>The scanner and parser phases of a compiler.</figcaption>
+</figure>
+</div>
+<p>The two phases solve different problems:</p>
+<ul>
+<li><strong>Lexical analysis</strong> groups characters into tokens.</li>
+<li><strong>Parsing</strong> organizes those tokens according to a context-free grammar.</li>
+</ul>
+<p>Regular and context-free models therefore work together rather than compete.</p>
+</section>
+<section id="scanning-regular-structure" class="level2">
+<h2 class="anchored" data-anchor-id="scanning-regular-structure">Scanning: regular structure</h2>
+<p>A <strong>scanner</strong>, or lexer, recognizes tokens such as:</p>
+<ul>
+<li>identifiers and reserved words;</li>
+<li>numeric literals;</li>
+<li>string literals;</li>
+<li>punctuation and operators; and</li>
+<li>comments.</li>
+</ul>
+<p>Token classes are commonly specified with regular expressions. For example, a simplified PHP-style variable token might use</p>
+<pre class="regex"><code>\$[A-Za-z0-9]+</code></pre>
+<p>A tool can convert such patterns into finite automata and generate scanner code automatically.</p>
+<p>The scanner usually discards irrelevant whitespace and emits a token stream such as</p>
+<pre class="text"><code>IDENTIFIER  PLUS  INTEGER  SEMICOLON</code></pre>
+<p>This abstraction allows the parser to reason about syntactic categories rather than individual characters.</p>
+</section>
+<section id="parsing-context-free-structure" class="level2">
+<h2 class="anchored" data-anchor-id="parsing-context-free-structure">Parsing: context-free structure</h2>
+<p>A parser determines whether the token stream can be derived from the programming language’s grammar and, if so, constructs a parse tree.</p>
+<p>Consider</p>
+<p><span class="math display">\[
+expr\rightarrow expr+digit\mid expr-digit\mid digit,
+\]</span></p>
+<p><span class="math display">\[
+digit\rightarrow0\mid1\mid2\mid3\mid4\mid5\mid6\mid7\mid8\mid9.
+\]</span></p>
+<p>A leftmost derivation of <code>9-5+2</code> is</p>
+<p><span class="math display">\[
+expr
+\Rightarrow expr+digit
+\Rightarrow expr-digit+digit
+\Rightarrow digit-digit+digit
+\Rightarrow9-digit+digit
+\Rightarrow9-5+digit
+\Rightarrow9-5+2.
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-3-2-4/slides/slide-10.png" class="img-fluid figure-img" style="width:72.0%"></p>
+<figcaption>A parse tree and leftmost derivation for <code>9-5+2</code>.</figcaption>
+</figure>
+</div>
+<p>The parse tree captures the program’s hierarchical structure and guides later phases such as semantic analysis and code generation.</p>
+</section>
+<section id="why-the-generic-pda-construction-is-impractical" class="level2">
+<h2 class="anchored" data-anchor-id="why-the-generic-pda-construction-is-impractical">Why the generic PDA construction is impractical</h2>
+<p>The proof that every CFG has an equivalent PDA is mathematically important, but the constructed PDA is nondeterministic: when a variable is on top of the stack, it guesses which production to apply.</p>
+<p>A real parser cannot efficiently simulate every possible branch. Compiler design therefore asks a more practical question:</p>
+<blockquote class="blockquote">
+<p>Can the next production be chosen deterministically from the current variable and a small amount of upcoming input?</p>
+</blockquote>
+<p>This is the role of <strong>lookahead</strong> and parse tables.</p>
+</section>
+<section id="predictive-parsing-example" class="level2">
+<h2 class="anchored" data-anchor-id="predictive-parsing-example">Predictive parsing example</h2>
+<p>Consider the grammar for balanced square brackets followed by an end marker <span class="math inline">\(\dashv\)</span>:</p>
+<p><span class="math display">\[
+S\rightarrow T\dashv,
+\]</span></p>
+<p><span class="math display">\[
+T\rightarrow[T]T\mid\varepsilon.
+\]</span></p>
+<p>When expanding <span class="math inline">\(T\)</span>:</p>
+<ul>
+<li>if the next symbol is <code>[</code>, use <span class="math inline">\(T\rightarrow[T]T\)</span>;</li>
+<li>if the next symbol is <code>]</code> or <span class="math inline">\(\dashv\)</span>, use <span class="math inline">\(T\rightarrow\varepsilon\)</span>.</li>
+</ul>
+<p>One symbol of lookahead is sufficient to choose the correct production.</p>
+</section>
+<section id="parse-tables" class="level2">
+<h2 class="anchored" data-anchor-id="parse-tables">Parse tables</h2>
+<p>A predictive parse table indexes a production by:</p>
+<ul>
+<li>the variable on top of the parser’s stack; and</li>
+<li>the next input symbol.</li>
+</ul>
+<p>For the bracket grammar:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th><code>[</code></th>
+<th><code>]</code></th>
+<th><span class="math inline">\(\dashv\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(S\)</span></td>
+<td><span class="math inline">\(S\rightarrow T\dashv\)</span></td>
+<td>—</td>
+<td><span class="math inline">\(S\rightarrow T\dashv\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(T\)</span></td>
+<td><span class="math inline">\(T\rightarrow[T]T\)</span></td>
+<td><span class="math inline">\(T\rightarrow\varepsilon\)</span></td>
+<td><span class="math inline">\(T\rightarrow\varepsilon\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-3-2-4/slides/slide-14.png" class="img-fluid figure-img" style="width:66.0%"></p>
+<figcaption>A one-symbol-lookahead parse table for balanced brackets.</figcaption>
+</figure>
+</div>
+<p>A table entry with one production gives a deterministic move. A missing entry reports a syntax error. Multiple competing productions indicate that the grammar is not LL(1) in its current form.</p>
+<p>In a full compiler course, the table is constructed from <strong>FIRST</strong> and <strong>FOLLOW</strong> sets:</p>
+<ul>
+<li><span class="math inline">\(FIRST(\alpha)\)</span> contains tokens that may begin strings derived from <span class="math inline">\(\alpha\)</span>;</li>
+<li><span class="math inline">\(FOLLOW(A)\)</span> contains tokens that may immediately follow variable <span class="math inline">\(A\)</span>; and</li>
+<li>nullable productions use FOLLOW information to decide when <span class="math inline">\(A\rightarrow\varepsilon\)</span> is appropriate.</li>
+</ul>
+</section>
+<section id="the-problem-of-left-recursion" class="level2">
+<h2 class="anchored" data-anchor-id="the-problem-of-left-recursion">The problem of left recursion</h2>
+<p>The equivalent balanced-bracket grammar</p>
+<p><span class="math display">\[
+T\rightarrow T[T]\mid\varepsilon
+\]</span></p>
+<p>is <strong>left recursive</strong>: <span class="math inline">\(T\)</span> can immediately derive a sentential form beginning with <span class="math inline">\(T\)</span> again.</p>
+<p>A top-down parser attempting to expand <span class="math inline">\(T\)</span> may repeatedly apply</p>
+<p><span class="math display">\[
+T\Rightarrow T[T]\Rightarrow T[T][T]\Rightarrow\cdots
+\]</span></p>
+<p>without consuming input. Lookahead cannot determine how many recursive expansions should occur, so the parser may loop forever.</p>
+</section>
+<section id="eliminating-immediate-left-recursion" class="level2">
+<h2 class="anchored" data-anchor-id="eliminating-immediate-left-recursion">Eliminating immediate left recursion</h2>
+<p>Suppose</p>
+<p><span class="math display">\[
+A\rightarrow A\alpha\mid\beta,
+\]</span></p>
+<p>where <span class="math inline">\(\beta\)</span> does not begin with <span class="math inline">\(A\)</span>. Replace it with</p>
+<p><span class="math display">\[
+A\rightarrow\beta A',
+\]</span></p>
+<p><span class="math display">\[
+A'\rightarrow\alpha A'\mid\varepsilon.
+\]</span></p>
+<p>The original grammar describes one <span class="math inline">\(\beta\)</span> followed by zero or more <span class="math inline">\(\alpha\)</span>s. The transformed grammar makes this repetition explicit without left recursion.</p>
+<p>For</p>
+<p><span class="math display">\[
+T\rightarrow T[T]\mid\varepsilon,
+\]</span></p>
+<p>we obtain</p>
+<p><span class="math display">\[
+T\rightarrow U,
+\]</span></p>
+<p><span class="math display">\[
+U\rightarrow[T]U\mid\varepsilon.
+\]</span></p>
+<p>Equivalently, the extra variable can be omitted and the earlier grammar <span class="math inline">\(T\rightarrow[T]T\mid\varepsilon\)</span> used directly.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-3-2-4/slides/slide-16.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>The standard transformation for immediate left recursion.</figcaption>
+</figure>
+</div>
+<p>More general algorithms handle indirect left recursion involving several variables.</p>
+</section>
+<section id="the-problem-of-common-prefixes" class="level2">
+<h2 class="anchored" data-anchor-id="the-problem-of-common-prefixes">The problem of common prefixes</h2>
+<p>Consider the schematic grammar</p>
+<p><span class="math display">\[
+decision\rightarrow\texttt{if then}
+\mid
+\texttt{if then else}.
+\]</span></p>
+<p>After seeing <code>if</code>, one token of lookahead cannot determine which production was intended because both alternatives begin with the same prefix.</p>
+<p>The solution is <strong>left factoring</strong>.</p>
+</section>
+<section id="left-factoring" class="level2">
+<h2 class="anchored" data-anchor-id="left-factoring">Left factoring</h2>
+<p>In general, replace</p>
+<p><span class="math display">\[
+A\rightarrow\alpha\beta_1\mid\alpha\beta_2
+\]</span></p>
+<p>with</p>
+<p><span class="math display">\[
+A\rightarrow\alpha A',
+\]</span></p>
+<p><span class="math display">\[
+A'\rightarrow\beta_1\mid\beta_2.
+\]</span></p>
+<p>The parser consumes the common prefix <span class="math inline">\(\alpha\)</span> before deciding between the remaining alternatives.</p>
+<p>For the schematic decision grammar:</p>
+<p><span class="math display">\[
+decision\rightarrow\texttt{if then}\ decision',
+\]</span></p>
+<p><span class="math display">\[
+decision'\rightarrow\texttt{else}\mid\varepsilon.
+\]</span></p>
+<p>Left factoring delays the choice until enough input has been consumed to distinguish the alternatives.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This toy grammar illustrates common-prefix removal but suppresses the conditions and statement bodies present in a real <code>if</code> grammar. The well-known “dangling else” problem also involves ambiguity and requires an appropriate grammar or language rule associating an <code>else</code> with an <code>if</code>.</p>
+</div>
+</div>
+</section>
+<section id="ll1-grammars" class="level2">
+<h2 class="anchored" data-anchor-id="ll1-grammars">LL(1) grammars</h2>
+<p>An <strong>LL(1)</strong> parser:</p>
+<ul>
+<li>scans the input from <strong>L</strong>eft to right;</li>
+<li>constructs a <strong>L</strong>eftmost derivation; and</li>
+<li>uses <strong>1</strong> token of lookahead.</li>
+</ul>
+<p>An LL(<span class="math inline">\(k\)</span>) parser uses at most <span class="math inline">\(k\)</span> tokens of lookahead to choose each production.</p>
+<p>Removing left recursion and left factoring are important grammar transformations for predictive parsing, but they do not guarantee that every unambiguous CFG becomes LL(1). Some languages require more lookahead or a different parsing strategy, and some context-free languages have no LL(<span class="math inline">\(k\)</span>) grammar for any fixed <span class="math inline">\(k\)</span>.</p>
+<p>Likewise, not every important programming-language rule is context-free. Requirements involving declarations, types, scopes, and agreement between distant program elements are typically checked during <strong>semantic analysis</strong>, after parsing has established the syntactic structure.</p>
+</section>
+<section id="putting-the-pieces-together" class="level2">
+<h2 class="anchored" data-anchor-id="putting-the-pieces-together">Putting the pieces together</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Compiler concern</th>
+<th>Formal model</th>
+<th>Typical implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Token patterns</td>
+<td>Regular languages</td>
+<td>Regex, DFA-based scanner</td>
+</tr>
+<tr class="even">
+<td>Nested syntax</td>
+<td>Context-free languages</td>
+<td>CFG and parser</td>
+</tr>
+<tr class="odd">
+<td>Predictive production choice</td>
+<td>Deterministic parsing discipline</td>
+<td>LL(1) table with lookahead</td>
+</tr>
+<tr class="even">
+<td>Declarations, types, and scope</td>
+<td>Context-sensitive semantic rules</td>
+<td>Symbol tables and semantic analysis</td>
+</tr>
+</tbody>
+</table>
+<p>Theory of computation provides the boundaries and constructions; compiler design chooses representations that are efficient and useful in practice.</p>
+</section>
+<section id="check-your-understanding" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h2>
+<ol type="1">
+<li>Why does intersecting two CFLs suggest the need for two stacks?</li>
+<li>Why does swapping accepting and rejecting states fail for an NPDA?</li>
+<li>Why are DCFLs closed under complement even though CFLs are not?</li>
+<li>What roles do regular and context-free languages play in a compiler?</li>
+<li>Why is the generic CFG-to-PDA construction nondeterministic?</li>
+<li>How does lookahead make predictive parsing deterministic?</li>
+<li>Why does left recursion cause a top-down parser to loop?</li>
+<li>What problem does left factoring solve?</li>
+<li>What do the two letters and the number in “LL(1)” mean?</li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

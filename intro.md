@@ -1,197 +1,320 @@
 ---
-title: Introduction
-toc: true
+title: "Introduction"
+subtitle: "Why study computation—and how do we reason about it?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
 ---
 
+## Why does computation need a theory?
 
-# About Me
+> Computation is what computers do. So who needs theory?
 
-<span style="font-size: 2.0em; font-weight: bold;">
-Syed Fahad Sultan سید فہد سلطان </span> 
+Charles Babbage's **Difference Engine** (1822) was an extraordinary piece of engineering. But building increasingly elaborate machines does not, by itself, tell us what machines can ultimately accomplish—or what limits every possible machine must face.
 
-**Pronunciation**:  <a href="https://en.wikipedia.org/wiki/Sayyid">Saiyyudh</a> <a href="https://en.wikipedia.org/wiki/Fahd">Fahad</a> <a href="https://en.wikipedia.org/wiki/Sultan">Sool-tahn</a>
+![A reconstruction of Charles Babbage's Difference Engine.](images/firstday/babbage-difference-engine.png){fig-align="center" width="75%"}
 
-_Just call me **“Dr. Sultan”**_ (click on the speaker for a short audio clip: [🔈](https://upload.wikimedia.org/wikipedia/commons/c/cd/LL-Q9292_%28aze%29-Azerbaijani_audiorecordings-sultan.wav))
+The history of engines offers a useful analogy. Hero of Alexandria demonstrated the *aeolipile*, an early steam-powered device, in the first century AD. Many centuries later, engineers such as Matthew Boulton and James Watt built increasingly capable steam engines. Yet engineering progress alone did not answer the most fundamental questions about engines.
 
-<br/>
-<center><img style="filter:invert(1)" width="80%" src="assets/name.png"></center>
-<br/>
+::: {layout-ncol=2}
+![Hero of Alexandria's aeolipile.](images/firstday/hero-aeolipile.png)
 
-I am originally from **[Lahore, Pakistan](https://en.wikipedia.org/wiki/Lahore)** and joined **Furman University** in Fall 2022 after earning my Ph.D. in Computer Science from **State University of New York at Stony Brook**.
+![A Boulton and Watt steam engine.](images/firstday/watt-steam-engine.png)
+:::
 
-<br/>
-<center><img width="70%" src="https://i.ibb.co/wJGFKqB/badshahi-mosque.png"></center>
-<br/>
+### Carnot's questions
 
+Nicolas Carnot (1796–1832) asked questions such as:
 
-Fresh out of college, I worked as a professional video game developer for a startup that later got acquired by the Japanese gaming giant **DeNA**. During this time, I was part of the team that built **TapFish**, the top-grossing game worldwide, for two weeks in 2011, on both the App Store and Google Play.
+![Nicolas Carnot.](images/firstday/nicolas-carnot.jpeg){fig-align="right" width="28%"}
 
-<br/>
+- Is the potential work available from a heat source unbounded?
+- Can heat engines be improved by replacing steam with some other fluid or gas?
 
-<table>
-<tr> 
-    <td> <img src="https://fahadsultan.com/csc272_f23/_images/tapfish.jpeg" alt="tapfish" height="175px"> </td>
-    <td> <img src="https://fahadsultan.com/csc272_f23/_images/mobility.gif" alt="mobility" height="175px"> </td>
-    <td> <img src="https://fahadsultan.com/csc272_f23/_images/neuroimaging2.jpeg" alt="neuroimaging2" height="175px"> </td>
-</tr>
-<tr> 
-    <center><td>1. Video games development</td><td> 2. Urban Sensing </td><td> 3. Computational Neuroscience </td></center>
-</tr>
-</table>
-<br/>
+Carnot answered these questions by studying an **abstract model** of a heat engine. His work showed that the efficiency of an ideal engine depends on the temperature difference between its reservoirs. Engines therefore have fundamental limits.
 
-I then went on to work at **Technology for People Initiative**, an applied research lab in my where I mined social media and cell phone data for proxies of socio-economic indicators that allowed more inclusive policy-making for marginalized communities. During these years, I also dabbled in data journalism and helped organize a boot camp on using data for journalists with the support of the International Center for Journalists (ICFJ) and the Knight Foundation.
+![An idealized Carnot cycle.](images/firstday/carnot-cycle.png){fig-align="center" width="65%"}
 
+This theoretical result did not make engineering irrelevant. It gave engineers a better direction in which to work. Rudolf Diesel, for example, used insights derived from Carnot's work while developing an alternative to the steam engine.
 
+![An early diesel engine.](images/firstday/rudolf-diesel-engine.png){fig-align="center" width="42%"}
 
-<!-- <img align="right" width="30%" src="https://i.ibb.co/j6XJkn8/Screen-Shot-2024-05-03-at-12-54-31-PM.png"> -->
+> **Theory drives practice, and practice drives theory.**
 
+## The corresponding questions about computers
 
-In 2015, I moved to **Mecca, Saudi Arabia** to work for the GIS Innovation Center (now Wadi Makkah). There I worked on innovative **urban sensing** techniques for better crowd control during the annual pilgrimage to the city, the largest human gathering in the world every year.
+Carnot's questions have computational analogues:
 
-During my PhD, I worked at the intersection of **computational neuroscience, bioinformatics and machine learning**. My work focused on identifying neurological and genetic biomarkers linking type-2 diabetes with cognitive disorders such as Alzheimer's and other dementias.
+1. **Computability:** Can every problem be solved by a computer?
+2. **Computational power:** Can a computer solve more problems if we change how it operates or what resources it has?
+3. **Complexity:** Which problems can a computer solve in a reasonable amount of time?
 
+To answer these questions precisely, we first need precise definitions:
 
-### How to Reach Me
+- What is a **problem**?
+- What is a **computer**?
+- What does it mean for a computer to **solve** a problem?
+- How do we measure the time or memory required by a solution?
 
-**Office**: Riley Hall 200-H
+Church and Turing addressed the first major question in the 1930s by proposing formal models of general computation. The second remains connected to one of computer science's greatest open questions: whether $P=NP$.
 
-**Email**: fahad.sultan@furman.edu
+This course will not resolve $P$ versus $NP$. It will develop the tools needed to understand what such a question means and what an answer might look like.
 
-<!-- My office hours this semester are **10 - 11:30 AM** on **Mondays** and **Wednesdays**. -->
+![“I can't find an efficient algorithm, but neither can all these famous people.”](images/firstday/complexity-cartoon.png){fig-align="center" width="65%"}
 
-I don’t hold fixed office hours, but I’m available for on-demand meetings in real time. If you’d like to guarantee a time, you can schedule a meeting using this link.
-[https://calendly.com/ssultan-dpq/15-minute-meeting](https://calendly.com/ssultan-dpq/15-minute-meeting).
+## The two major themes of the course
 
+### Computability
 
-<!-- I have an **Open door policy**. I am in my office during work hours most weekdays and my door is only closed if I am in a class or in a meeting. So please drop by.  -->
+**What problems can a computer solve at all?**
 
+Computability identifies the boundary between problems that have algorithmic solutions and those that do not.
 
+### Complexity
 
-<center>
-<img width="60%" style="filter:invert(1)" src="assets/office.png"></img>
-</center>
+**What problems can a computer solve with a reasonable amount of time and memory?**
 
+Complexity distinguishes problems with practical solutions from problems whose solutions require prohibitive resources.
 
-## About the Course
- 
-Course website: **[https://fahadsultan.com/csc272](https://fahadsultan.com/csc272)**
+To investigate both questions, we will use **abstract models of computation**, also called abstract machines.
 
-The **[Syllabus]()** is available on the course website. In particular, please make sure to read the **[Grading]()**, **[Academic Integrity]()** and **[Textbook and other Resources]()** sections carefully.
+## What is a computer?
 
-All of the course content will be posted on this website.
+A computer is something that computes—but that only moves the question:
 
-Important announcements will be made on both the course website homepage and in class. 
+> What is computation?
 
-You are to submit assignments and exams on **[the course Moodle page](https://courses.furman.edu/course/view.php?id=20763)**. I will also upload all of your grades there.
+Rather than beginning with all the details of a modern computer, we will start with very simple machines and gradually add capabilities. These machines are abstract: they omit incidental implementation details and retain the features necessary for reasoning formally.
 
+![Examples considered “computers” in the original lecture.](images/firstday/slides/slide-13.png){fig-align="center" width="75%"}
 
-### How-to knowledge > What-is knowledge
+For each model, we will ask:
 
-<img align="right" style="filter:invert(1)" src="https://enchantedyankee.files.wordpress.com/2012/03/chess-cheat-sheet.jpg?w=921" width="30%">
+- What is the machine allowed to do?
+- What information can it remember?
+- What problems can it solve?
+- What does it mean for the machine to solve a problem?
 
-**Declarative knowledge** is knowledge about facts. It is knowledge that answers the **"What is" questions**. Most courses outside Computer Science are about declarative knowledge.  
+## What is a problem?
 
-In contrast, **Imperative knowledge** is knowledge about how to do things. It is knowledge that answers the **"How to" questions**. 
+A computational **problem** consists of:
 
-While we will spend a non-trivial amount of time in this course on declarative knowledge, the overwhelming majority of this course will focus on imperative knowledge. Your grade in this course will be determined by your ability to apply declarative and more importantly imperative knowledge to solve problems. 
+1. a description of a set of possible **inputs**, and
+2. a description of acceptable **outputs**, including the property a correct output must satisfy.
 
-<img src="https://www.justinkownacki.com/wp-content/uploads/2020/11/QueensGambit_1200.jpg" width="50%" align="right">
+A machine solves a problem if, for **every** valid input, it eventually produces a satisfactory output.
 
-Research shows that there is only one way to acquire imperative knowledge: **Practice, Practice, Practice !**. Practice combined with feedback is the only way to achieve mastery.
+### Decision problems
 
-In this course, you will be given ample opportunities to practice along with regular feedback.
+A **decision problem** has only two possible outputs: *yes* and *no*.
 
-### Assignments 
+More general problems can often be expressed as a sequence of decision problems. Instead of asking “What is $2+2$?”, for example, we could ask:
 
-Approach assignments purely as **opportunities to learn**, prepare for exams and to prepare for your career.
+- Does $2+2=0$? No.
+- Does $2+2=1$? No.
+- Does $2+2=2$? No.
+- Does $2+2=3$? No.
+- Does $2+2=4$? Yes.
 
-<img align="right" style="filter:invert(0.87)" src="https://theteachingdelusioncom.files.wordpress.com/2021/12/practice-feedback-loop.jpg?w=1024" width="40%">
+The set of inputs for which the answer is *yes* forms a **language**.
 
-It is **not worth cheating** on assignments. Just come talk to me if you are struggling with an assignment. I will literally just tell you the answer. 
+## Problems as language recognition
 
-You can schedule a time to get your assignments graded [using this link](https://calendly.com/ssultan-dpq/). 
+Let $L$ be a language and $s$ an input string. The corresponding decision problem is:
 
-<u>**Written Assignments:**</u>
+> Is $s \in L$?
 
-Written assignments are to help you build a deeper understanding of algorithms and math covered in class.  
+A machine $M$ **recognizes** $L$ if it can determine, for every input string $s$, whether $s$ belongs to $L$.
 
-These could simply be math problems or involve tracing algorithms and dry-runs. 
+We can therefore describe the computational power of a kind of machine by describing the set of languages it can recognize.
 
-Both handwritten or typed submissions are acceptable. Submissions, as always, on Moodle. 
+## Models of computation
 
-<u>**Programming Assignments:**</u>
+| Machine | Added capability | Corresponding language description |
+|---|---|---|
+| Finite automaton | A finite number of states | Regular expressions / regular languages |
+| Pushdown automaton | A stack | Context-free grammars / context-free languages |
+| Turing machine | An unbounded tape | Recursive and recursively enumerable languages |
 
-Programming assignments are going to be posted at the start of the lab session each week and will be due in 10 days, unless otherwise specified.
+We will also consider what happens when **nondeterminism** is added to these models.
 
-All **Programming assignments** will be graded through an **in-person code review**. You are to give a walkthrough of your code and be able to answer questions about it. 
+### The Turing machine
 
-During these code review, you will be given feedback on how to improve your code and avoid common mistakes.
+A **Turing machine** is an abstract machine capable of carrying out the primitive steps involved in any algorithmic process.
 
-You should expect questions in the exams similar to assignments.
+The Church–Turing thesis asserts that anything that is effectively computable can be computed by a Turing machine. This gives us a formal working definition:
 
-## AI Policy
+> Computation is that which can be carried out by a Turing machine.
 
-This course encourages you to explore the use of generative artificial intelligence (GAI) tools such as ChatGPT for all assignments and assessments. GAI is a subset of AI that utilizes machine learning models to create new, original content, such as images, text, or music, based on patterns and structures learned from existing data. As is indicated in the University academic integrity policy, use of GAI must be appropriately acknowledged and cited as you would any other source. By submitting assignments in this class, you pledge to affirm that they are your own work and you attribute use of any tools and sources. Violations of this policy will be considered academic misconduct.
+This definition leads to two profound conclusions:
 
-It is your responsibility to assess the validity and applicability of any GAI output that is submitted; you bear the final responsibility. You should be aware that all GAI tools have a tendency to make up incorrect facts and fake citations or confidently reassert factual errors, that code generation models have a tendency to produce inaccurate outputs, and that image generation models can occasionally come up with highly offensive products. You will be responsible for any inaccurate, biased, offensive, or otherwise unethical content you submit regardless of whether it originally comes from you or a GAI tool. Please also note that different classes at Furman may implement different GAI policies, and it is your responsibility to conform to expectations for each course.
+- Some problems cannot be computed by any Turing machine. These are **undecidable problems**.
+- Some theoretically solvable problems require too much time or memory to be practical. These are **intractable problems**.
 
-### Class Participation
+Turing machines are therefore the eventual destination of our study, but we will build toward them using simpler models.
 
-Given the glut of information accessible online and otherwise in this day and age, **meaningful interactions with your peers and teachers is essentially why you are paying your college tuition**. 
+## Alan Turing
 
-To encourage this, I have allocated **5% of your course grade to class participation**. Ways to earn class participation points include:
+The ideas that led to the Turing machine are more fascinating—and more influential—than a brief treatment in a theory textbook can convey. Turing's work helped establish the foundations of computer science, while his life also raises important historical and ethical questions worth studying separately.
 
-1. Coming to class and labs regularly
-2. Asking questions during class
-3. Sharing your thoughts and comments during class discussions
-4. (Optional) Answering questions during class
+::: {layout-ncol=2}
+![A dramatization of Turing and the Bombe.](images/firstday/turing-imitation-game.jpg)
 
-Class participation is somewhat subjective, but I will do my best to be as fair as possible. I will share your overall class participation points with you with each graded exam. 
+![Alan Turing.](images/firstday/alan-turing.jpg)
+:::
 
-### Exams 
+## Course expectations
 
-There will be **three** exams in the course, including the final. The final exam will be cumulative. Exams constitute **60%** of your course grade.
+Key points from the syllabus:
 
-All exams will be on paper and closed-book. Exam 3 will be on the last day of class. 
+- Collaboration can be valuable, but it also has limits and risks.
+- Do not use solutions found online or obtained from previous students.
+- Exams are not collaborative.
+- A one-page reference or “cheat sheet” is allowed on exams.
 
-The finals week will be used for project presentations.
+# Definitions and Proofs
 
-### Giant Asterisk * 
+## The language of computer science
 
-<i><u>**Everything is tentative and subject to change**</u></i>
+We will use the following mathematical objects throughout the course:
 
+- sets and tuples
+- functions and relations
+- graphs
+- alphabets
+- strings
+- languages
+- Boolean logic
 
-<img style="filter:invert(1)" src="assets/complaints.jpeg" width="25%" align="right">
+An important recurring question is:
 
-**Any and all feedback** is welcome! 
+> What makes a definition precise and useful?
 
-I will an anonymous feedback poll on **Moodle**. Please use this to **anonymously** share any feedback. 
- 
-Share **any changes** you want me to make in the course, **at any point in the semester**. You can submit multiple times over the span of the semester.  
+## Defining the natural numbers
 
-Think of it as a _Complaints Box_ for the course.
+Consider the informal definition
 
+$$
+\mathbb{N}=\{1,2,3,\ldots\}.
+$$
 
+The ellipsis communicates an intended pattern, but it is not sufficiently precise to support a formal proof. A recursive definition is better:
 
-## What is _Data Mining_?
+- **Base:** $1$ is a natural number.
+- **Recursive step:** If $i$ is a natural number, then $i+1$ is a natural number.
 
-"Data Mining" is a term from the 1990s, back when it was an exciting and popular new field. Around 2010, people instead started to speak of "big data". Today, the popular term is "data science". There are some who even regard data mining as synonymous with machine learning. There is no question that some data mining appropriately uses algorithms from machine learning. However, during all this time, the concept remained the same: use the most powerful hardware, the most powerful programming systems, and the most efficient algorithms to solve problems in science, commerce, healthcare, government, the humanities, and many other fields of human endeavor. 
+### Theorem: There is no largest natural number
 
-<center><img src="assets/venn.png" width="50%" style="filter:invert(1)"></center>
+**Proof.** Suppose that a largest natural number $x$ exists. By the recursive part of the definition, $x+1$ is also a natural number. But $x+1>x$, contradicting the claim that $x$ is largest. Therefore, no largest natural number exists. $\square$
 
-From the Venn Diagram, the course content is going to cover ✅ Hacking Skills and ✅ Math & Statistics in detail but not ☐ Substantive Expertise. For that missing piece, I strongly encourage you to bring in knowledge from your GERs and other Non-CS department courses into this class and the term project in particular. Nothing would make me happier than to see projects that combines CS with your other interests.
+## What is a proof?
 
-## Expect lots of Programming and lots of Math! 
+A proof is an argument that establishes that a statement is true. Mathematical proofs are convincing because they use precise definitions and accepted rules of inference.
 
-_"But wait, I am not a Math Person!"_ you say!  
+![“I think you should be more explicit here in step two.”](images/firstday/proof-explicit-cartoon.gif){fig-align="right" width="32%"}
 
-There is no such thing as a "_Math Person_". I do recognize, however, that **Math Anxiety** is a real thing and is very common. It is a feeling of fear based on a belief that one is not good at math or that math is inherently difficult. 
+The techniques used in this course include:
 
-Please use this course as an opportunity to overcome your Math anxiety!
+- direct or constructive proof
+- proof by contradiction
+- proof by induction
+- proof by reduction
 
-In this course, the code you write will be mostly math. Most modern _"AI"_ is just that: math, in code.
+In many cases, the goal is to prove an implication $p\rightarrow q$: assuming $p$ is true, demonstrate that $q$ must also be true.
 
-This presents a unique opportunity for you to overcome your Math anxiety. You will be able to see the math in action, be able to visualize the results and have a conversation with it. 
+### Direct or constructive proof
 
-Trust me, there is a tremendous amount of beauty and joy to be found in mathematics. And if beauty and joy aren't really your thing, then let me also assure you there is a lot of money to be made these days by being good at coding math. Either way, the rewards are well worth the effort! 
+To prove $p\rightarrow q$ directly, assume $p$ and use definitions and rules of inference to derive $q$.
+
+When proving that two statements or sets are equivalent, it is often helpful to divide the task into two implications. For example, to prove $P\Leftrightarrow Q$, prove both $P\rightarrow Q$ and $Q\rightarrow P$.
+
+### Proof by contradiction
+
+To prove a statement by contradiction:
+
+1. assume the logical negation of the statement,
+2. show that this assumption leads to a contradiction, and
+3. conclude that the original statement must be true.
+
+The proof that there is no largest natural number is an example: assuming that a largest number exists produces the larger natural number $x+1$.
+
+### Proof by induction
+
+Induction proves that a property holds for every object in a recursively defined, potentially infinite collection.
+
+![Induction is often compared to a chain of falling dominoes.](images/firstday/induction-dominoes.png){fig-align="center" width="65%"}
+
+1. **Define the collection recursively.** This is sometimes implicit, but making it explicit is helpful.
+2. **Base case:** Prove the property for the base object.
+3. **Inductive hypothesis:** Assume the property holds for an arbitrary object or value $k$.
+4. **Inductive step:** Use that hypothesis to prove the property for the next object or value, usually $k+1$.
+
+### Example: Closure of the natural numbers under addition
+
+**Theorem.** The sum of two natural numbers is a natural number.
+
+**Proof.** Let $A$ and $B$ be natural numbers. We proceed by induction on $B$.
+
+**Base case:** Let $B=1$. Since $A$ is a natural number, the recursive definition tells us that $A+1$ is also a natural number.
+
+**Inductive hypothesis:** Assume $A+k$ is a natural number for some natural number $k$.
+
+**Inductive step:** Let $B=k+1$. By the inductive hypothesis, $A+k$ is a natural number. Applying the recursive definition once more, $(A+k)+1=A+(k+1)=A+B$ is a natural number.
+
+Therefore, the natural numbers are closed under addition. $\square$
+
+## Recursive definitions
+
+Recursive definitions are especially useful in theory of computation.
+
+### Sets
+
+- **Base:** $\varnothing$, the empty set, is a set.
+- **Recursive step:** If $S$ is a set, adding one object to $S$ produces a set.
+
+### Alphabets
+
+An **alphabet**, usually written $\Sigma$, is a finite set of symbols.
+
+### Strings
+
+A **string** is a finite sequence of symbols from an alphabet $\Sigma$.
+
+- **Base:** $\varepsilon$, the empty string, is a string.
+- **Recursive step:** If $s$ is a string and $a\in\Sigma$, then $sa$ is a string.
+
+### Languages
+
+A **language** over $\Sigma$ is a set of strings formed from symbols in $\Sigma$.
+
+## Practice with strings and languages
+
+Try proving the following statements:
+
+1. There is no longest string.
+2. The set of strings over an alphabet is closed under concatenation.
+3. Let $L$ be defined recursively by:
+   - $\varepsilon\in L$;
+   - if $s\in L$, then $sa\in L$ and $sab\in L$.
+
+   Prove that every $x\in L$ neither begins with $b$ nor contains two consecutive $b$ symbols.
+
+## Proof-writing tips
+
+- Read the statement carefully and understand every piece of notation.
+- Break equivalence and equality claims into multiple directions:
+  - to prove $P\Leftrightarrow Q$, prove both implications;
+  - to prove $A=B$, prove $A\subseteq B$ and $B\subseteq A$.
+- Search for counterexamples. Even when none exists, the search can reveal why the statement is true.
+- An example can illustrate a claim, but it cannot prove a universal claim.
+- Look for induction when your reasoning sounds like “repeat this for every $n$” or “the pattern continues indefinitely.”
+- Be precise, and explain why each step follows.
+
+## Questions to carry into the course
+
+1. What is the weakest kind of machine capable of solving a given problem?
+2. What additional problems become solvable when a machine gains memory?
+3. Are there problems that no computer can ever solve?
+4. When does a solvable problem become computationally impractical?
+5. How can we prove that a machine has—or lacks—a particular capability?

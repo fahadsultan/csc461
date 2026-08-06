@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.56">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Reducibility and More Undecidable Problems</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./logo.png" alt="" class="navbar-logo">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-syllabus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Syllabus</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-syllabus">    
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./undecidableproblems.html">Reducibility and More Undecidable Problems</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dfa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finite Automata</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nondeterminism.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nondeterminism</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regularexpressions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Regular Expressions</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nonregular.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonregular Languages</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contextfreegrammar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Context-Free Grammars</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pushdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pushdown Automata</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contextfreelanguages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Properties and Applications of Context-Free Languages</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./turingmachines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Turing Machines</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./universalturing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Variants and Universal Turing Machines</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./decidable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Decidable Problems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./undecidability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Undecidability</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./undecidableproblems.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Reducibility and More Undecidable Problems</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#from-one-impossible-problem-to-many" id="toc-from-one-impossible-problem-to-many" class="nav-link active" data-scroll-target="#from-one-impossible-problem-to-many">From one impossible problem to many</a></li>
+  <li><a href="#the-halting-problem" id="toc-the-halting-problem" class="nav-link" data-scroll-target="#the-halting-problem">The Halting Problem</a>
+  <ul class="collapse">
+  <li><a href="#definition" id="toc-definition" class="nav-link" data-scroll-target="#definition">Definition</a></li>
+  <li><a href="#an-oracle-style-reduction" id="toc-an-oracle-style-reduction" class="nav-link" data-scroll-target="#an-oracle-style-reduction">An oracle-style reduction</a></li>
+  <li><a href="#a-mapping-reduction-from-a_tm" id="toc-a-mapping-reduction-from-a_tm" class="nav-link" data-scroll-target="#a-mapping-reduction-from-a_tm">A mapping reduction from (A_{TM})</a></li>
+  <li><a href="#why-the-halting-problem-matters" id="toc-why-the-halting-problem-matters" class="nav-link" data-scroll-target="#why-the-halting-problem-matters">Why the halting problem matters</a></li>
+  </ul></li>
+  <li><a href="#understanding-reductions" id="toc-understanding-reductions" class="nav-link" data-scroll-target="#understanding-reductions">Understanding Reductions</a>
+  <ul class="collapse">
+  <li><a href="#direction-matters" id="toc-direction-matters" class="nav-link" data-scroll-target="#direction-matters">Direction matters</a></li>
+  <li><a href="#the-key-equivalence" id="toc-the-key-equivalence" class="nav-link" data-scroll-target="#the-key-equivalence">The key equivalence</a></li>
+  <li><a href="#composition-with-a-decider" id="toc-composition-with-a-decider" class="nav-link" data-scroll-target="#composition-with-a-decider">Composition with a decider</a></li>
+  </ul></li>
+  <li><a href="#more-undecidable-problems" id="toc-more-undecidable-problems" class="nav-link" data-scroll-target="#more-undecidable-problems">More Undecidable Problems</a>
+  <ul class="collapse">
+  <li><a href="#does-a-tm-accept-the-empty-string" id="toc-does-a-tm-accept-the-empty-string" class="nav-link" data-scroll-target="#does-a-tm-accept-the-empty-string">Does a TM accept the empty string?</a></li>
+  <li><a href="#tm-language-emptiness" id="toc-tm-language-emptiness" class="nav-link" data-scroll-target="#tm-language-emptiness">TM language emptiness</a></li>
+  <li><a href="#does-a-tm-accept-anything" id="toc-does-a-tm-accept-anything" class="nav-link" data-scroll-target="#does-a-tm-accept-anything">Does a TM accept anything?</a></li>
+  <li><a href="#does-a-tm-accept-every-string" id="toc-does-a-tm-accept-every-string" class="nav-link" data-scroll-target="#does-a-tm-accept-every-string">Does a TM accept every string?</a></li>
+  <li><a href="#does-a-tm-recognize-a-regular-language" id="toc-does-a-tm-recognize-a-regular-language" class="nav-link" data-scroll-target="#does-a-tm-recognize-a-regular-language">Does a TM recognize a regular language?</a></li>
+  </ul></li>
+  <li><a href="#rices-theorem" id="toc-rices-theorem" class="nav-link" data-scroll-target="#rices-theorem">Rice’s Theorem</a>
+  <ul class="collapse">
+  <li><a href="#statement" id="toc-statement" class="nav-link" data-scroll-target="#statement">Statement</a></li>
+  <li><a href="#what-rices-theorem-does-not-cover" id="toc-what-rices-theorem-does-not-cover" class="nav-link" data-scroll-target="#what-rices-theorem-does-not-cover">What Rice’s theorem does not cover</a></li>
+  <li><a href="#proof-idea" id="toc-proof-idea" class="nav-link" data-scroll-target="#proof-idea">Proof idea</a></li>
+  <li><a href="#the-machines-in-the-proof" id="toc-the-machines-in-the-proof" class="nav-link" data-scroll-target="#the-machines-in-the-proof">The machines in the proof</a></li>
+  </ul></li>
+  <li><a href="#mapping-reducibility" id="toc-mapping-reducibility" class="nav-link" data-scroll-target="#mapping-reducibility">Mapping Reducibility</a>
+  <ul class="collapse">
+  <li><a href="#formal-definition" id="toc-formal-definition" class="nav-link" data-scroll-target="#formal-definition">Formal definition</a></li>
+  <li><a href="#fundamental-consequences" id="toc-fundamental-consequences" class="nav-link" data-scroll-target="#fundamental-consequences">Fundamental consequences</a></li>
+  <li><a href="#a-reduction-checklist" id="toc-a-reduction-checklist" class="nav-link" data-scroll-target="#a-reduction-checklist">A reduction checklist</a></li>
+  </ul></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">Practice Problems</a>
+  <ul class="collapse">
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check your understanding</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Reducibility and More Undecidable Problems</h1>
+<p class="subtitle lead">Transferring impossibility through computable transformations</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="from-one-impossible-problem-to-many" class="level2">
+<h2 class="anchored" data-anchor-id="from-one-impossible-problem-to-many">From one impossible problem to many</h2>
+<p>We know that <span class="math inline">\(A_{TM}\)</span> is undecidable and that <span class="math inline">\(\overline{A_{TM}}\)</span> is not even Turing-recognizable.</p>
+<p>To prove that additional problems are undecidable, we use <strong>reducibility</strong>:</p>
+<blockquote class="blockquote">
+<p>Transform instances of a known hard problem into instances of a new problem so that solving the new problem would solve the known one.</p>
+</blockquote>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section5-1/slides/slide-2.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Reduction is the main technique for establishing the undecidability of additional problems.</figcaption>
+</figure>
+</div>
+<p>Under the Church–Turing thesis, these results concern all algorithms, not merely programs written in Turing-machine notation.</p>
+</section>
+<section id="the-halting-problem" class="level1">
+<h1>The Halting Problem</h1>
+<section id="definition" class="level2">
+<h2 class="anchored" data-anchor-id="definition">Definition</h2>
+<p>The halting problem is</p>
+<p><span class="math display">\[
+HALT_{TM}
+=
+\{\langle M,w\rangle:M\text{ halts on }w\}.
+\]</span></p>
+<p>Halting includes accepting or rejecting. The no-instances are computations that run forever.</p>
+<p>Turing introduced this problem in his foundational work on computable numbers. It is closely related to</p>
+<p><span class="math display">\[
+A_{TM}
+=
+\{\langle M,w\rangle:M\text{ accepts }w\}.
+\]</span></p>
+</section>
+<section id="an-oracle-style-reduction" class="level2">
+<h2 class="anchored" data-anchor-id="an-oracle-style-reduction">An oracle-style reduction</h2>
+<p>Assume, for contradiction, that a decider <span class="math inline">\(R\)</span> exists for <span class="math inline">\(HALT_{TM}\)</span>. We could decide <span class="math inline">\(A_{TM}\)</span> as follows.</p>
+<p>On input <span class="math inline">\(\langle M,w\rangle\)</span>:</p>
+<ol type="1">
+<li>Run <span class="math inline">\(R\)</span> on <span class="math inline">\(\langle M,w\rangle\)</span>.</li>
+<li>If <span class="math inline">\(R\)</span> says that <span class="math inline">\(M\)</span> does not halt, reject.</li>
+<li>If <span class="math inline">\(R\)</span> says that <span class="math inline">\(M\)</span> halts, simulate <span class="math inline">\(M\)</span> on <span class="math inline">\(w\)</span>.</li>
+<li>Because <span class="math inline">\(R\)</span> guaranteed termination, wait for <span class="math inline">\(M\)</span> to halt.</li>
+<li>Accept if <span class="math inline">\(M\)</span> accepts; reject if <span class="math inline">\(M\)</span> rejects.</li>
+</ol>
+<p>This would decide <span class="math inline">\(A_{TM}\)</span>, contradicting its undecidability. Therefore,</p>
+<p><span class="math display">\[
+HALT_{TM}\text{ is undecidable}.
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section5-1/slides/slide-4.png" class="img-fluid figure-img" style="width:72.0%"></p>
+<figcaption>A hypothetical halting decider would make the TM acceptance problem decidable.</figcaption>
+</figure>
+</div>
+</section>
+<section id="a-mapping-reduction-from-a_tm" class="level2">
+<h2 class="anchored" data-anchor-id="a-mapping-reduction-from-a_tm">A mapping reduction from (A_{TM})</h2>
+<p>Given <span class="math inline">\(\langle M,w\rangle\)</span>, construct a new TM <span class="math inline">\(M'\)</span> that behaves on any input <span class="math inline">\(x\)</span> as follows:</p>
+<pre class="text"><code>M'(x):
+    Simulate M on w.
+    If M accepts w, accept x.
+    If M rejects w, loop forever.</code></pre>
+<p>If <span class="math inline">\(M\)</span> loops on <span class="math inline">\(w\)</span>, then <span class="math inline">\(M'\)</span> also loops. Thus <span class="math inline">\(M'\)</span> halts on a fixed input such as <span class="math inline">\(\varepsilon\)</span> exactly when <span class="math inline">\(M\)</span> accepts <span class="math inline">\(w\)</span>:</p>
+<p><span class="math display">\[
+\langle M,w\rangle\in A_{TM}
+\iff
+\langle M',\varepsilon\rangle\in HALT_{TM}.
+\]</span></p>
+<p>The function</p>
+<p><span class="math display">\[
+f(\langle M,w\rangle)=\langle M',\varepsilon\rangle
+\]</span></p>
+<p>is computable: a TM can mechanically write the description of <span class="math inline">\(M'\)</span> from the descriptions of <span class="math inline">\(M\)</span> and <span class="math inline">\(w\)</span>.</p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+A_{TM}\le_m HALT_{TM}.
+\]</span></p>
+<p>If <span class="math inline">\(HALT_{TM}\)</span> were decidable, composing <span class="math inline">\(f\)</span> with its decider would decide <span class="math inline">\(A_{TM}\)</span>. Hence <span class="math inline">\(HALT_{TM}\)</span> is undecidable.</p>
+</section>
+<section id="why-the-halting-problem-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-the-halting-problem-matters">Why the halting problem matters</h2>
+<p>A halting decider would resolve questions far beyond debugging.</p>
+<p>Suppose a program systematically searches for a counterexample to a mathematical conjecture and halts only when it finds one. A halting decider could tell us whether such a counterexample exists.</p>
+<p>For Fermat’s Last Theorem, one could imagine a program enumerating positive integers <span class="math inline">\(x,y,z,n\)</span> with <span class="math inline">\(n&gt;2\)</span> and halting if</p>
+<p><span class="math display">\[
+x^n+y^n=z^n.
+\]</span></p>
+<p>The theorem says this search never halts. More generally, termination behavior can encode open mathematical questions such as the existence of an odd perfect number.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section5-1/slides/slide-8.png" class="img-fluid figure-img" style="width:72.0%"></p>
+<figcaption>A general solution to halting would answer whether arbitrary searches ever find a result.</figcaption>
+</figure>
+</div>
+<p>Undecidability does not make termination analysis useless. Static analyzers can solve restricted cases, prove termination for many programs, or conservatively report “unknown.” What is impossible is a correct algorithm that settles every program-input pair.</p>
+</section>
+</section>
+<section id="understanding-reductions" class="level1">
+<h1>Understanding Reductions</h1>
+<section id="direction-matters" class="level2">
+<h2 class="anchored" data-anchor-id="direction-matters">Direction matters</h2>
+<p>Write</p>
+<p><span class="math display">\[
+A\le_m B
+\]</span></p>
+<p>when <span class="math inline">\(A\)</span> is mapping reducible to <span class="math inline">\(B\)</span>. This means a computable function transforms each instance <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span> into an instance <span class="math inline">\(f(x)\)</span> of <span class="math inline">\(B\)</span> such that</p>
+<p><span class="math display">\[
+x\in A
+\iff
+f(x)\in B.
+\]</span></p>
+<p>The interpretation is:</p>
+<ul>
+<li>if we could solve <span class="math inline">\(B\)</span>, we could solve <span class="math inline">\(A\)</span>;</li>
+<li><span class="math inline">\(B\)</span> is at least as hard as <span class="math inline">\(A\)</span>; and</li>
+<li><span class="math inline">\(A\)</span> is no harder than <span class="math inline">\(B\)</span>.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section5-1/slides/slide-10.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>A reduction converts an instance of problem <span class="math inline">\(A\)</span> into an equivalent instance of problem <span class="math inline">\(B\)</span>.</figcaption>
+</figure>
+</div>
+<p>To prove that <span class="math inline">\(B\)</span> is hard, reduce <strong>from</strong> a known hard problem <strong>to</strong> <span class="math inline">\(B\)</span>:</p>
+<p><span class="math display">\[
+\text{known hard problem}\le_m\text{new problem}.
+\]</span></p>
+<p>Reversing the direction does not establish the desired conclusion.</p>
+</section>
+<section id="the-key-equivalence" class="level2">
+<h2 class="anchored" data-anchor-id="the-key-equivalence">The key equivalence</h2>
+<p>Every mapping reduction must justify</p>
+<p><span class="math display">\[
+x\in A\iff f(x)\in B.
+\]</span></p>
+<p>Prove both directions:</p>
+<ol type="1">
+<li>if <span class="math inline">\(x\)</span> is a yes-instance of <span class="math inline">\(A\)</span>, then <span class="math inline">\(f(x)\)</span> is a yes-instance of <span class="math inline">\(B\)</span>;</li>
+<li>if <span class="math inline">\(x\)</span> is a no-instance of <span class="math inline">\(A\)</span>, then <span class="math inline">\(f(x)\)</span> is a no-instance of <span class="math inline">\(B\)</span>.</li>
+</ol>
+<p>The conversion must also be total and computable: it must halt and produce a valid output for every encoded input.</p>
+<p>If the equivalence fails in even one case—often when the simulated machine rejects versus loops—the reduction does not work.</p>
+</section>
+<section id="composition-with-a-decider" class="level2">
+<h2 class="anchored" data-anchor-id="composition-with-a-decider">Composition with a decider</h2>
+<p>If <span class="math inline">\(f\)</span> reduces <span class="math inline">\(A\)</span> to <span class="math inline">\(B\)</span> and <span class="math inline">\(D_B\)</span> decides <span class="math inline">\(B\)</span>, then a decider for <span class="math inline">\(A\)</span> is:</p>
+<pre class="text"><code>D_A(x):
+    Compute f(x).
+    Run D_B on f(x).
+    Return D_B's answer.</code></pre>
+<p>Because both computations halt,</p>
+<p><span class="math display">\[
+A\le_m B\text{ and }B\text{ decidable}
+\Longrightarrow
+A\text{ decidable}.
+\]</span></p>
+<p>Taking the contrapositive gives:</p>
+<p><span class="math display">\[
+A\le_m B\text{ and }A\text{ undecidable}
+\Longrightarrow
+B\text{ undecidable}.
+\]</span></p>
+</section>
+</section>
+<section id="more-undecidable-problems" class="level1">
+<h1>More Undecidable Problems</h1>
+<section id="does-a-tm-accept-the-empty-string" class="level2">
+<h2 class="anchored" data-anchor-id="does-a-tm-accept-the-empty-string">Does a TM accept the empty string?</h2>
+<p>Define</p>
+<p><span class="math display">\[
+ACCEPTS_\varepsilon
+=
+\{\langle M\rangle:M\text{ accepts }\varepsilon\}.
+\]</span></p>
+<p>Reduce <span class="math inline">\(A_{TM}\)</span> to <span class="math inline">\(ACCEPTS_\varepsilon\)</span>. Given <span class="math inline">\(\langle M,w\rangle\)</span>, construct <span class="math inline">\(M'\)</span>:</p>
+<pre class="text"><code>M'(x):
+    Ignore x.
+    Write w on the tape.
+    Simulate M on w.
+    Accept exactly if M accepts.</code></pre>
+<p>Then</p>
+<p><span class="math display">\[
+\langle M,w\rangle\in A_{TM}
+\iff
+\langle M'\rangle\in ACCEPTS_\varepsilon.
+\]</span></p>
+<p>A decider for <span class="math inline">\(ACCEPTS_\varepsilon\)</span> would decide <span class="math inline">\(A_{TM}\)</span>. Hence <span class="math inline">\(ACCEPTS_\varepsilon\)</span> is undecidable.</p>
+</section>
+<section id="tm-language-emptiness" class="level2">
+<h2 class="anchored" data-anchor-id="tm-language-emptiness">TM language emptiness</h2>
+<p>Define</p>
+<p><span class="math display">\[
+E_{TM}
+=
+\{\langle M\rangle:L(M)=\varnothing\}.
+\]</span></p>
+<p>Given <span class="math inline">\(\langle M,w\rangle\)</span>, construct <span class="math inline">\(M_1\)</span>:</p>
+<pre class="text"><code>M1(x):
+    If x differs from w, reject.
+    Simulate M on w.
+    Accept if M accepts.</code></pre>
+<p>Then</p>
+<p><span class="math display">\[
+L(M_1)=
+\begin{cases}
+\{w\},&amp;M\text{ accepts }w,\\
+\varnothing,&amp;M\text{ does not accept }w.
+\end{cases}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\langle M,w\rangle\in A_{TM}
+\iff
+\langle M_1\rangle\notin E_{TM}.
+\]</span></p>
+<p>If <span class="math inline">\(E_{TM}\)</span> had a decider, we could run it and reverse its answer to decide <span class="math inline">\(A_{TM}\)</span>. Thus <span class="math inline">\(E_{TM}\)</span> is undecidable. The reversal is legitimate because a decider always halts.</p>
+</section>
+<section id="does-a-tm-accept-anything" class="level2">
+<h2 class="anchored" data-anchor-id="does-a-tm-accept-anything">Does a TM accept anything?</h2>
+<p>Define</p>
+<p><span class="math display">\[
+NONEMPTY_{TM}
+=
+\{\langle M\rangle:L(M)\ne\varnothing\}.
+\]</span></p>
+<p>This is the complement of <span class="math inline">\(E_{TM}\)</span> and is therefore undecidable.</p>
+<p>Alternatively, reduce <span class="math inline">\(ACCEPTS_\varepsilon\)</span> directly. Given <span class="math inline">\(M\)</span>, construct <span class="math inline">\(M'\)</span> that ignores its input and simulates <span class="math inline">\(M\)</span> on <span class="math inline">\(\varepsilon\)</span>:</p>
+<p><span class="math display">\[
+L(M')=
+\begin{cases}
+\Sigma^*,&amp;M\text{ accepts }\varepsilon,\\
+\varnothing,&amp;M\text{ does not accept }\varepsilon.
+\end{cases}
+\]</span></p>
+<p>Thus <span class="math inline">\(M'\)</span> accepts something exactly when <span class="math inline">\(M\)</span> accepts <span class="math inline">\(\varepsilon\)</span>.</p>
+</section>
+<section id="does-a-tm-accept-every-string" class="level2">
+<h2 class="anchored" data-anchor-id="does-a-tm-accept-every-string">Does a TM accept every string?</h2>
+<p>Define</p>
+<p><span class="math display">\[
+ALL_{TM}
+=
+\{\langle M\rangle:L(M)=\Sigma^*\}.
+\]</span></p>
+<p>Use the same construction: <span class="math inline">\(M'\)</span> ignores its input and simulates <span class="math inline">\(M\)</span> on <span class="math inline">\(\varepsilon\)</span>. Then</p>
+<p><span class="math display">\[
+\langle M\rangle\in ACCEPTS_\varepsilon
+\iff
+\langle M'\rangle\in ALL_{TM}.
+\]</span></p>
+<p>Therefore <span class="math inline">\(ALL_{TM}\)</span> is undecidable.</p>
+</section>
+<section id="does-a-tm-recognize-a-regular-language" class="level2">
+<h2 class="anchored" data-anchor-id="does-a-tm-recognize-a-regular-language">Does a TM recognize a regular language?</h2>
+<p>Define</p>
+<p><span class="math display">\[
+REGULAR_{TM}
+=
+\{\langle M\rangle:L(M)\text{ is regular}\}.
+\]</span></p>
+<p>Assume a decider <span class="math inline">\(R\)</span> exists. Given <span class="math inline">\(\langle M,w\rangle\)</span>, construct <span class="math inline">\(M_2\)</span>:</p>
+<pre class="text"><code>M2(x):
+    If x has the form 0^n 1^n, accept.
+    Otherwise simulate M on w.
+    Accept if M accepts w.</code></pre>
+<p>Then</p>
+<p><span class="math display">\[
+L(M_2)=
+\begin{cases}
+\Sigma^*,&amp;M\text{ accepts }w,\\
+\{0^n1^n:n\ge0\},&amp;M\text{ does not accept }w.
+\end{cases}
+\]</span></p>
+<p>The first language is regular; the second is not. Therefore,</p>
+<p><span class="math display">\[
+\langle M,w\rangle\in A_{TM}
+\iff
+\langle M_2\rangle\in REGULAR_{TM}.
+\]</span></p>
+<p>Running <span class="math inline">\(R\)</span> on <span class="math inline">\(\langle M_2\rangle\)</span> would decide <span class="math inline">\(A_{TM}\)</span>, a contradiction. Hence <span class="math inline">\(REGULAR_{TM}\)</span> is undecidable.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section5-1/slides/slide-16.png" class="img-fluid figure-img" style="width:72.0%"></p>
+<figcaption>The regularity reduction makes the constructed language either <span class="math inline">\(\Sigma^*\)</span> or the nonregular language <span class="math inline">\(\{0^n1^n\}\)</span>.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="rices-theorem" class="level1">
+<h1>Rice’s Theorem</h1>
+<section id="statement" class="level2">
+<h2 class="anchored" data-anchor-id="statement">Statement</h2>
+<p>A property of Turing-recognizable languages is <strong>semantic</strong> if it depends only on the language recognized, not on the syntax of the machine description.</p>
+<p>Such a property is <strong>nontrivial</strong> if at least one Turing-recognizable language has it and at least one does not.</p>
+<blockquote class="blockquote">
+<p><strong>Rice’s Theorem.</strong> Every nontrivial semantic property of Turing-recognizable languages is undecidable.</p>
+</blockquote>
+<p>Examples include:</p>
+<ul>
+<li>Is the language empty?</li>
+<li>Is the language finite or infinite?</li>
+<li>Is the language regular?</li>
+<li>Does the language contain the string 001?</li>
+<li>Is the language equal to <span class="math inline">\(\Sigma^*\)</span>?</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section5-1/slides/slide-17.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Rice’s theorem generalizes many reductions concerning properties of the language recognized by a TM.</figcaption>
+</figure>
+</div>
+</section>
+<section id="what-rices-theorem-does-not-cover" class="level2">
+<h2 class="anchored" data-anchor-id="what-rices-theorem-does-not-cover">What Rice’s theorem does not cover</h2>
+<p>Rice’s theorem concerns the <strong>recognized language</strong>, not the machine’s implementation.</p>
+<p>It does not directly apply to questions such as:</p>
+<ul>
+<li>Does the machine have exactly ten states?</li>
+<li>Does its description contain a transition writing symbol 1?</li>
+<li>Does it ever move its head left?</li>
+<li>Does it halt within 100 steps?</li>
+</ul>
+<p>Some behavioral questions are still undecidable, but they require separate arguments.</p>
+</section>
+<section id="proof-idea" class="level2">
+<h2 class="anchored" data-anchor-id="proof-idea">Proof idea</h2>
+<p>Let <span class="math inline">\(P\)</span> be a nontrivial property. First assume</p>
+<p><span class="math display">\[
+\varnothing\notin P.
+\]</span></p>
+<p>Because <span class="math inline">\(P\)</span> is nontrivial, choose a TM <span class="math inline">\(T_P\)</span> whose language has property <span class="math inline">\(P\)</span>.</p>
+<p>Assume a decider <span class="math inline">\(D_P\)</span> exists for the question “Does <span class="math inline">\(L(T)\)</span> have property <span class="math inline">\(P\)</span>?” We use it to decide <span class="math inline">\(A_{TM}\)</span>.</p>
+<p>Given <span class="math inline">\(\langle M,w\rangle\)</span>, construct <span class="math inline">\(N\)</span>:</p>
+<pre class="text"><code>N(x):
+    Simulate M on w.
+    If M accepts w, simulate T_P on x.
+    Accept exactly when T_P accepts x.</code></pre>
+<p>Then</p>
+<p><span class="math display">\[
+L(N)=
+\begin{cases}
+L(T_P),&amp;M\text{ accepts }w,\\
+\varnothing,&amp;M\text{ does not accept }w.
+\end{cases}
+\]</span></p>
+<p>Because <span class="math inline">\(L(T_P)\)</span> has <span class="math inline">\(P\)</span> and <span class="math inline">\(\varnothing\)</span> does not,</p>
+<p><span class="math display">\[
+\langle M,w\rangle\in A_{TM}
+\iff
+\langle N\rangle\in P.
+\]</span></p>
+<p>The supposed decider <span class="math inline">\(D_P\)</span> would decide <span class="math inline">\(A_{TM}\)</span>, a contradiction.</p>
+<p>If <span class="math inline">\(\varnothing\in P\)</span>, apply the argument to the complementary property “does not have <span class="math inline">\(P\)</span>,” which is also nontrivial. Decidability of <span class="math inline">\(P\)</span> and its negation are equivalent by reversing a decider’s output.</p>
+</section>
+<section id="the-machines-in-the-proof" class="level2">
+<h2 class="anchored" data-anchor-id="the-machines-in-the-proof">The machines in the proof</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(M\)</span></td>
+<td>Machine from the <span class="math inline">\(A_{TM}\)</span> input</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(w\)</span></td>
+<td>Input paired with <span class="math inline">\(M\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(T_P\)</span></td>
+<td>Fixed machine whose language has property <span class="math inline">\(P\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(N\)</span></td>
+<td>Constructed machine whose language depends on whether <span class="math inline">\(M\)</span> accepts <span class="math inline">\(w\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(D_P\)</span></td>
+<td>Hypothetical decider for property <span class="math inline">\(P\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(D_A\)</span></td>
+<td>Resulting impossible decider for <span class="math inline">\(A_{TM}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The creative heart is the equivalence</p>
+<p><span class="math display">\[
+M\text{ accepts }w
+\iff
+L(N)\text{ has }P.
+\]</span></p>
+</section>
+</section>
+<section id="mapping-reducibility" class="level1">
+<h1>Mapping Reducibility</h1>
+<section id="formal-definition" class="level2">
+<h2 class="anchored" data-anchor-id="formal-definition">Formal definition</h2>
+<p>Language <span class="math inline">\(A\)</span> is <strong>mapping reducible</strong> to language <span class="math inline">\(B\)</span>, written</p>
+<p><span class="math display">\[
+A\le_m B,
+\]</span></p>
+<p>if there is a total computable function</p>
+<p><span class="math display">\[
+f:\Sigma^*\rightarrow\Sigma^*
+\]</span></p>
+<p>such that every <span class="math inline">\(w\)</span> satisfies</p>
+<p><span class="math display">\[
+w\in A
+\iff
+f(w)\in B.
+\]</span></p>
+<p>The function <span class="math inline">\(f\)</span> is called a mapping reduction or many-one reduction.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section5-1/slides/slide-21.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>A computable mapping transforms every instance while preserving yes and no answers.</figcaption>
+</figure>
+</div>
+<p>This is stricter than merely using a solver for <span class="math inline">\(B\)</span> as an arbitrary subroutine. A mapping reduction makes one computable transformation and asks one membership question about the result.</p>
+</section>
+<section id="fundamental-consequences" class="level2">
+<h2 class="anchored" data-anchor-id="fundamental-consequences">Fundamental consequences</h2>
+<section id="decidability-transfers-downward" class="level3">
+<h3 class="anchored" data-anchor-id="decidability-transfers-downward">Decidability transfers downward</h3>
+<p>If <span class="math inline">\(A\le_m B\)</span> and <span class="math inline">\(B\)</span> is decidable, then <span class="math inline">\(A\)</span> is decidable.</p>
+</section>
+<section id="undecidability-transfers-upward" class="level3">
+<h3 class="anchored" data-anchor-id="undecidability-transfers-upward">Undecidability transfers upward</h3>
+<p>Taking the contrapositive:</p>
+<p><span class="math display">\[
+A\le_m B
+\quad\text{and}\quad
+A\text{ undecidable}
+\Longrightarrow
+B\text{ undecidable}.
+\]</span></p>
+</section>
+<section id="recognizability-transfers-downward" class="level3">
+<h3 class="anchored" data-anchor-id="recognizability-transfers-downward">Recognizability transfers downward</h3>
+<p>If <span class="math inline">\(A\le_m B\)</span> and <span class="math inline">\(B\)</span> is recognizable, then <span class="math inline">\(A\)</span> is recognizable.</p>
+</section>
+<section id="nonrecognizability-transfers-upward" class="level3">
+<h3 class="anchored" data-anchor-id="nonrecognizability-transfers-upward">Nonrecognizability transfers upward</h3>
+<p>Taking the contrapositive:</p>
+<p><span class="math display">\[
+A\le_m B
+\quad\text{and}\quad
+A\text{ not recognizable}
+\Longrightarrow
+B\text{ not recognizable}.
+\]</span></p>
+<p>This makes <span class="math inline">\(\overline{A_{TM}}\)</span> a useful source problem for proving that other languages are not recognizable.</p>
+</section>
+</section>
+<section id="a-reduction-checklist" class="level2">
+<h2 class="anchored" data-anchor-id="a-reduction-checklist">A reduction checklist</h2>
+<p>When writing a reduction proof:</p>
+<ol type="1">
+<li>Define the source and target languages precisely.</li>
+<li>State the known status of the source problem.</li>
+<li>Assume a decider or recognizer for the target when using contradiction.</li>
+<li>Define the computable transformation on an arbitrary source instance.</li>
+<li>Explain how the produced machine behaves in every relevant case.</li>
+<li>Prove the iff statement in both directions.</li>
+<li>Describe the resulting solver for the source problem.</li>
+<li>State the contradiction and conclusion.</li>
+</ol>
+<p>The proof resides in the computable transformation and its correctness, not in a claim that two problems merely seem equally difficult.</p>
+</section>
+</section>
+<section id="practice-problems" class="level1">
+<h1>Practice Problems</h1>
+<p>Determine whether each problem is decidable. If you claim undecidability, identify a suitable source problem and outline the reduction.</p>
+<ol type="1">
+<li>Given a TM <span class="math inline">\(T\)</span>, does it ever leave its initial state when started on a blank tape?</li>
+<li>Given a TM <span class="math inline">\(T\)</span> and a designated nonhalting state <span class="math inline">\(q\)</span>, does <span class="math inline">\(T\)</span> ever enter <span class="math inline">\(q\)</span> when started on a blank tape?</li>
+<li>Given <span class="math inline">\(\langle T,w\rangle\)</span>, does <span class="math inline">\(T\)</span> loop forever on <span class="math inline">\(w\)</span>?</li>
+<li>Given a TM <span class="math inline">\(T\)</span>, is there any input on which <span class="math inline">\(T\)</span> loops forever?</li>
+<li>Given <span class="math inline">\(\langle T,a\rangle\)</span>, does <span class="math inline">\(T\)</span> ever write tape symbol <span class="math inline">\(a\)</span> on some input?</li>
+<li>Given two TMs, is one recognized language a subset of the other?</li>
+</ol>
+<p>For each, ask first whether it is a semantic property of <span class="math inline">\(L(T)\)</span>, making Rice’s theorem relevant, or a property of the machine’s execution, requiring a direct reduction.</p>
+<section id="check-your-understanding" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h2>
+<ol type="1">
+<li>What does <span class="math inline">\(A\le_m B\)</span> say about the relative difficulty of <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>?</li>
+<li>Which direction should a reduction go when proving <span class="math inline">\(B\)</span> undecidable?</li>
+<li>Why must the transformation be computable and always halt?</li>
+<li>Why is the iff statement more than a formality?</li>
+<li>How does the reduction to <span class="math inline">\(HALT_{TM}\)</span> handle rejection differently from acceptance?</li>
+<li>What distinguishes a semantic property from a syntactic property of a TM?</li>
+<li>Why does Rice’s theorem require the property to be nontrivial?</li>
+<li>How can mapping reductions prove nonrecognizability as well as undecidability?</li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

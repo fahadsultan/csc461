@@ -69,6 +69,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -91,13 +120,20 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./about.html" aria-current="page"> 
+    <a class="nav-link" href="./about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-syllabus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Syllabus</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-syllabus">    
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -112,6 +148,9 @@ ul.task-list li input[type="checkbox"] {
         <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./intro.html">Introduction</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
     </div>
   </nav>
 </header>
@@ -119,8 +158,19 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./about.html" class="sidebar-item-text sidebar-link">
@@ -133,75 +183,78 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Introduction</span></a>
   </div>
 </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./automata.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Automata and Languages</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./regularlanguages.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Regular Languages</span></a>
+  <a href="./dfa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finite Automata</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./contextfree.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Context-Free Languages</span></a>
+  <a href="./nondeterminism.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nondeterminism</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./computabilitytheory.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Computability Theory</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./churchturing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Church-Turing Thesis</span></a>
+  <a href="./regularexpressions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Regular Expressions</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./decidability.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Decidability</span></a>
+  <a href="./nonregular.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonregular Languages</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./reducability.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reducibility</span></a>
+  <a href="./contextfreegrammar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Context-Free Grammars</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./complexitytheory.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Complexity Theory</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./intractability.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Intractability</span></a>
+  <a href="./pushdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pushdown Automata</span></a>
   </div>
 </li>
-      </ul>
-  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contextfreelanguages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Properties and Applications of Context-Free Languages</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./turingmachines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Turing Machines</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./universalturing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Variants and Universal Turing Machines</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./decidable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Decidable Problems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./undecidability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Undecidability</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./undecidableproblems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reducibility and More Undecidable Problems</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -211,23 +264,25 @@ ul.task-list li input[type="checkbox"] {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#about-me" id="toc-about-me" class="nav-link active" data-scroll-target="#about-me">About Me</a>
   <ul class="collapse">
-  <li><a href="#how-to-reach-me" id="toc-how-to-reach-me" class="nav-link" data-scroll-target="#how-to-reach-me">How to Reach Me</a></li>
-  <li><a href="#about-the-course" id="toc-about-the-course" class="nav-link" data-scroll-target="#about-the-course">About the Course</a>
+  <li><a href="#why-does-computation-need-a-theory" id="toc-why-does-computation-need-a-theory" class="nav-link active" data-scroll-target="#why-does-computation-need-a-theory">Why does computation need a theory?</a></li>
+  <li><a href="#the-corresponding-questions-about-computers" id="toc-the-corresponding-questions-about-computers" class="nav-link" data-scroll-target="#the-corresponding-questions-about-computers">The corresponding questions about computers</a></li>
+  <li><a href="#the-two-major-themes-of-the-course" id="toc-the-two-major-themes-of-the-course" class="nav-link" data-scroll-target="#the-two-major-themes-of-the-course">The two major themes of the course</a></li>
+  <li><a href="#what-is-a-computer" id="toc-what-is-a-computer" class="nav-link" data-scroll-target="#what-is-a-computer">What is a computer?</a></li>
+  <li><a href="#what-is-a-problem" id="toc-what-is-a-problem" class="nav-link" data-scroll-target="#what-is-a-problem">What is a problem?</a></li>
+  <li><a href="#problems-as-language-recognition" id="toc-problems-as-language-recognition" class="nav-link" data-scroll-target="#problems-as-language-recognition">Problems as language recognition</a></li>
+  <li><a href="#models-of-computation" id="toc-models-of-computation" class="nav-link" data-scroll-target="#models-of-computation">Models of computation</a></li>
+  <li><a href="#alan-turing" id="toc-alan-turing" class="nav-link" data-scroll-target="#alan-turing">Alan Turing</a></li>
+  <li><a href="#course-expectations" id="toc-course-expectations" class="nav-link" data-scroll-target="#course-expectations">Course expectations</a></li>
+  <li><a href="#definitions-and-proofs" id="toc-definitions-and-proofs" class="nav-link" data-scroll-target="#definitions-and-proofs">Definitions and Proofs</a>
   <ul class="collapse">
-  <li><a href="#how-to-knowledge-what-is-knowledge" id="toc-how-to-knowledge-what-is-knowledge" class="nav-link" data-scroll-target="#how-to-knowledge-what-is-knowledge">How-to knowledge &gt; What-is knowledge</a></li>
-  <li><a href="#assignments" id="toc-assignments" class="nav-link" data-scroll-target="#assignments">Assignments</a></li>
-  </ul></li>
-  <li><a href="#ai-policy" id="toc-ai-policy" class="nav-link" data-scroll-target="#ai-policy">AI Policy</a>
-  <ul class="collapse">
-  <li><a href="#class-participation" id="toc-class-participation" class="nav-link" data-scroll-target="#class-participation">Class Participation</a></li>
-  <li><a href="#exams" id="toc-exams" class="nav-link" data-scroll-target="#exams">Exams</a></li>
-  <li><a href="#giant-asterisk" id="toc-giant-asterisk" class="nav-link" data-scroll-target="#giant-asterisk">Giant Asterisk *</a></li>
-  </ul></li>
-  <li><a href="#what-is-data-mining" id="toc-what-is-data-mining" class="nav-link" data-scroll-target="#what-is-data-mining">What is <em>Data Mining</em>?</a></li>
-  <li><a href="#expect-lots-of-programming-and-lots-of-math" id="toc-expect-lots-of-programming-and-lots-of-math" class="nav-link" data-scroll-target="#expect-lots-of-programming-and-lots-of-math">Expect lots of Programming and lots of Math!</a></li>
+  <li><a href="#the-language-of-computer-science" id="toc-the-language-of-computer-science" class="nav-link" data-scroll-target="#the-language-of-computer-science">The language of computer science</a></li>
+  <li><a href="#defining-the-natural-numbers" id="toc-defining-the-natural-numbers" class="nav-link" data-scroll-target="#defining-the-natural-numbers">Defining the natural numbers</a></li>
+  <li><a href="#what-is-a-proof" id="toc-what-is-a-proof" class="nav-link" data-scroll-target="#what-is-a-proof">What is a proof?</a></li>
+  <li><a href="#recursive-definitions" id="toc-recursive-definitions" class="nav-link" data-scroll-target="#recursive-definitions">Recursive definitions</a></li>
+  <li><a href="#practice-with-strings-and-languages" id="toc-practice-with-strings-and-languages" class="nav-link" data-scroll-target="#practice-with-strings-and-languages">Practice with strings and languages</a></li>
+  <li><a href="#proof-writing-tips" id="toc-proof-writing-tips" class="nav-link" data-scroll-target="#proof-writing-tips">Proof-writing tips</a></li>
+  <li><a href="#questions-to-carry-into-the-course" id="toc-questions-to-carry-into-the-course" class="nav-link" data-scroll-target="#questions-to-carry-into-the-course">Questions to carry into the course</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -238,6 +293,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Introduction</h1>
+<p class="subtitle lead">Why study computation—and how do we reason about it?</p>
 </div>
 
 
@@ -254,154 +310,408 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="about-me" class="level1">
-<h1>About Me</h1>
-<p><span style="font-size: 2.0em; font-weight: bold;"> Syed Fahad Sultan سید فہد سلطان </span></p>
-<p><strong>Pronunciation</strong>: <a href="https://en.wikipedia.org/wiki/Sayyid">Saiyyudh</a> <a href="https://en.wikipedia.org/wiki/Fahd">Fahad</a> <a href="https://en.wikipedia.org/wiki/Sultan">Sool-tahn</a></p>
-<p><em>Just call me <strong>“Dr.&nbsp;Sultan”</strong></em> (click on the speaker for a short audio clip: <a href="https://upload.wikimedia.org/wikipedia/commons/c/cd/LL-Q9292_%28aze%29-Azerbaijani_audiorecordings-sultan.wav">🔈</a>)</p>
-<br>
-<center>
-<img style="filter:invert(1)" width="80%" src="assets/name.png">
-</center>
-<p><br></p>
-<p>I am originally from <strong><a href="https://en.wikipedia.org/wiki/Lahore">Lahore, Pakistan</a></strong> and joined <strong>Furman University</strong> in Fall 2022 after earning my Ph.D.&nbsp;in Computer Science from <strong>State University of New York at Stony Brook</strong>.</p>
-<br>
-<center>
-<img width="70%" src="https://i.ibb.co/wJGFKqB/badshahi-mosque.png">
-</center>
-<p><br></p>
-<p>Fresh out of college, I worked as a professional video game developer for a startup that later got acquired by the Japanese gaming giant <strong>DeNA</strong>. During this time, I was part of the team that built <strong>TapFish</strong>, the top-grossing game worldwide, for two weeks in 2011, on both the App Store and Google Play.</p>
-<p><br></p>
-<center>
-</center><table>
-<tbody><tr>
-<td>
-<img src="https://fahadsultan.com/csc272_f23/_images/tapfish.jpeg" alt="tapfish" height="175px">
-</td>
-<td>
-<img src="https://fahadsultan.com/csc272_f23/_images/mobility.gif" alt="mobility" height="175px">
-</td>
-<td>
-<img src="https://fahadsultan.com/csc272_f23/_images/neuroimaging2.jpeg" alt="neuroimaging2" height="175px">
-</td>
-</tr>
-<tr>
-<td>
+<section id="why-does-computation-need-a-theory" class="level2">
+<h2 class="anchored" data-anchor-id="why-does-computation-need-a-theory">Why does computation need a theory?</h2>
+<blockquote class="blockquote">
+<p>Computation is what computers do. So who needs theory?</p>
+</blockquote>
+<p>Charles Babbage’s <strong>Difference Engine</strong> (1822) was an extraordinary piece of engineering. But building increasingly elaborate machines does not, by itself, tell us what machines can ultimately accomplish—or what limits every possible machine must face.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/firstday/babbage-difference-engine.png" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>A reconstruction of Charles Babbage’s Difference Engine.</figcaption>
+</figure>
+</div>
+<p>The history of engines offers a useful analogy. Hero of Alexandria demonstrated the <em>aeolipile</em>, an early steam-powered device, in the first century AD. Many centuries later, engineers such as Matthew Boulton and James Watt built increasingly capable steam engines. Yet engineering progress alone did not answer the most fundamental questions about engines.</p>
+<div>
+
+</div>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/firstday/hero-aeolipile.png" class="img-fluid figure-img"></p>
+<figcaption>Hero of Alexandria’s aeolipile.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/firstday/watt-steam-engine.png" class="img-fluid figure-img"></p>
+<figcaption>A Boulton and Watt steam engine.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<section id="carnots-questions" class="level3">
+<h3 class="anchored" data-anchor-id="carnots-questions">Carnot’s questions</h3>
+<p>Nicolas Carnot (1796–1832) asked questions such as:</p>
+<div class="quarto-figure quarto-figure-right">
+<figure class="figure">
+<p><img src="images/firstday/nicolas-carnot.jpeg" class="img-fluid figure-img" style="width:28.0%"></p>
+<figcaption>Nicolas Carnot.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Is the potential work available from a heat source unbounded?</li>
+<li>Can heat engines be improved by replacing steam with some other fluid or gas?</li>
+</ul>
+<p>Carnot answered these questions by studying an <strong>abstract model</strong> of a heat engine. His work showed that the efficiency of an ideal engine depends on the temperature difference between its reservoirs. Engines therefore have fundamental limits.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/firstday/carnot-cycle.png" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>An idealized Carnot cycle.</figcaption>
+</figure>
+</div>
+<p>This theoretical result did not make engineering irrelevant. It gave engineers a better direction in which to work. Rudolf Diesel, for example, used insights derived from Carnot’s work while developing an alternative to the steam engine.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/firstday/rudolf-diesel-engine.png" class="img-fluid figure-img" style="width:42.0%"></p>
+<figcaption>An early diesel engine.</figcaption>
+</figure>
+</div>
+<blockquote class="blockquote">
+<p><strong>Theory drives practice, and practice drives theory.</strong></p>
+</blockquote>
+</section>
+</section>
+<section id="the-corresponding-questions-about-computers" class="level2">
+<h2 class="anchored" data-anchor-id="the-corresponding-questions-about-computers">The corresponding questions about computers</h2>
+<p>Carnot’s questions have computational analogues:</p>
 <ol type="1">
-<li>Video games development
-</li></ol></td>
-<td>
-<ol start="2" type="1">
-<li>Urban Sensing
-</li></ol></td>
-<td>
-<ol start="3" type="1">
-<li>Computational Neuroscience
-</li></ol></td>
-
-</tr>
-</tbody></table>
-<br>
-
-
-
-<p>I then went on to work at <strong>Technology for People Initiative</strong>, an applied research lab in my where I mined social media and cell phone data for proxies of socio-economic indicators that allowed more inclusive policy-making for marginalized communities. During these years, I also dabbled in data journalism and helped organize a boot camp on using data for journalists with the support of the International Center for Journalists (ICFJ) and the Knight Foundation.</p>
-<!-- <img align="right" width="30%" src="https://i.ibb.co/j6XJkn8/Screen-Shot-2024-05-03-at-12-54-31-PM.png"> -->
-<p>In 2015, I moved to <strong>Mecca, Saudi Arabia</strong> to work for the GIS Innovation Center (now Wadi Makkah). There I worked on innovative <strong>urban sensing</strong> techniques for better crowd control during the annual pilgrimage to the city, the largest human gathering in the world every year.</p>
-<p>During my PhD, I worked at the intersection of <strong>computational neuroscience, bioinformatics and machine learning</strong>. My work focused on identifying neurological and genetic biomarkers linking type-2 diabetes with cognitive disorders such as Alzheimer’s and other dementias.</p>
-<section id="how-to-reach-me" class="level3">
-<h3 class="anchored" data-anchor-id="how-to-reach-me">How to Reach Me</h3>
-<p><strong>Office</strong>: Riley Hall 200-H</p>
-<p><strong>Email</strong>: fahad.sultan@furman.edu</p>
-<!-- My office hours this semester are **10 - 11:30 AM** on **Mondays** and **Wednesdays**. -->
-<p>I don’t hold fixed office hours, but I’m available for on-demand meetings in real time. If you’d like to guarantee a time, you can schedule a meeting using this link. <a href="https://calendly.com/ssultan-dpq/15-minute-meeting">https://calendly.com/ssultan-dpq/15-minute-meeting</a>.</p>
-<!-- I have an **Open door policy**. I am in my office during work hours most weekdays and my door is only closed if I am in a class or in a meeting. So please drop by.  -->
-<center>
-<img width="60%" style="filter:invert(1)" src="assets/office.png">
-</center>
-</section>
-<section id="about-the-course" class="level2">
-<h2 class="anchored" data-anchor-id="about-the-course">About the Course</h2>
-<p>Course website: <strong><a href="https://fahadsultan.com/csc272">https://fahadsultan.com/csc272</a></strong></p>
-<p>The <strong><a href="">Syllabus</a></strong> is available on the course website. In particular, please make sure to read the <strong><a href="">Grading</a></strong>, <strong><a href="">Academic Integrity</a></strong> and <strong><a href="">Textbook and other Resources</a></strong> sections carefully.</p>
-<p>All of the course content will be posted on this website.</p>
-<p>Important announcements will be made on both the course website homepage and in class.</p>
-<p>You are to submit assignments and exams on <strong><a href="https://courses.furman.edu/course/view.php?id=20763">the course Moodle page</a></strong>. I will also upload all of your grades there.</p>
-<section id="how-to-knowledge-what-is-knowledge" class="level3">
-<h3 class="anchored" data-anchor-id="how-to-knowledge-what-is-knowledge">How-to knowledge &gt; What-is knowledge</h3>
-<p><img align="right" style="filter:invert(1)" src="https://enchantedyankee.files.wordpress.com/2012/03/chess-cheat-sheet.jpg?w=921" width="30%"></p>
-<p><strong>Declarative knowledge</strong> is knowledge about facts. It is knowledge that answers the <strong>“What is” questions</strong>. Most courses outside Computer Science are about declarative knowledge.</p>
-<p>In contrast, <strong>Imperative knowledge</strong> is knowledge about how to do things. It is knowledge that answers the <strong>“How to” questions</strong>.</p>
-<p>While we will spend a non-trivial amount of time in this course on declarative knowledge, the overwhelming majority of this course will focus on imperative knowledge. Your grade in this course will be determined by your ability to apply declarative and more importantly imperative knowledge to solve problems.</p>
-<p><img src="https://www.justinkownacki.com/wp-content/uploads/2020/11/QueensGambit_1200.jpg" width="50%" align="right"></p>
-<p>Research shows that there is only one way to acquire imperative knowledge: <strong>Practice, Practice, Practice !</strong>. Practice combined with feedback is the only way to achieve mastery.</p>
-<p>In this course, you will be given ample opportunities to practice along with regular feedback.</p>
-</section>
-<section id="assignments" class="level3">
-<h3 class="anchored" data-anchor-id="assignments">Assignments</h3>
-<p>Approach assignments purely as <strong>opportunities to learn</strong>, prepare for exams and to prepare for your career.</p>
-<p><img align="right" style="filter:invert(0.87)" src="https://theteachingdelusioncom.files.wordpress.com/2021/12/practice-feedback-loop.jpg?w=1024" width="40%"></p>
-<p>It is <strong>not worth cheating</strong> on assignments. Just come talk to me if you are struggling with an assignment. I will literally just tell you the answer.</p>
-<p>You can schedule a time to get your assignments graded <a href="https://calendly.com/ssultan-dpq/">using this link</a>.</p>
-<p><u><strong>Written Assignments:</strong></u></p>
-<p>Written assignments are to help you build a deeper understanding of algorithms and math covered in class.</p>
-<p>These could simply be math problems or involve tracing algorithms and dry-runs.</p>
-<p>Both handwritten or typed submissions are acceptable. Submissions, as always, on Moodle.</p>
-<p><u><strong>Programming Assignments:</strong></u></p>
-<p>Programming assignments are going to be posted at the start of the lab session each week and will be due in 10 days, unless otherwise specified.</p>
-<p>All <strong>Programming assignments</strong> will be graded through an <strong>in-person code review</strong>. You are to give a walkthrough of your code and be able to answer questions about it.</p>
-<p>During these code review, you will be given feedback on how to improve your code and avoid common mistakes.</p>
-<p>You should expect questions in the exams similar to assignments.</p>
-</section>
-</section>
-<section id="ai-policy" class="level2">
-<h2 class="anchored" data-anchor-id="ai-policy">AI Policy</h2>
-<p>This course encourages you to explore the use of generative artificial intelligence (GAI) tools such as ChatGPT for all assignments and assessments. GAI is a subset of AI that utilizes machine learning models to create new, original content, such as images, text, or music, based on patterns and structures learned from existing data. As is indicated in the University academic integrity policy, use of GAI must be appropriately acknowledged and cited as you would any other source. By submitting assignments in this class, you pledge to affirm that they are your own work and you attribute use of any tools and sources. Violations of this policy will be considered academic misconduct.</p>
-<p>It is your responsibility to assess the validity and applicability of any GAI output that is submitted; you bear the final responsibility. You should be aware that all GAI tools have a tendency to make up incorrect facts and fake citations or confidently reassert factual errors, that code generation models have a tendency to produce inaccurate outputs, and that image generation models can occasionally come up with highly offensive products. You will be responsible for any inaccurate, biased, offensive, or otherwise unethical content you submit regardless of whether it originally comes from you or a GAI tool. Please also note that different classes at Furman may implement different GAI policies, and it is your responsibility to conform to expectations for each course.</p>
-<section id="class-participation" class="level3">
-<h3 class="anchored" data-anchor-id="class-participation">Class Participation</h3>
-<p>Given the glut of information accessible online and otherwise in this day and age, <strong>meaningful interactions with your peers and teachers is essentially why you are paying your college tuition</strong>.</p>
-<p>To encourage this, I have allocated <strong>5% of your course grade to class participation</strong>. Ways to earn class participation points include:</p>
-<ol type="1">
-<li>Coming to class and labs regularly</li>
-<li>Asking questions during class</li>
-<li>Sharing your thoughts and comments during class discussions</li>
-<li>(Optional) Answering questions during class</li>
+<li><strong>Computability:</strong> Can every problem be solved by a computer?</li>
+<li><strong>Computational power:</strong> Can a computer solve more problems if we change how it operates or what resources it has?</li>
+<li><strong>Complexity:</strong> Which problems can a computer solve in a reasonable amount of time?</li>
 </ol>
-<p>Class participation is somewhat subjective, but I will do my best to be as fair as possible. I will share your overall class participation points with you with each graded exam.</p>
+<p>To answer these questions precisely, we first need precise definitions:</p>
+<ul>
+<li>What is a <strong>problem</strong>?</li>
+<li>What is a <strong>computer</strong>?</li>
+<li>What does it mean for a computer to <strong>solve</strong> a problem?</li>
+<li>How do we measure the time or memory required by a solution?</li>
+</ul>
+<p>Church and Turing addressed the first major question in the 1930s by proposing formal models of general computation. The second remains connected to one of computer science’s greatest open questions: whether <span class="math inline">\(P=NP\)</span>.</p>
+<p>This course will not resolve <span class="math inline">\(P\)</span> versus <span class="math inline">\(NP\)</span>. It will develop the tools needed to understand what such a question means and what an answer might look like.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/firstday/complexity-cartoon.png" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>“I can’t find an efficient algorithm, but neither can all these famous people.”</figcaption>
+</figure>
+</div>
 </section>
-<section id="exams" class="level3">
-<h3 class="anchored" data-anchor-id="exams">Exams</h3>
-<p>There will be <strong>three</strong> exams in the course, including the final. The final exam will be cumulative. Exams constitute <strong>60%</strong> of your course grade.</p>
-<p>All exams will be on paper and closed-book. Exam 3 will be on the last day of class.</p>
-<p>The finals week will be used for project presentations.</p>
+<section id="the-two-major-themes-of-the-course" class="level2">
+<h2 class="anchored" data-anchor-id="the-two-major-themes-of-the-course">The two major themes of the course</h2>
+<section id="computability" class="level3">
+<h3 class="anchored" data-anchor-id="computability">Computability</h3>
+<p><strong>What problems can a computer solve at all?</strong></p>
+<p>Computability identifies the boundary between problems that have algorithmic solutions and those that do not.</p>
 </section>
-<section id="giant-asterisk" class="level3">
-<h3 class="anchored" data-anchor-id="giant-asterisk">Giant Asterisk *</h3>
-<p><i><u><strong>Everything is tentative and subject to change</strong></u></i></p>
-<p><img style="filter:invert(1)" src="assets/complaints.jpeg" width="25%" align="right"></p>
-<p><strong>Any and all feedback</strong> is welcome!</p>
-<p>I will an anonymous feedback poll on <strong>Moodle</strong>. Please use this to <strong>anonymously</strong> share any feedback.</p>
-<p>Share <strong>any changes</strong> you want me to make in the course, <strong>at any point in the semester</strong>. You can submit multiple times over the span of the semester.</p>
-<p>Think of it as a <em>Complaints Box</em> for the course.</p>
+<section id="complexity" class="level3">
+<h3 class="anchored" data-anchor-id="complexity">Complexity</h3>
+<p><strong>What problems can a computer solve with a reasonable amount of time and memory?</strong></p>
+<p>Complexity distinguishes problems with practical solutions from problems whose solutions require prohibitive resources.</p>
+<p>To investigate both questions, we will use <strong>abstract models of computation</strong>, also called abstract machines.</p>
 </section>
 </section>
-<section id="what-is-data-mining" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-data-mining">What is <em>Data Mining</em>?</h2>
-<p>“Data Mining” is a term from the 1990s, back when it was an exciting and popular new field. Around 2010, people instead started to speak of “big data”. Today, the popular term is “data science”. There are some who even regard data mining as synonymous with machine learning. There is no question that some data mining appropriately uses algorithms from machine learning. However, during all this time, the concept remained the same: use the most powerful hardware, the most powerful programming systems, and the most efficient algorithms to solve problems in science, commerce, healthcare, government, the humanities, and many other fields of human endeavor.</p>
-<center>
-<img src="assets/venn.png" width="50%" style="filter:invert(1)">
-</center>
-<p>From the Venn Diagram, the course content is going to cover ✅ Hacking Skills and ✅ Math &amp; Statistics in detail but not ☐ Substantive Expertise. For that missing piece, I strongly encourage you to bring in knowledge from your GERs and other Non-CS department courses into this class and the term project in particular. Nothing would make me happier than to see projects that combines CS with your other interests.</p>
+<section id="what-is-a-computer" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-a-computer">What is a computer?</h2>
+<p>A computer is something that computes—but that only moves the question:</p>
+<blockquote class="blockquote">
+<p>What is computation?</p>
+</blockquote>
+<p>Rather than beginning with all the details of a modern computer, we will start with very simple machines and gradually add capabilities. These machines are abstract: they omit incidental implementation details and retain the features necessary for reasoning formally.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/firstday/slides/slide-13.png" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>Examples considered “computers” in the original lecture.</figcaption>
+</figure>
+</div>
+<p>For each model, we will ask:</p>
+<ul>
+<li>What is the machine allowed to do?</li>
+<li>What information can it remember?</li>
+<li>What problems can it solve?</li>
+<li>What does it mean for the machine to solve a problem?</li>
+</ul>
 </section>
-<section id="expect-lots-of-programming-and-lots-of-math" class="level2">
-<h2 class="anchored" data-anchor-id="expect-lots-of-programming-and-lots-of-math">Expect lots of Programming and lots of Math!</h2>
-<p><em>“But wait, I am not a Math Person!”</em> you say!</p>
-<p>There is no such thing as a “<em>Math Person</em>”. I do recognize, however, that <strong>Math Anxiety</strong> is a real thing and is very common. It is a feeling of fear based on a belief that one is not good at math or that math is inherently difficult.</p>
-<p>Please use this course as an opportunity to overcome your Math anxiety!</p>
-<p>In this course, the code you write will be mostly math. Most modern <em>“AI”</em> is just that: math, in code.</p>
-<p>This presents a unique opportunity for you to overcome your Math anxiety. You will be able to see the math in action, be able to visualize the results and have a conversation with it.</p>
-<p>Trust me, there is a tremendous amount of beauty and joy to be found in mathematics. And if beauty and joy aren’t really your thing, then let me also assure you there is a lot of money to be made these days by being good at coding math. Either way, the rewards are well worth the effort!</p>
+<section id="what-is-a-problem" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-a-problem">What is a problem?</h2>
+<p>A computational <strong>problem</strong> consists of:</p>
+<ol type="1">
+<li>a description of a set of possible <strong>inputs</strong>, and</li>
+<li>a description of acceptable <strong>outputs</strong>, including the property a correct output must satisfy.</li>
+</ol>
+<p>A machine solves a problem if, for <strong>every</strong> valid input, it eventually produces a satisfactory output.</p>
+<section id="decision-problems" class="level3">
+<h3 class="anchored" data-anchor-id="decision-problems">Decision problems</h3>
+<p>A <strong>decision problem</strong> has only two possible outputs: <em>yes</em> and <em>no</em>.</p>
+<p>More general problems can often be expressed as a sequence of decision problems. Instead of asking “What is <span class="math inline">\(2+2\)</span>?”, for example, we could ask:</p>
+<ul>
+<li>Does <span class="math inline">\(2+2=0\)</span>? No.</li>
+<li>Does <span class="math inline">\(2+2=1\)</span>? No.</li>
+<li>Does <span class="math inline">\(2+2=2\)</span>? No.</li>
+<li>Does <span class="math inline">\(2+2=3\)</span>? No.</li>
+<li>Does <span class="math inline">\(2+2=4\)</span>? Yes.</li>
+</ul>
+<p>The set of inputs for which the answer is <em>yes</em> forms a <strong>language</strong>.</p>
+</section>
+</section>
+<section id="problems-as-language-recognition" class="level2">
+<h2 class="anchored" data-anchor-id="problems-as-language-recognition">Problems as language recognition</h2>
+<p>Let <span class="math inline">\(L\)</span> be a language and <span class="math inline">\(s\)</span> an input string. The corresponding decision problem is:</p>
+<blockquote class="blockquote">
+<p>Is <span class="math inline">\(s \in L\)</span>?</p>
+</blockquote>
+<p>A machine <span class="math inline">\(M\)</span> <strong>recognizes</strong> <span class="math inline">\(L\)</span> if it can determine, for every input string <span class="math inline">\(s\)</span>, whether <span class="math inline">\(s\)</span> belongs to <span class="math inline">\(L\)</span>.</p>
+<p>We can therefore describe the computational power of a kind of machine by describing the set of languages it can recognize.</p>
+</section>
+<section id="models-of-computation" class="level2">
+<h2 class="anchored" data-anchor-id="models-of-computation">Models of computation</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Machine</th>
+<th>Added capability</th>
+<th>Corresponding language description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Finite automaton</td>
+<td>A finite number of states</td>
+<td>Regular expressions / regular languages</td>
+</tr>
+<tr class="even">
+<td>Pushdown automaton</td>
+<td>A stack</td>
+<td>Context-free grammars / context-free languages</td>
+</tr>
+<tr class="odd">
+<td>Turing machine</td>
+<td>An unbounded tape</td>
+<td>Recursive and recursively enumerable languages</td>
+</tr>
+</tbody>
+</table>
+<p>We will also consider what happens when <strong>nondeterminism</strong> is added to these models.</p>
+<section id="the-turing-machine" class="level3">
+<h3 class="anchored" data-anchor-id="the-turing-machine">The Turing machine</h3>
+<p>A <strong>Turing machine</strong> is an abstract machine capable of carrying out the primitive steps involved in any algorithmic process.</p>
+<p>The Church–Turing thesis asserts that anything that is effectively computable can be computed by a Turing machine. This gives us a formal working definition:</p>
+<blockquote class="blockquote">
+<p>Computation is that which can be carried out by a Turing machine.</p>
+</blockquote>
+<p>This definition leads to two profound conclusions:</p>
+<ul>
+<li>Some problems cannot be computed by any Turing machine. These are <strong>undecidable problems</strong>.</li>
+<li>Some theoretically solvable problems require too much time or memory to be practical. These are <strong>intractable problems</strong>.</li>
+</ul>
+<p>Turing machines are therefore the eventual destination of our study, but we will build toward them using simpler models.</p>
+</section>
+</section>
+<section id="alan-turing" class="level2">
+<h2 class="anchored" data-anchor-id="alan-turing">Alan Turing</h2>
+<p>The ideas that led to the Turing machine are more fascinating—and more influential—than a brief treatment in a theory textbook can convey. Turing’s work helped establish the foundations of computer science, while his life also raises important historical and ethical questions worth studying separately.</p>
+<div>
+
+</div>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/firstday/turing-imitation-game.jpg" class="img-fluid figure-img"></p>
+<figcaption>A dramatization of Turing and the Bombe.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/firstday/alan-turing.jpg" class="img-fluid figure-img"></p>
+<figcaption>Alan Turing.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="course-expectations" class="level2">
+<h2 class="anchored" data-anchor-id="course-expectations">Course expectations</h2>
+<p>Key points from the syllabus:</p>
+<ul>
+<li>Collaboration can be valuable, but it also has limits and risks.</li>
+<li>Do not use solutions found online or obtained from previous students.</li>
+<li>Exams are not collaborative.</li>
+<li>A one-page reference or “cheat sheet” is allowed on exams.</li>
+</ul>
+</section>
+<section id="definitions-and-proofs" class="level1">
+<h1>Definitions and Proofs</h1>
+<section id="the-language-of-computer-science" class="level2">
+<h2 class="anchored" data-anchor-id="the-language-of-computer-science">The language of computer science</h2>
+<p>We will use the following mathematical objects throughout the course:</p>
+<ul>
+<li>sets and tuples</li>
+<li>functions and relations</li>
+<li>graphs</li>
+<li>alphabets</li>
+<li>strings</li>
+<li>languages</li>
+<li>Boolean logic</li>
+</ul>
+<p>An important recurring question is:</p>
+<blockquote class="blockquote">
+<p>What makes a definition precise and useful?</p>
+</blockquote>
+</section>
+<section id="defining-the-natural-numbers" class="level2">
+<h2 class="anchored" data-anchor-id="defining-the-natural-numbers">Defining the natural numbers</h2>
+<p>Consider the informal definition</p>
+<p><span class="math display">\[
+\mathbb{N}=\{1,2,3,\ldots\}.
+\]</span></p>
+<p>The ellipsis communicates an intended pattern, but it is not sufficiently precise to support a formal proof. A recursive definition is better:</p>
+<ul>
+<li><strong>Base:</strong> <span class="math inline">\(1\)</span> is a natural number.</li>
+<li><strong>Recursive step:</strong> If <span class="math inline">\(i\)</span> is a natural number, then <span class="math inline">\(i+1\)</span> is a natural number.</li>
+</ul>
+<section id="theorem-there-is-no-largest-natural-number" class="level3">
+<h3 class="anchored" data-anchor-id="theorem-there-is-no-largest-natural-number">Theorem: There is no largest natural number</h3>
+<p><strong>Proof.</strong> Suppose that a largest natural number <span class="math inline">\(x\)</span> exists. By the recursive part of the definition, <span class="math inline">\(x+1\)</span> is also a natural number. But <span class="math inline">\(x+1&gt;x\)</span>, contradicting the claim that <span class="math inline">\(x\)</span> is largest. Therefore, no largest natural number exists. <span class="math inline">\(\square\)</span></p>
+</section>
+</section>
+<section id="what-is-a-proof" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-a-proof">What is a proof?</h2>
+<p>A proof is an argument that establishes that a statement is true. Mathematical proofs are convincing because they use precise definitions and accepted rules of inference.</p>
+<div class="quarto-figure quarto-figure-right">
+<figure class="figure">
+<p><img src="images/firstday/proof-explicit-cartoon.gif" class="img-fluid figure-img" style="width:32.0%"></p>
+<figcaption>“I think you should be more explicit here in step two.”</figcaption>
+</figure>
+</div>
+<p>The techniques used in this course include:</p>
+<ul>
+<li>direct or constructive proof</li>
+<li>proof by contradiction</li>
+<li>proof by induction</li>
+<li>proof by reduction</li>
+</ul>
+<p>In many cases, the goal is to prove an implication <span class="math inline">\(p\rightarrow q\)</span>: assuming <span class="math inline">\(p\)</span> is true, demonstrate that <span class="math inline">\(q\)</span> must also be true.</p>
+<section id="direct-or-constructive-proof" class="level3">
+<h3 class="anchored" data-anchor-id="direct-or-constructive-proof">Direct or constructive proof</h3>
+<p>To prove <span class="math inline">\(p\rightarrow q\)</span> directly, assume <span class="math inline">\(p\)</span> and use definitions and rules of inference to derive <span class="math inline">\(q\)</span>.</p>
+<p>When proving that two statements or sets are equivalent, it is often helpful to divide the task into two implications. For example, to prove <span class="math inline">\(P\Leftrightarrow Q\)</span>, prove both <span class="math inline">\(P\rightarrow Q\)</span> and <span class="math inline">\(Q\rightarrow P\)</span>.</p>
+</section>
+<section id="proof-by-contradiction" class="level3">
+<h3 class="anchored" data-anchor-id="proof-by-contradiction">Proof by contradiction</h3>
+<p>To prove a statement by contradiction:</p>
+<ol type="1">
+<li>assume the logical negation of the statement,</li>
+<li>show that this assumption leads to a contradiction, and</li>
+<li>conclude that the original statement must be true.</li>
+</ol>
+<p>The proof that there is no largest natural number is an example: assuming that a largest number exists produces the larger natural number <span class="math inline">\(x+1\)</span>.</p>
+</section>
+<section id="proof-by-induction" class="level3">
+<h3 class="anchored" data-anchor-id="proof-by-induction">Proof by induction</h3>
+<p>Induction proves that a property holds for every object in a recursively defined, potentially infinite collection.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/firstday/induction-dominoes.png" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>Induction is often compared to a chain of falling dominoes.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Define the collection recursively.</strong> This is sometimes implicit, but making it explicit is helpful.</li>
+<li><strong>Base case:</strong> Prove the property for the base object.</li>
+<li><strong>Inductive hypothesis:</strong> Assume the property holds for an arbitrary object or value <span class="math inline">\(k\)</span>.</li>
+<li><strong>Inductive step:</strong> Use that hypothesis to prove the property for the next object or value, usually <span class="math inline">\(k+1\)</span>.</li>
+</ol>
+</section>
+<section id="example-closure-of-the-natural-numbers-under-addition" class="level3">
+<h3 class="anchored" data-anchor-id="example-closure-of-the-natural-numbers-under-addition">Example: Closure of the natural numbers under addition</h3>
+<p><strong>Theorem.</strong> The sum of two natural numbers is a natural number.</p>
+<p><strong>Proof.</strong> Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be natural numbers. We proceed by induction on <span class="math inline">\(B\)</span>.</p>
+<p><strong>Base case:</strong> Let <span class="math inline">\(B=1\)</span>. Since <span class="math inline">\(A\)</span> is a natural number, the recursive definition tells us that <span class="math inline">\(A+1\)</span> is also a natural number.</p>
+<p><strong>Inductive hypothesis:</strong> Assume <span class="math inline">\(A+k\)</span> is a natural number for some natural number <span class="math inline">\(k\)</span>.</p>
+<p><strong>Inductive step:</strong> Let <span class="math inline">\(B=k+1\)</span>. By the inductive hypothesis, <span class="math inline">\(A+k\)</span> is a natural number. Applying the recursive definition once more, <span class="math inline">\((A+k)+1=A+(k+1)=A+B\)</span> is a natural number.</p>
+<p>Therefore, the natural numbers are closed under addition. <span class="math inline">\(\square\)</span></p>
+</section>
+</section>
+<section id="recursive-definitions" class="level2">
+<h2 class="anchored" data-anchor-id="recursive-definitions">Recursive definitions</h2>
+<p>Recursive definitions are especially useful in theory of computation.</p>
+<section id="sets" class="level3">
+<h3 class="anchored" data-anchor-id="sets">Sets</h3>
+<ul>
+<li><strong>Base:</strong> <span class="math inline">\(\varnothing\)</span>, the empty set, is a set.</li>
+<li><strong>Recursive step:</strong> If <span class="math inline">\(S\)</span> is a set, adding one object to <span class="math inline">\(S\)</span> produces a set.</li>
+</ul>
+</section>
+<section id="alphabets" class="level3">
+<h3 class="anchored" data-anchor-id="alphabets">Alphabets</h3>
+<p>An <strong>alphabet</strong>, usually written <span class="math inline">\(\Sigma\)</span>, is a finite set of symbols.</p>
+</section>
+<section id="strings" class="level3">
+<h3 class="anchored" data-anchor-id="strings">Strings</h3>
+<p>A <strong>string</strong> is a finite sequence of symbols from an alphabet <span class="math inline">\(\Sigma\)</span>.</p>
+<ul>
+<li><strong>Base:</strong> <span class="math inline">\(\varepsilon\)</span>, the empty string, is a string.</li>
+<li><strong>Recursive step:</strong> If <span class="math inline">\(s\)</span> is a string and <span class="math inline">\(a\in\Sigma\)</span>, then <span class="math inline">\(sa\)</span> is a string.</li>
+</ul>
+</section>
+<section id="languages" class="level3">
+<h3 class="anchored" data-anchor-id="languages">Languages</h3>
+<p>A <strong>language</strong> over <span class="math inline">\(\Sigma\)</span> is a set of strings formed from symbols in <span class="math inline">\(\Sigma\)</span>.</p>
+</section>
+</section>
+<section id="practice-with-strings-and-languages" class="level2">
+<h2 class="anchored" data-anchor-id="practice-with-strings-and-languages">Practice with strings and languages</h2>
+<p>Try proving the following statements:</p>
+<ol type="1">
+<li>There is no longest string.</li>
+<li>The set of strings over an alphabet is closed under concatenation.</li>
+<li>Let <span class="math inline">\(L\)</span> be defined recursively by:
+<ul>
+<li><span class="math inline">\(\varepsilon\in L\)</span>;</li>
+<li>if <span class="math inline">\(s\in L\)</span>, then <span class="math inline">\(sa\in L\)</span> and <span class="math inline">\(sab\in L\)</span>.</li>
+</ul>
+Prove that every <span class="math inline">\(x\in L\)</span> neither begins with <span class="math inline">\(b\)</span> nor contains two consecutive <span class="math inline">\(b\)</span> symbols.</li>
+</ol>
+</section>
+<section id="proof-writing-tips" class="level2">
+<h2 class="anchored" data-anchor-id="proof-writing-tips">Proof-writing tips</h2>
+<ul>
+<li>Read the statement carefully and understand every piece of notation.</li>
+<li>Break equivalence and equality claims into multiple directions:
+<ul>
+<li>to prove <span class="math inline">\(P\Leftrightarrow Q\)</span>, prove both implications;</li>
+<li>to prove <span class="math inline">\(A=B\)</span>, prove <span class="math inline">\(A\subseteq B\)</span> and <span class="math inline">\(B\subseteq A\)</span>.</li>
+</ul></li>
+<li>Search for counterexamples. Even when none exists, the search can reveal why the statement is true.</li>
+<li>An example can illustrate a claim, but it cannot prove a universal claim.</li>
+<li>Look for induction when your reasoning sounds like “repeat this for every <span class="math inline">\(n\)</span>” or “the pattern continues indefinitely.”</li>
+<li>Be precise, and explain why each step follows.</li>
+</ul>
+</section>
+<section id="questions-to-carry-into-the-course" class="level2">
+<h2 class="anchored" data-anchor-id="questions-to-carry-into-the-course">Questions to carry into the course</h2>
+<ol type="1">
+<li>What is the weakest kind of machine capable of solving a given problem?</li>
+<li>What additional problems become solvable when a machine gains memory?</li>
+<li>Are there problems that no computer can ever solve?</li>
+<li>When does a solvable problem become computationally impractical?</li>
+<li>How can we prove that a machine has—or lacks—a particular capability?</li>
+</ol>
 
 
 </section>

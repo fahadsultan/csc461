@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.56">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Variants and Universal Turing Machines</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./logo.png" alt="" class="navbar-logo">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-syllabus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Syllabus</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-syllabus">    
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./universalturing.html">Variants and Universal Turing Machines</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dfa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finite Automata</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nondeterminism.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nondeterminism</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+ <span class="menu-text">regularexpressions.qmd</span>
+  </li>
+        <li class="sidebar-item">
+ <span class="menu-text">nonregular.qmd</span>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contextfreegrammar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Context-Free Grammars</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pushdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pushdown Automata</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contextfreelanguages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Properties and Applications of Context-Free Languages</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./turingmachines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Turing Machines</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./universalturing.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Variants and Universal Turing Machines</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./decidable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Decidable Problems</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#why-study-turing-machine-variants" id="toc-why-study-turing-machine-variants" class="nav-link active" data-scroll-target="#why-study-turing-machine-variants">Why study Turing-machine variants?</a></li>
+  <li><a href="#finite-storage" id="toc-finite-storage" class="nav-link" data-scroll-target="#finite-storage">Finite storage</a></li>
+  <li><a href="#multiple-tracks" id="toc-multiple-tracks" class="nav-link" data-scroll-target="#multiple-tracks">Multiple tracks</a></li>
+  <li><a href="#a-tape-infinite-in-both-directions" id="toc-a-tape-infinite-in-both-directions" class="nav-link" data-scroll-target="#a-tape-infinite-in-both-directions">A tape infinite in both directions</a></li>
+  <li><a href="#multitape-turing-machines" id="toc-multitape-turing-machines" class="nav-link" data-scroll-target="#multitape-turing-machines">Multitape Turing machines</a></li>
+  <li><a href="#multihead-and-multidimensional-tapes" id="toc-multihead-and-multidimensional-tapes" class="nav-link" data-scroll-target="#multihead-and-multidimensional-tapes">Multihead and multidimensional tapes</a></li>
+  <li><a href="#nondeterministic-turing-machines" id="toc-nondeterministic-turing-machines" class="nav-link" data-scroll-target="#nondeterministic-turing-machines">Nondeterministic Turing machines</a></li>
+  <li><a href="#why-breadth-first-search-is-essential" id="toc-why-breadth-first-search-is-essential" class="nav-link" data-scroll-target="#why-breadth-first-search-is-essential">Why breadth-first search is essential</a></li>
+  <li><a href="#enumerators" id="toc-enumerators" class="nav-link" data-scroll-target="#enumerators">Enumerators</a>
+  <ul class="collapse">
+  <li><a href="#turing-machines-as-language-generators" id="toc-turing-machines-as-language-generators" class="nav-link" data-scroll-target="#turing-machines-as-language-generators">Turing machines as language generators</a></li>
+  <li><a href="#example-enumerating-0n1nnge0" id="toc-example-enumerating-0n1nnge0" class="nav-link" data-scroll-target="#example-enumerating-0n1nnge0">Example: enumerating <span class="math inline">\(\{0^n1^n:n\ge0\}\)</span></a></li>
+  <li><a href="#recognizers-and-enumerators-are-equivalent" id="toc-recognizers-and-enumerators-are-equivalent" class="nav-link" data-scroll-target="#recognizers-and-enumerators-are-equivalent">Recognizers and enumerators are equivalent</a></li>
+  <li><a href="#decidable-languages-can-be-enumerated-in-order" id="toc-decidable-languages-can-be-enumerated-in-order" class="nav-link" data-scroll-target="#decidable-languages-can-be-enumerated-in-order">Decidable languages can be enumerated in order</a></li>
+  </ul></li>
+  <li><a href="#the-universal-turing-machine" id="toc-the-universal-turing-machine" class="nav-link" data-scroll-target="#the-universal-turing-machine">The Universal Turing Machine</a>
+  <ul class="collapse">
+  <li><a href="#machines-as-data" id="toc-machines-as-data" class="nav-link" data-scroll-target="#machines-as-data">Machines as data</a></li>
+  <li><a href="#definition-of-a-universal-machine" id="toc-definition-of-a-universal-machine" class="nav-link" data-scroll-target="#definition-of-a-universal-machine">Definition of a universal machine</a></li>
+  <li><a href="#why-universality-resembles-a-modern-computer" id="toc-why-universality-resembles-a-modern-computer" class="nav-link" data-scroll-target="#why-universality-resembles-a-modern-computer">Why universality resembles a modern computer</a></li>
+  </ul></li>
+  <li><a href="#encoding-problems-as-languages" id="toc-encoding-problems-as-languages" class="nav-link" data-scroll-target="#encoding-problems-as-languages">Encoding Problems as Languages</a>
+  <ul class="collapse">
+  <li><a href="#why-encoding-matters" id="toc-why-encoding-matters" class="nav-link" data-scroll-target="#why-encoding-matters">Why encoding matters</a></li>
+  <li><a href="#example-encodings" id="toc-example-encodings" class="nav-link" data-scroll-target="#example-encodings">Example encodings</a></li>
+  </ul></li>
+  <li><a href="#describing-algorithms-with-turing-machines" id="toc-describing-algorithms-with-turing-machines" class="nav-link" data-scroll-target="#describing-algorithms-with-turing-machines">Describing Algorithms with Turing Machines</a>
+  <ul class="collapse">
+  <li><a href="#algorithms-and-deciders" id="toc-algorithms-and-deciders" class="nav-link" data-scroll-target="#algorithms-and-deciders">Algorithms and deciders</a></li>
+  <li><a href="#three-levels-of-description" id="toc-three-levels-of-description" class="nav-link" data-scroll-target="#three-levels-of-description">Three levels of description</a></li>
+  <li><a href="#high-level-example-graph-connectedness" id="toc-high-level-example-graph-connectedness" class="nav-link" data-scroll-target="#high-level-example-graph-connectedness">High-level example: graph connectedness</a></li>
+  <li><a href="#high-level-example-primality" id="toc-high-level-example-primality" class="nav-link" data-scroll-target="#high-level-example-primality">High-level example: primality</a></li>
+  <li><a href="#high-level-example-dfa-acceptance" id="toc-high-level-example-dfa-acceptance" class="nav-link" data-scroll-target="#high-level-example-dfa-acceptance">High-level example: DFA acceptance</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check your understanding</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Variants and Universal Turing Machines</h1>
+<p class="subtitle lead">Robustness, enumeration, simulation, and encoding</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-study-turing-machine-variants" class="level2">
+<h2 class="anchored" data-anchor-id="why-study-turing-machine-variants">Why study Turing-machine variants?</h2>
+<p>The standard one-tape deterministic Turing machine is intentionally austere. It is natural to ask whether additional features allow us to compute fundamentally more.</p>
+<p>Examples include:</p>
+<ul>
+<li>extra finite storage;</li>
+<li>multiple tracks on one tape;</li>
+<li>a tape infinite in both directions;</li>
+<li>multiple tapes and tape heads;</li>
+<li>nondeterministic choices;</li>
+<li>multidimensional tapes; and</li>
+<li>several heads scanning one tape.</li>
+</ul>
+<p>For each variant, the proof strategy is the same:</p>
+<blockquote class="blockquote">
+<p>Show that an ordinary Turing machine can simulate every step of the enhanced machine.</p>
+</blockquote>
+<p>If such a simulation exists, the variant recognizes and decides exactly the same languages as the standard model.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section3-2/slides/slide-3.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Common variations of the Turing-machine model.</figcaption>
+</figure>
+</div>
+<p>These features can make algorithms much easier to describe and may change running time dramatically. They do not change <strong>computability</strong>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The phrase “nothing can beat a Turing machine” should be interpreted as a claim about which functions are computable—not about speed. Alternative models can be substantially more efficient, and the equivalence proofs themselves may introduce computational overhead.</p>
+</div>
+</div>
+</section>
+<section id="finite-storage" class="level2">
+<h2 class="anchored" data-anchor-id="finite-storage">Finite storage</h2>
+<p>Suppose a machine has a finite register or finite control memory in addition to its ordinary state. Because the register has only finitely many possible contents, combine the machine’s state with the register value:</p>
+<p><span class="math display">\[
+Q'=Q\times R,
+\]</span></p>
+<p>where <span class="math inline">\(R\)</span> is the finite set of register configurations.</p>
+<p>The additional memory is absorbed into the finite control, so it adds no computational power.</p>
+</section>
+<section id="multiple-tracks" class="level2">
+<h2 class="anchored" data-anchor-id="multiple-tracks">Multiple tracks</h2>
+<p>A multitrack tape treats each cell as containing several aligned components. For example, a two-track cell might contain</p>
+<p><span class="math display">\[
+(a,X),
+\]</span></p>
+<p>where the first track stores an input symbol and the second stores a marker.</p>
+<p>An ordinary one-track TM simulates this by using a product tape alphabet:</p>
+<p><span class="math display">\[
+\Gamma'=\Gamma_1\times\Gamma_2\times\cdots\times\Gamma_k.
+\]</span></p>
+<p>One compound symbol stores all track values for a cell.</p>
+</section>
+<section id="a-tape-infinite-in-both-directions" class="level2">
+<h2 class="anchored" data-anchor-id="a-tape-infinite-in-both-directions">A tape infinite in both directions</h2>
+<p>A standard semi-infinite tape can simulate a tape extending infinitely left and right.</p>
+<p>One encoding interleaves the two sides:</p>
+<pre class="text"><code>0, 1, -1, 2, -2, 3, -3, ...</code></pre>
+<p>Another uses two tracks, with one representing nonnegative positions and the other representing negative positions. The simulator translates each virtual left or right move into movement within the encoding.</p>
+<p>Thus, two-way infinitude changes convenience but not computability.</p>
+</section>
+<section id="multitape-turing-machines" class="level2">
+<h2 class="anchored" data-anchor-id="multitape-turing-machines">Multitape Turing machines</h2>
+<p>A <span class="math inline">\(k\)</span>-tape TM has <span class="math inline">\(k\)</span> tapes and <span class="math inline">\(k\)</span> independently positioned heads. One transition reads all scanned symbols, writes on each tape, moves each head, and changes state.</p>
+<p>A one-tape TM can simulate it by storing all virtual tapes on one physical tape, separated by delimiters. Marked symbols record the locations of the virtual heads.</p>
+<p>To simulate one multitape step, the one-tape machine:</p>
+<ol type="1">
+<li>sweeps across the encoding to discover the symbols under all virtual heads;</li>
+<li>stores this finite tuple in its state;</li>
+<li>sweeps again to update symbols and head markers; and</li>
+<li>expands the encoded region if a virtual tape moves into a previously unused cell.</li>
+</ol>
+<p>The simulation is slower because one virtual step may require several complete tape sweeps, but it computes the same result.</p>
+</section>
+<section id="multihead-and-multidimensional-tapes" class="level2">
+<h2 class="anchored" data-anchor-id="multihead-and-multidimensional-tapes">Multihead and multidimensional tapes</h2>
+<p>Multiple heads can be simulated by marking each virtual head position on one tape. A multidimensional tape can be encoded as a one-dimensional sequence of coordinates and contents.</p>
+<p>The bookkeeping may be elaborate, but every finite local operation can be represented by an ordinary TM. Again, these variants alter efficiency and notation rather than computability.</p>
+</section>
+<section id="nondeterministic-turing-machines" class="level2">
+<h2 class="anchored" data-anchor-id="nondeterministic-turing-machines">Nondeterministic Turing machines</h2>
+<p>A nondeterministic Turing machine may permit several transitions from one state-symbol pair. Its computation on an input forms a tree:</p>
+<ul>
+<li>the root is the initial configuration;</li>
+<li>each child is a possible next configuration; and</li>
+<li>the machine accepts if at least one branch reaches an accepting configuration.</li>
+</ul>
+<p>The central question is whether a deterministic TM can find an accepting branch whenever one exists.</p>
+</section>
+<section id="why-breadth-first-search-is-essential" class="level2">
+<h2 class="anchored" data-anchor-id="why-breadth-first-search-is-essential">Why breadth-first search is essential</h2>
+<p>A depth-first simulation can become trapped forever on one infinite branch even though another branch accepts after only a few steps.</p>
+<p>Breadth-first search avoids this problem by exploring the tree level by level:</p>
+<ol type="1">
+<li>examine all branches of length zero;</li>
+<li>then all branches of length one;</li>
+<li>then all branches of length two; and</li>
+<li>continue until an accepting branch is discovered.</li>
+</ol>
+<p>Because the transition relation has finite branching, every finite accepting path is eventually examined.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section3-2/slides/slide-4.png" class="img-fluid figure-img" style="width:72.0%"></p>
+<figcaption>A deterministic machine can enumerate finite sequences of nondeterministic choices and simulate them fairly.</figcaption>
+</figure>
+</div>
+<p>A multitape description of the simulator might use:</p>
+<ul>
+<li>Tape 1 for the original input;</li>
+<li>Tape 2 for the simulated branch’s working tape; and</li>
+<li>Tape 3 for a finite sequence encoding nondeterministic transition choices.</li>
+</ul>
+<p>The simulator enumerates choice sequences in length-first order, such as</p>
+<pre class="text"><code>ε, 1, 2, 3, 11, 12, 13, 21, 22, 23, ...</code></pre>
+<p>For each sequence, it resets the simulated tape and follows the prescribed choices. If one simulation accepts, the deterministic simulator accepts.</p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\mathcal{L}(\mathrm{NTM})
+=
+\mathcal{L}(\mathrm{DTM})
+\]</span></p>
+<p>for recognizability and decidability.</p>
+<p>Nondeterminism changes complexity—it motivates classes such as <span class="math inline">\(NP\)</span>—but not computability.</p>
+</section>
+<section id="enumerators" class="level1">
+<h1>Enumerators</h1>
+<section id="turing-machines-as-language-generators" class="level2">
+<h2 class="anchored" data-anchor-id="turing-machines-as-language-generators">Turing machines as language generators</h2>
+<p>An <strong>enumerator</strong> is a Turing machine equipped with an output device. It runs without input and prints strings, usually separated by a marker such as <code>#</code>.</p>
+<p>The language enumerated by <span class="math inline">\(E\)</span> is</p>
+<p><span class="math display">\[
+L(E)=\{w:E\text{ eventually prints }w\}.
+\]</span></p>
+<p>An enumerator may:</p>
+<ul>
+<li>run forever;</li>
+<li>print the same string more than once;</li>
+<li>print strings in any order; and</li>
+<li>pause for arbitrarily long periods between outputs.</li>
+</ul>
+<p>If desired, additional bookkeeping can suppress duplicates or sort outputs by length and lexicographic order.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section3-2/slides/slide-5.png" class="img-fluid figure-img" style="width:68.0%"></p>
+<figcaption>A language enumerator prints all strings belonging to a language.</figcaption>
+</figure>
+</div>
+</section>
+<section id="example-enumerating-0n1nnge0" class="level2">
+<h2 class="anchored" data-anchor-id="example-enumerating-0n1nnge0">Example: enumerating <span class="math inline">\(\{0^n1^n:n\ge0\}\)</span></h2>
+<p>An enumerator can maintain a counter <span class="math inline">\(n\)</span> and repeatedly:</p>
+<ol type="1">
+<li>print <span class="math inline">\(n\)</span> copies of <code>0</code>;</li>
+<li>print <span class="math inline">\(n\)</span> copies of <code>1</code>;</li>
+<li>print a separator <code>#</code>;</li>
+<li>increment <span class="math inline">\(n\)</span>; and</li>
+<li>repeat forever.</li>
+</ol>
+<p>Its output begins</p>
+<pre class="text"><code>#01#0011#000111#...</code></pre>
+<p>where the first empty field represents <span class="math inline">\(\varepsilon\)</span>.</p>
+<p>The same idea can enumerate positive integers, prime numbers, syntactically valid programs, proofs in a formal system, or any other effectively generable set.</p>
+</section>
+<section id="recognizers-and-enumerators-are-equivalent" class="level2">
+<h2 class="anchored" data-anchor-id="recognizers-and-enumerators-are-equivalent">Recognizers and enumerators are equivalent</h2>
+<blockquote class="blockquote">
+<p><strong>Theorem.</strong> A language is Turing-recognizable if and only if some enumerator enumerates it.</p>
+</blockquote>
+<p>This is why Turing-recognizable languages have historically been called <strong>recursively enumerable</strong> languages.</p>
+<section id="from-an-enumerator-to-a-recognizer" class="level3">
+<h3 class="anchored" data-anchor-id="from-an-enumerator-to-a-recognizer">From an enumerator to a recognizer</h3>
+<p>Given an enumerator <span class="math inline">\(E\)</span> for <span class="math inline">\(L\)</span>, build a recognizer <span class="math inline">\(M\)</span>:</p>
+<ol type="1">
+<li>on input <span class="math inline">\(w\)</span>, run <span class="math inline">\(E\)</span>;</li>
+<li>compare every printed string with <span class="math inline">\(w\)</span>; and</li>
+<li>accept if <span class="math inline">\(E\)</span> prints <span class="math inline">\(w\)</span>.</li>
+</ol>
+<p>If <span class="math inline">\(w\in L\)</span>, it is eventually printed and accepted. If <span class="math inline">\(w\notin L\)</span>, the recognizer runs forever.</p>
+</section>
+<section id="from-a-recognizer-to-an-enumerator" class="level3">
+<h3 class="anchored" data-anchor-id="from-a-recognizer-to-an-enumerator">From a recognizer to an enumerator</h3>
+<p>Given a recognizer <span class="math inline">\(M\)</span> for <span class="math inline">\(L\)</span>, list all strings</p>
+<p><span class="math display">\[
+s_1,s_2,s_3,\ldots
+\]</span></p>
+<p>and dovetail the simulations:</p>
+<ol type="1">
+<li>run <span class="math inline">\(M\)</span> for one step on <span class="math inline">\(s_1\)</span>;</li>
+<li>run <span class="math inline">\(M\)</span> for two steps on each of <span class="math inline">\(s_1,s_2\)</span>;</li>
+<li>run <span class="math inline">\(M\)</span> for three steps on each of <span class="math inline">\(s_1,s_2,s_3\)</span>;</li>
+<li>continue this diagonal schedule; and</li>
+<li>print a string whenever its simulation accepts.</li>
+</ol>
+<p>Running <span class="math inline">\(M\)</span> to completion on one string before trying the next would fail because a nonmember might cause <span class="math inline">\(M\)</span> to loop forever. Dovetailing gives every simulation continuing attention.</p>
+</section>
+</section>
+<section id="decidable-languages-can-be-enumerated-in-order" class="level2">
+<h2 class="anchored" data-anchor-id="decidable-languages-can-be-enumerated-in-order">Decidable languages can be enumerated in order</h2>
+<p>If <span class="math inline">\(L\)</span> is decidable, enumerate every string in standard length-lexicographic order and run the decider on each. Print precisely those it accepts.</p>
+<p>Because the decider always halts, the outputs appear in the same order. Conversely, if a language can be enumerated in standard order, that ordering can often be used to decide membership: wait until the target appears or until the enumerator passes the point where it could appear.</p>
+</section>
+</section>
+<section id="the-universal-turing-machine" class="level1">
+<h1>The Universal Turing Machine</h1>
+<section id="machines-as-data" class="level2">
+<h2 class="anchored" data-anchor-id="machines-as-data">Machines as data</h2>
+<p>A Turing machine has a finite description:</p>
+<ul>
+<li>a finite set of states;</li>
+<li>finite input and tape alphabets;</li>
+<li>a finite transition table; and</li>
+<li>designated start, accept, and reject states.</li>
+</ul>
+<p>We can encode this description as a string, written</p>
+<p><span class="math display">\[
+\langle M\rangle.
+\]</span></p>
+<p>The pair consisting of a machine and an input is encoded as</p>
+<p><span class="math display">\[
+\langle M,w\rangle.
+\]</span></p>
+<p>Once a machine can be represented as data, another machine can interpret and simulate it.</p>
+</section>
+<section id="definition-of-a-universal-machine" class="level2">
+<h2 class="anchored" data-anchor-id="definition-of-a-universal-machine">Definition of a universal machine</h2>
+<p>A <strong>universal Turing machine</strong> <span class="math inline">\(U\)</span> takes <span class="math inline">\(\langle M,w\rangle\)</span> as input and simulates machine <span class="math inline">\(M\)</span> running on input <span class="math inline">\(w\)</span>.</p>
+<p>Its behavior mirrors the simulated machine:</p>
+<ul>
+<li>if <span class="math inline">\(M\)</span> accepts <span class="math inline">\(w\)</span>, then <span class="math inline">\(U\)</span> accepts <span class="math inline">\(\langle M,w\rangle\)</span>;</li>
+<li>if <span class="math inline">\(M\)</span> rejects <span class="math inline">\(w\)</span>, then <span class="math inline">\(U\)</span> rejects <span class="math inline">\(\langle M,w\rangle\)</span>; and</li>
+<li>if <span class="math inline">\(M\)</span> loops on <span class="math inline">\(w\)</span>, then <span class="math inline">\(U\)</span> also loops.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section3-2/slides/slide-8.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>A universal Turing machine interprets an encoded machine and simulates it on encoded input.</figcaption>
+</figure>
+</div>
+<p>A convenient multitape implementation uses:</p>
+<ul>
+<li>Tape 1 for the encoded transition table of <span class="math inline">\(M\)</span>;</li>
+<li>Tape 2 for <span class="math inline">\(M\)</span>’s simulated tape; and</li>
+<li>Tape 3 for <span class="math inline">\(M\)</span>’s current state.</li>
+</ul>
+<p>For each simulated step, <span class="math inline">\(U\)</span> finds the applicable encoded transition, updates the simulated tape and head, and records the new state.</p>
+</section>
+<section id="why-universality-resembles-a-modern-computer" class="level2">
+<h2 class="anchored" data-anchor-id="why-universality-resembles-a-modern-computer">Why universality resembles a modern computer</h2>
+<p>The universal machine separates a fixed interpreter from a variable encoded program. This is the essential idea behind a <strong>stored-program computer</strong>:</p>
+<ul>
+<li>instructions and data can both be represented in memory;</li>
+<li>one general-purpose machine can execute many different programs; and</li>
+<li>changing the computation does not require rebuilding the hardware.</li>
+</ul>
+<p>A multitape TM can similarly simulate a conventional computer by using tapes for:</p>
+<ul>
+<li>encoded instruction and data memory;</li>
+<li>the current instruction address;</li>
+<li>an operand address; and</li>
+<li>temporary workspace.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section3-2/slides/slide-9.png" class="img-fluid figure-img" style="width:69.0%"></p>
+<figcaption>A Turing machine can model the program, memory, addresses, and working storage of a general-purpose computer.</figcaption>
+</figure>
+</div>
+<p>The universal TM is a conceptual ancestor of interpreters, virtual machines, emulators, and general-purpose programmable computers.</p>
+</section>
+</section>
+<section id="encoding-problems-as-languages" class="level1">
+<h1>Encoding Problems as Languages</h1>
+<section id="why-encoding-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-encoding-matters">Why encoding matters</h2>
+<p>A Turing machine receives a string, but many computational problems concern structured objects:</p>
+<ul>
+<li>graphs;</li>
+<li>trees;</li>
+<li>automata;</li>
+<li>grammars;</li>
+<li>equations; or</li>
+<li>polynomials.</li>
+</ul>
+<p>To process such an object, choose a finite representation. We write <span class="math inline">\(\langle X\rangle\)</span> for the encoding of object <span class="math inline">\(X\)</span>.</p>
+<p>A decision problem then becomes a language. For graph connectedness:</p>
+<p><span class="math display">\[
+CONNECTED
+=
+\{\langle G\rangle:G\text{ is a connected graph}\}.
+\]</span></p>
+<p>A decider accepts valid encodings with the property and rejects valid encodings without it. The algorithm should also specify what happens on malformed encodings—usually reject.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section3-2/slides/slide-10.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Structured problems must be encoded as strings before a Turing machine can process them.</figcaption>
+</figure>
+</div>
+</section>
+<section id="example-encodings" class="level2">
+<h2 class="anchored" data-anchor-id="example-encodings">Example encodings</h2>
+<section id="graph" class="level3">
+<h3 class="anchored" data-anchor-id="graph">Graph</h3>
+<p>Number the vertices and encode an adjacency matrix or edge list, together with delimiters separating fields.</p>
+</section>
+<section id="binary-tree" class="level3">
+<h3 class="anchored" data-anchor-id="binary-tree">Binary tree</h3>
+<p>Use a recursive preorder encoding with a special marker for an empty child, or number nodes and list their child relationships.</p>
+</section>
+<section id="finite-automaton" class="level3">
+<h3 class="anchored" data-anchor-id="finite-automaton">Finite automaton</h3>
+<p>Encode the state set, alphabet, transition table, start state, and accepting states.</p>
+</section>
+<section id="context-free-grammar" class="level3">
+<h3 class="anchored" data-anchor-id="context-free-grammar">Context-free grammar</h3>
+<p>Encode variables, terminals, the start variable, and each production with separators.</p>
+</section>
+<section id="polynomial" class="level3">
+<h3 class="anchored" data-anchor-id="polynomial">Polynomial</h3>
+<p>Encode each coefficient and exponent in a fixed positional or delimited format.</p>
+<p>The exact format is usually less important than three properties:</p>
+<ol type="1">
+<li>every valid object has a finite encoding;</li>
+<li>the encoding can be parsed effectively; and</li>
+<li>the represented operations can be performed algorithmically.</li>
+</ol>
+<p>Reasonable encodings generally change running time only by polynomial factors and do not change decidability.</p>
+</section>
+</section>
+</section>
+<section id="describing-algorithms-with-turing-machines" class="level1">
+<h1>Describing Algorithms with Turing Machines</h1>
+<section id="algorithms-and-deciders" class="level2">
+<h2 class="anchored" data-anchor-id="algorithms-and-deciders">Algorithms and deciders</h2>
+<p>An <strong>algorithm</strong> is a finite, unambiguous procedure that halts on every valid input and produces the required result.</p>
+<p>In the TM model, an algorithm corresponds to a <strong>decider</strong>. If a decider exists for a decision problem, the problem is decidable.</p>
+<p>A recognizer that may loop on negative instances captures partial computational information but is not a terminating decision algorithm.</p>
+</section>
+<section id="three-levels-of-description" class="level2">
+<h2 class="anchored" data-anchor-id="three-levels-of-description">Three levels of description</h2>
+<p>A Turing machine can be specified at several levels.</p>
+<section id="formal-description" class="level3">
+<h3 class="anchored" data-anchor-id="formal-description">Formal description</h3>
+<p>List every transition in <span class="math inline">\(\delta\)</span>. This is precise but becomes unreadable for large machines.</p>
+</section>
+<section id="implementation-level-description" class="level3">
+<h3 class="anchored" data-anchor-id="implementation-level-description">Implementation-level description</h3>
+<p>Describe how the head moves and how the tape is used, often in state-oriented pseudocode.</p>
+</section>
+<section id="high-level-description" class="level3">
+<h3 class="anchored" data-anchor-id="high-level-description">High-level description</h3>
+<p>Give an algorithm resembling ordinary pseudocode. It must still:</p>
+<ul>
+<li>define the input encoding;</li>
+<li>specify the major computational steps;</li>
+<li>state when to accept and reject; and</li>
+<li>make clear why every branch halts.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section3-2/slides/slide-12.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Three levels for specifying a Turing machine or algorithm.</figcaption>
+</figure>
+</div>
+<p>For decidability proofs, a clear high-level description is usually preferable to hundreds of low-level transitions.</p>
+</section>
+</section>
+<section id="high-level-example-graph-connectedness" class="level2">
+<h2 class="anchored" data-anchor-id="high-level-example-graph-connectedness">High-level example: graph connectedness</h2>
+<p>Input: an encoded undirected graph <span class="math inline">\(\langle G\rangle\)</span>.</p>
+<ol type="1">
+<li>Verify that the input is a valid graph encoding; reject otherwise.</li>
+<li>Mark one vertex.</li>
+<li>Repeatedly mark every unmarked vertex adjacent to a marked vertex.</li>
+<li>When a complete pass adds no new marks, accept if every vertex is marked; otherwise reject.</li>
+</ol>
+<p>The procedure halts because each productive pass marks at least one previously unmarked vertex and the graph has finitely many vertices.</p>
+</section>
+<section id="high-level-example-primality" class="level2">
+<h2 class="anchored" data-anchor-id="high-level-example-primality">High-level example: primality</h2>
+<p>Input: a positive integer <span class="math inline">\(n\)</span>.</p>
+<ol type="1">
+<li>Reject malformed inputs and values below two.</li>
+<li>For each integer <span class="math inline">\(d\)</span> from <span class="math inline">\(2\)</span> through <span class="math inline">\(\lfloor\sqrt n\rfloor\)</span>, test whether <span class="math inline">\(d\)</span> divides <span class="math inline">\(n\)</span>.</li>
+<li>Reject if a divisor is found.</li>
+<li>Accept otherwise.</li>
+</ol>
+<p>This need not be the fastest primality algorithm to establish decidability. The loop has a finite bound, so it always halts.</p>
+</section>
+<section id="high-level-example-dfa-acceptance" class="level2">
+<h2 class="anchored" data-anchor-id="high-level-example-dfa-acceptance">High-level example: DFA acceptance</h2>
+<p>Define</p>
+<p><span class="math display">\[
+A_{DFA}
+=
+\{\langle B,w\rangle:B\text{ is a DFA that accepts }w\}.
+\]</span></p>
+<p>A decider:</p>
+<ol type="1">
+<li>checks that <span class="math inline">\(\langle B,w\rangle\)</span> is a valid encoding;</li>
+<li>simulates <span class="math inline">\(B\)</span> on <span class="math inline">\(w\)</span> one symbol at a time; and</li>
+<li>accepts if the final state is accepting, otherwise rejects.</li>
+</ol>
+<p>The simulation always halts after exactly <span class="math inline">\(|w|\)</span> DFA transitions.</p>
+<p>This style—encode a machine and input, simulate the machine, then inspect the outcome—will recur throughout decidability theory.</p>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>Turing machines can be used to:</p>
+<ul>
+<li>recognize languages;</li>
+<li>decide languages;</li>
+<li>compute partial and total functions;</li>
+<li>implement reusable computational subroutines;</li>
+<li>enumerate sets;</li>
+<li>encode structured mathematical objects; and</li>
+<li>simulate other machines, including encoded Turing machines.</li>
+</ul>
+<p>Two distinctions remain central:</p>
+<ul>
+<li>A <strong>decider</strong> halts on every input.</li>
+<li>A <strong>recognizer</strong> may run forever on inputs outside its language.</li>
+</ul>
+<p>Machine variants make algorithms easier to express, but standard simulation arguments show that they do not expand the class of computable problems.</p>
+</section>
+<section id="check-your-understanding" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h2>
+<ol type="1">
+<li>Why does a multitrack tape add no computational power?</li>
+<li>Why can depth-first search fail when simulating an NTM?</li>
+<li>What does dovetailing accomplish in the recognizer-to-enumerator proof?</li>
+<li>Why are Turing-recognizable languages called recursively enumerable?</li>
+<li>What does <span class="math inline">\(\langle M,w\rangle\)</span> represent?</li>
+<li>How does a universal TM resemble a stored-program computer?</li>
+<li>Why must a high-level decidability proof explain termination?</li>
+<li>Which aspects of a Turing-machine variant may change even when computability does not?</li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.56">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Pushdown Automata</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./logo.png" alt="" class="navbar-logo">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-syllabus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Syllabus</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-syllabus">    
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./pushdown.html">Pushdown Automata</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dfa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finite Automata</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nondeterminism.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nondeterminism</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regularexpressions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Regular Expressions</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nonregular.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonregular Languages</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contextfreegrammar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Context-Free Grammars</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pushdown.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Pushdown Automata</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#from-finite-automata-to-pushdown-automata" id="toc-from-finite-automata-to-pushdown-automata" class="nav-link active" data-scroll-target="#from-finite-automata-to-pushdown-automata">From finite automata to pushdown automata</a></li>
+  <li><a href="#pda-overview" id="toc-pda-overview" class="nav-link" data-scroll-target="#pda-overview">PDA overview</a></li>
+  <li><a href="#formal-definition" id="toc-formal-definition" class="nav-link" data-scroll-target="#formal-definition">Formal definition</a></li>
+  <li><a href="#reading-a-transition" id="toc-reading-a-transition" class="nav-link" data-scroll-target="#reading-a-transition">Reading a transition</a></li>
+  <li><a href="#recognizing-anbnnge0" id="toc-recognizing-anbnnge0" class="nav-link" data-scroll-target="#recognizing-anbnnge0">Recognizing <span class="math inline">\(\{a^nb^n:n\ge0\}\)</span></a></li>
+  <li><a href="#recognizing-wwr" id="toc-recognizing-wwr" class="nav-link" data-scroll-target="#recognizing-wwr">Recognizing <span class="math inline">\(\{w\#w^R\}\)</span></a></li>
+  <li><a href="#balanced-braces" id="toc-balanced-braces" class="nav-link" data-scroll-target="#balanced-braces">Balanced braces</a></li>
+  <li><a href="#why-palindromes-require-guessing" id="toc-why-palindromes-require-guessing" class="nav-link" data-scroll-target="#why-palindromes-require-guessing">Why palindromes require guessing</a></li>
+  <li><a href="#equal-or-unequal-symbol-counts" id="toc-equal-or-unequal-symbol-counts" class="nav-link" data-scroll-target="#equal-or-unequal-symbol-counts">Equal or unequal symbol counts</a></li>
+  <li><a href="#deterministic-and-nondeterministic-pdas" id="toc-deterministic-and-nondeterministic-pdas" class="nav-link" data-scroll-target="#deterministic-and-nondeterministic-pdas">Deterministic and nondeterministic PDAs</a></li>
+  <li><a href="#from-a-cfg-to-a-pda" id="toc-from-a-cfg-to-a-pda" class="nav-link" data-scroll-target="#from-a-cfg-to-a-pda">From a CFG to a PDA</a></li>
+  <li><a href="#cfg-to-pda-example" id="toc-cfg-to-pda-example" class="nav-link" data-scroll-target="#cfg-to-pda-example">CFG-to-PDA example</a></li>
+  <li><a href="#why-the-construction-works" id="toc-why-the-construction-works" class="nav-link" data-scroll-target="#why-the-construction-works">Why the construction works</a></li>
+  <li><a href="#from-a-pda-to-a-cfg" id="toc-from-a-pda-to-a-cfg" class="nav-link" data-scroll-target="#from-a-pda-to-a-cfg">From a PDA to a CFG</a></li>
+  <li><a href="#every-regular-language-is-context-free" id="toc-every-regular-language-is-context-free" class="nav-link" data-scroll-target="#every-regular-language-is-context-free">Every regular language is context-free</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check your understanding</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Pushdown Automata</h1>
+<p class="subtitle lead">Finite-state control with a stack</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="from-finite-automata-to-pushdown-automata" class="level2">
+<h2 class="anchored" data-anchor-id="from-finite-automata-to-pushdown-automata">From finite automata to pushdown automata</h2>
+<p>A finite automaton has a fixed amount of memory encoded in its state. A <strong>pushdown automaton</strong> (PDA) augments finite-state control with a <strong>stack</strong> whose depth can grow with the input.</p>
+<p>This single addition allows a PDA to recognize patterns that require unbounded nesting or matching, including:</p>
+<ul>
+<li><span class="math inline">\(\{a^nb^n:n\ge0\}\)</span>;</li>
+<li>balanced parentheses or braces;</li>
+<li>strings of the form <span class="math inline">\(w\#w^R\)</span>; and</li>
+<li>palindromes.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-2/slides/slide-3.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>A pushdown automaton combines finite-state control with stack operations.</figcaption>
+</figure>
+</div>
+<p>The stack is deliberately restricted:</p>
+<ul>
+<li>the machine may inspect only its top symbol;</li>
+<li>it may push a symbol onto the top;</li>
+<li>it may pop the top symbol; and</li>
+<li>it cannot directly inspect symbols deeper in the stack.</li>
+</ul>
+<p>This <strong>last-in, first-out</strong> memory is less flexible than the general memory of a Turing machine, but more powerful than finite state alone.</p>
+</section>
+<section id="pda-overview" class="level2">
+<h2 class="anchored" data-anchor-id="pda-overview">PDA overview</h2>
+<p>A PDA has:</p>
+<ul>
+<li>a finite set of states;</li>
+<li>a finite input alphabet;</li>
+<li>a finite stack alphabet;</li>
+<li>a transition relation, usually nondeterministic;</li>
+<li>a start state; and</li>
+<li>an acceptance condition.</li>
+</ul>
+<p>There are two standard acceptance conventions:</p>
+<ol type="1">
+<li><strong>Acceptance by final state:</strong> after consuming the entire input, at least one computation is in an accepting state.</li>
+<li><strong>Acceptance by empty stack:</strong> after consuming the entire input, at least one computation has emptied its stack.</li>
+</ol>
+<p>These conventions recognize the same class of languages. A construction can convert a PDA using either convention into an equivalent PDA using the other.</p>
+</section>
+<section id="formal-definition" class="level2">
+<h2 class="anchored" data-anchor-id="formal-definition">Formal definition</h2>
+<p>Using the convention in the original lecture, a nondeterministic PDA is a six-tuple</p>
+<p><span class="math display">\[
+P=(Q,\Sigma,\Gamma,\delta,q_0,F),
+\]</span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(Q\)</span> is a finite set of states;</li>
+<li><span class="math inline">\(\Sigma\)</span> is the input alphabet;</li>
+<li><span class="math inline">\(\Gamma\)</span> is the stack alphabet;</li>
+<li><span class="math inline">\(\delta\)</span> is the transition function;</li>
+<li><span class="math inline">\(q_0\in Q\)</span> is the start state; and</li>
+<li><span class="math inline">\(F\subseteq Q\)</span> is the set of accepting states.</li>
+</ul>
+<p>Let</p>
+<p><span class="math display">\[
+\Sigma_\varepsilon=\Sigma\cup\{\varepsilon\},
+\qquad
+\Gamma_\varepsilon=\Gamma\cup\{\varepsilon\}.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+\delta:
+Q\times\Sigma_\varepsilon\times\Gamma_\varepsilon
+\rightarrow
+\mathcal{P}(Q\times\Gamma_\varepsilon).
+\]</span></p>
+<p>Because the output is a set, the machine may have multiple possible moves.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Many textbooks define a PDA as a seven-tuple <span class="math inline">\((Q,\Sigma,\Gamma,\delta,q_0,Z_0,F)\)</span>, where <span class="math inline">\(Z_0\)</span> is an explicit initial stack symbol. The lecture’s convention instead begins with an empty stack and pushes a bottom marker such as <code>$</code> in an initial transition. The models are equivalent.</p>
+</div>
+</div>
+</section>
+<section id="reading-a-transition" class="level2">
+<h2 class="anchored" data-anchor-id="reading-a-transition">Reading a transition</h2>
+<p>A transition depends on three inputs:</p>
+<ol type="1">
+<li>the current state;</li>
+<li>an input symbol—or <span class="math inline">\(\varepsilon\)</span> if no input is consumed; and</li>
+<li>a stack symbol to pop—or <span class="math inline">\(\varepsilon\)</span> if nothing is popped.</li>
+</ol>
+<p>It produces:</p>
+<ol type="1">
+<li>a new state; and</li>
+<li>a stack symbol to push—or <span class="math inline">\(\varepsilon\)</span> if nothing is pushed.</li>
+</ol>
+<p>For example,</p>
+<p><span class="math display">\[
+(q_2,A)\in\delta(q_1,a,\varepsilon)
+\]</span></p>
+<p>means:</p>
+<ul>
+<li>in state <span class="math inline">\(q_1\)</span>;</li>
+<li>consume <code>a</code> from the input;</li>
+<li>pop nothing;</li>
+<li>move to <span class="math inline">\(q_2\)</span>; and</li>
+<li>push <span class="math inline">\(A\)</span> onto the stack.</li>
+</ul>
+<p>The corresponding edge label may be written</p>
+<pre class="text"><code>a, ε → A</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-2/slides/slide-5.png" class="img-fluid figure-img" style="width:72.0%"></p>
+<figcaption>The anatomy of a PDA transition label.</figcaption>
+</figure>
+</div>
+<p>If no transition applies to the current state, next input symbol, and stack top, that computation branch <strong>crashes</strong> and rejects.</p>
+</section>
+<section id="recognizing-anbnnge0" class="level2">
+<h2 class="anchored" data-anchor-id="recognizing-anbnnge0">Recognizing <span class="math inline">\(\{a^nb^n:n\ge0\}\)</span></h2>
+<p>The PDA uses the stack to remember how many <code>a</code>s have appeared.</p>
+<ol type="1">
+<li>Push one marker <code>+</code> for each <code>a</code>.</li>
+<li>When the first <code>b</code> arrives, enter a second state.</li>
+<li>Pop one <code>+</code> for each <code>b</code>.</li>
+<li>Accept only when the input has ended and every marker has been removed.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-2/slides/slide-6.png" class="img-fluid figure-img" style="width:72.0%"></p>
+<figcaption>A PDA for matching a block of <code>a</code>s with an equally long block of <code>b</code>s.</figcaption>
+</figure>
+</div>
+<p>Using <code>$</code> as a bottom-of-stack marker, the essential transitions are:</p>
+<p><span class="math display">\[
+\delta(q_0,\varepsilon,\varepsilon)\ni(q_1,\$),
+\]</span></p>
+<p><span class="math display">\[
+\delta(q_1,a,\varepsilon)\ni(q_1,+),
+\]</span></p>
+<p><span class="math display">\[
+\delta(q_1,b,+)\ni(q_2,\varepsilon),
+\]</span></p>
+<p><span class="math display">\[
+\delta(q_2,b,+)\ni(q_2,\varepsilon),
+\]</span></p>
+<p><span class="math display">\[
+\delta(q_2,\varepsilon,\$)\ni(q_3,\varepsilon).
+\]</span></p>
+<p>State <span class="math inline">\(q_3\)</span> is accepting. The empty string may be handled by making <span class="math inline">\(q_0\)</span> accepting or by adding an appropriate empty-input path.</p>
+<section id="why-malformed-strings-fail" class="level3">
+<h3 class="anchored" data-anchor-id="why-malformed-strings-fail">Why malformed strings fail</h3>
+<ul>
+<li>A leading <code>b</code> has no <code>+</code> to pop.</li>
+<li>An <code>a</code> after the machine enters the <code>b</code> phase has no transition.</li>
+<li>Too many <code>b</code>s exhaust the markers too soon.</li>
+<li>Too few <code>b</code>s leave markers on the stack when the input ends.</li>
+</ul>
+<p>The stack provides precisely the unbounded counter-like memory a DFA lacks.</p>
+</section>
+</section>
+<section id="recognizing-wwr" class="level2">
+<h2 class="anchored" data-anchor-id="recognizing-wwr">Recognizing <span class="math inline">\(\{w\#w^R\}\)</span></h2>
+<p>The separator <code>#</code> tells the machine exactly where the first half ends.</p>
+<p>Use three phases:</p>
+<ul>
+<li><span class="math inline">\(q_1\)</span>: before <code>#</code>, push each input symbol;</li>
+<li><span class="math inline">\(q_2\)</span>: after <code>#</code>, match each symbol against the stack top and pop it; and</li>
+<li><span class="math inline">\(q_3\)</span>: accept after the input ends and the bottom marker is reached.</li>
+</ul>
+<p>For alphabet <span class="math inline">\(\{a,b\}\)</span>, the transitions include:</p>
+<p><span class="math display">\[
+\delta(q_0,\varepsilon,\varepsilon)\ni(q_1,\$),
+\]</span></p>
+<p><span class="math display">\[
+\delta(q_1,a,\varepsilon)\ni(q_1,a),
+\qquad
+\delta(q_1,b,\varepsilon)\ni(q_1,b),
+\]</span></p>
+<p><span class="math display">\[
+\delta(q_1,\#,\varepsilon)\ni(q_2,\varepsilon),
+\]</span></p>
+<p><span class="math display">\[
+\delta(q_2,a,a)\ni(q_2,\varepsilon),
+\qquad
+\delta(q_2,b,b)\ni(q_2,\varepsilon),
+\]</span></p>
+<p><span class="math display">\[
+\delta(q_2,\varepsilon,\$)\ni(q_3,\varepsilon).
+\]</span></p>
+<p>There is deliberately no transition for a mismatch such as reading <code>a</code> while <code>b</code> is on top. That branch crashes.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-2/slides/slide-10.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>The transition specification for a PDA recognizing <span class="math inline">\(w\#w^R\)</span>.</figcaption>
+</figure>
+</div>
+</section>
+<section id="balanced-braces" class="level2">
+<h2 class="anchored" data-anchor-id="balanced-braces">Balanced braces</h2>
+<p>A PDA can recognize balanced braces deterministically:</p>
+<ul>
+<li>push <code>{</code> when reading an opening brace;</li>
+<li>pop <code>{</code> when reading a closing brace;</li>
+<li>reject if a closing brace appears without a matching opening brace; and</li>
+<li>accept only if the input ends with no unmatched opening braces.</li>
+</ul>
+<p>The stack stores the set of currently unmatched opening braces. Nesting depth may grow without bound, but only the most recently opened brace must be matched next.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-2/slides/slide-12.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>A PDA specification for balanced braces.</figcaption>
+</figure>
+</div>
+<p>Care is required when mixing <span class="math inline">\(\varepsilon\)</span>-moves with deterministic behavior. If both an input-consuming transition and an <span class="math inline">\(\varepsilon\)</span>-transition are available for the same state and stack top, the machine is nondeterministic.</p>
+</section>
+<section id="why-palindromes-require-guessing" class="level2">
+<h2 class="anchored" data-anchor-id="why-palindromes-require-guessing">Why palindromes require guessing</h2>
+<p>For</p>
+<p><span class="math display">\[
+\{w\#w^R:w\in\Sigma^*\},
+\]</span></p>
+<p>the separator tells the PDA when to switch from pushing to popping.</p>
+<p>For an unmarked even-length palindrome</p>
+<p><span class="math display">\[
+\{ww^R:w\in\Sigma^*\},
+\]</span></p>
+<p>the midpoint is not marked. The PDA must <strong>guess</strong> when the first half ends:</p>
+<ol type="1">
+<li>push symbols while reading a possible first half;</li>
+<li>nondeterministically switch to a matching state without consuming input;</li>
+<li>match the remaining symbols against the stack; and</li>
+<li>accept when the input and stored first half end together.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-2/slides/slide-13.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>A nondeterministic PDA for even-length palindromes.</figcaption>
+</figure>
+</div>
+<p>For palindromes of either parity, the machine needs three possible choices near the midpoint:</p>
+<ul>
+<li>the next symbol begins the second half of an even-length palindrome;</li>
+<li>the current symbol still belongs to the first half; or</li>
+<li>the current symbol is the unpaired middle of an odd-length palindrome.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-2/slides/slide-14.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>A PDA can nondeterministically choose among even and odd midpoint possibilities.</figcaption>
+</figure>
+</div>
+<p>Nondeterminism lets the PDA explore every possible midpoint. The input is accepted if one guess produces a complete match.</p>
+</section>
+<section id="equal-or-unequal-symbol-counts" class="level2">
+<h2 class="anchored" data-anchor-id="equal-or-unequal-symbol-counts">Equal or unequal symbol counts</h2>
+<p>The language of strings containing equal numbers of <code>a</code>s and <code>b</code>s is context-free even when the symbols may appear in any order.</p>
+<p>One stack strategy stores the current unmatched excess:</p>
+<ul>
+<li>when reading <code>a</code>, cancel a stored <code>b</code> if possible; otherwise push <code>a</code>;</li>
+<li>when reading <code>b</code>, cancel a stored <code>a</code> if possible; otherwise push <code>b</code>; and</li>
+<li>accept when the input ends with no unmatched symbols.</li>
+</ul>
+<p>The stack holds only one kind of unmatched symbol at a time. Its height represents the absolute difference between the counts.</p>
+<p>For strings with more <code>a</code>s than <code>b</code>s, a related construction must accept exactly when at least one unmatched <code>a</code> remains after the input. This can be implemented deterministically by using the state to record which kind of symbol currently occupies the stack and carefully handling transitions when the final marker of one kind is canceled.</p>
+</section>
+<section id="deterministic-and-nondeterministic-pdas" class="level2">
+<h2 class="anchored" data-anchor-id="deterministic-and-nondeterministic-pdas">Deterministic and nondeterministic PDAs</h2>
+<p>Nondeterminism did not increase the expressive power of finite automata:</p>
+<p><span class="math display">\[
+\mathrm{DFA}=\mathrm{NFA}.
+\]</span></p>
+<p>For pushdown automata, the situation is different. Nondeterministic PDAs recognize all context-free languages, while deterministic PDAs recognize the smaller class of deterministic context-free languages.</p>
+<p>For example:</p>
+<ul>
+<li><span class="math inline">\(\{w\#w^R\}\)</span> is deterministic because <code>#</code> identifies the midpoint;</li>
+<li>unmarked palindromes require nondeterministically guessing the midpoint; and</li>
+<li>many programming-language grammars are intentionally designed to allow deterministic parsing.</li>
+</ul>
+<p>Thus, nondeterminism genuinely increases the recognition power of PDAs.</p>
+</section>
+<section id="from-a-cfg-to-a-pda" class="level2">
+<h2 class="anchored" data-anchor-id="from-a-cfg-to-a-pda">From a CFG to a PDA</h2>
+<blockquote class="blockquote">
+<p><strong>Theorem.</strong> Every context-free language is recognized by some nondeterministic PDA.</p>
+</blockquote>
+<p>Given a CFG</p>
+<p><span class="math display">\[
+G=(V,\Sigma,R,S),
+\]</span></p>
+<p>construct a PDA that simulates a derivation on its stack.</p>
+<section id="invariant" class="level3">
+<h3 class="anchored" data-anchor-id="invariant">Invariant</h3>
+<p>At every stage, the stack contains the portion of a possible derived string that the machine still expects to match. The PDA nondeterministically chooses productions and checks terminal symbols against the actual input.</p>
+</section>
+<section id="construction" class="level3">
+<h3 class="anchored" data-anchor-id="construction">Construction</h3>
+<p>Use three states:</p>
+<ul>
+<li><span class="math inline">\(q_0\)</span> initializes the stack;</li>
+<li><span class="math inline">\(q_1\)</span> performs the simulation; and</li>
+<li><span class="math inline">\(q_2\)</span> accepts.</li>
+</ul>
+<p>With <code>$</code> as the bottom marker:</p>
+<ol type="1">
+<li><p>Push the start variable above <code>$</code>:</p>
+<p><span class="math display">\[
+\delta(q_0,\varepsilon,\varepsilon)\ni(q_1,S\$).
+\]</span></p></li>
+<li><p>For every grammar production <span class="math inline">\(A\rightarrow\alpha\)</span>, add an <span class="math inline">\(\varepsilon\)</span>-transition that replaces <span class="math inline">\(A\)</span> on the stack by <span class="math inline">\(\alpha\)</span>:</p>
+<p><span class="math display">\[
+\delta(q_1,\varepsilon,A)\ni(q_1,\alpha).
+\]</span></p></li>
+<li><p>For each terminal <span class="math inline">\(a\in\Sigma\)</span>, match it against the input and pop it:</p>
+<p><span class="math display">\[
+\delta(q_1,a,a)\ni(q_1,\varepsilon).
+\]</span></p></li>
+<li><p>When only the bottom marker remains and the input is exhausted, enter the accepting state:</p>
+<p><span class="math display">\[
+\delta(q_1,\varepsilon,\$)\ni(q_2,\varepsilon).
+\]</span></p></li>
+</ol>
+<p>If the implementation treats the left end of the pushed string as the stack top, it may need to push the right-hand side in reverse order. This is a representation detail, not a change to the construction’s logic.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-2/slides/slide-18.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>The standard three-state construction converting a CFG into a PDA.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="cfg-to-pda-example" class="level2">
+<h2 class="anchored" data-anchor-id="cfg-to-pda-example">CFG-to-PDA example</h2>
+<p>Consider</p>
+<p><span class="math display">\[
+S\rightarrow aSc\mid T,
+\]</span></p>
+<p><span class="math display">\[
+T\rightarrow\varepsilon\mid aTb.
+\]</span></p>
+<p>The grammar generates</p>
+<p><span class="math display">\[
+L(G)=\{a^{i+j}b^jc^i:i,j\ge0\}.
+\]</span></p>
+<p>The PDA includes one expansion transition for each production:</p>
+<p><span class="math display">\[
+\delta(q_1,\varepsilon,S)
+\ni
+(q_1,aSc), (q_1,T),
+\]</span></p>
+<p><span class="math display">\[
+\delta(q_1,\varepsilon,T)
+\ni
+(q_1,\varepsilon), (q_1,aTb).
+\]</span></p>
+<p>It also includes terminal-matching transitions:</p>
+<p><span class="math display">\[
+\delta(q_1,a,a)\ni(q_1,\varepsilon),
+\]</span></p>
+<p><span class="math display">\[
+\delta(q_1,b,b)\ni(q_1,\varepsilon),
+\]</span></p>
+<p><span class="math display">\[
+\delta(q_1,c,c)\ni(q_1,\varepsilon).
+\]</span></p>
+<p>For input <code>aabc</code>, one successful branch chooses</p>
+<p><span class="math display">\[
+S\Rightarrow aSc\Rightarrow aTc\Rightarrow aaTbc\Rightarrow aabc.
+\]</span></p>
+<p>The PDA makes the same nondeterministic production choices on its stack and then consumes matching terminals.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-2/slides/slide-19.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Grammar productions encoded as PDA stack-replacement transitions.</figcaption>
+</figure>
+</div>
+</section>
+<section id="why-the-construction-works" class="level2">
+<h2 class="anchored" data-anchor-id="why-the-construction-works">Why the construction works</h2>
+<p>The proof shows</p>
+<p><span class="math display">\[
+L(G)=L(P).
+\]</span></p>
+<p>Both inclusions are required:</p>
+<ul>
+<li>If <span class="math inline">\(G\)</span> derives <span class="math inline">\(w\)</span>, the PDA can choose the corresponding production transitions and then match every terminal, so <span class="math inline">\(w\in L(P)\)</span>.</li>
+<li>If the PDA accepts <span class="math inline">\(w\)</span>, its stack-replacement choices correspond to grammar productions, yielding a derivation of <span class="math inline">\(w\)</span>, so <span class="math inline">\(w\in L(G)\)</span>.</li>
+</ul>
+<p>Nondeterminism is essential because the PDA must choose among all productions for the variable currently on top of the stack.</p>
+</section>
+<section id="from-a-pda-to-a-cfg" class="level2">
+<h2 class="anchored" data-anchor-id="from-a-pda-to-a-cfg">From a PDA to a CFG</h2>
+<p>The reverse construction is more technical but is also possible:</p>
+<blockquote class="blockquote">
+<p>For every PDA <span class="math inline">\(P\)</span>, there is a CFG <span class="math inline">\(G\)</span> such that <span class="math inline">\(L(G)=L(P)\)</span>.</p>
+</blockquote>
+<p>The standard proof first normalizes the PDA and then creates variables representing computations that move between pairs of states while removing designated stack symbols. Grammar productions compose these smaller computations.</p>
+<p>Together, the two constructions establish</p>
+<p><span class="math display">\[
+\mathcal{L}(\mathrm{CFG})
+=
+\mathcal{L}(\mathrm{PDA})
+=
+\mathrm{CFL}.
+\]</span></p>
+<p>CFGs and nondeterministic PDAs are therefore equally powerful descriptions of the context-free languages.</p>
+</section>
+<section id="every-regular-language-is-context-free" class="level2">
+<h2 class="anchored" data-anchor-id="every-regular-language-is-context-free">Every regular language is context-free</h2>
+<p>A DFA can be viewed as a PDA that never changes or inspects its stack. Therefore every regular language is context-free:</p>
+<p><span class="math display">\[
+\mathrm{REG}\subseteq\mathrm{CFL}.
+\]</span></p>
+<p>The inclusion is proper because a PDA can recognize languages such as <span class="math inline">\(\{a^nb^n:n\ge0\}\)</span>, which no finite automaton can recognize.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/section2-2/slides/slide-20.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>CFGs and PDAs are equivalent in power; a DFA is a PDA whose stack is unused.</figcaption>
+</figure>
+</div>
+</section>
+<section id="check-your-understanding" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h2>
+<ol type="1">
+<li>What information can a stack retain that a DFA state cannot?</li>
+<li>What do the three inputs to a PDA transition represent?</li>
+<li>Why does <span class="math inline">\(\{w\#w^R\}\)</span> not require guessing the midpoint?</li>
+<li>Why do unmarked palindromes require nondeterminism?</li>
+<li>How does the CFG-to-PDA construction simulate a derivation?</li>
+<li>Why does the proof of CFG–PDA equivalence require both inclusions?</li>
+<li>Why are nondeterministic PDAs more powerful than deterministic PDAs even though NFAs and DFAs are equivalent?</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
