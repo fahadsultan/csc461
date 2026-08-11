@@ -1,4 +1,0 @@
----
-title: "Intractability"
-toc: true
----

@@ -1,4 +1,0 @@
----
-title: "Reducibility"
-toc: true
----

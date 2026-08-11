@@ -4,37 +4,53 @@ project:
 
 website:
   favicon: favicon.png
-  title: ""
   navbar:
     logo: logo.png
     background: dark
+    search: true
     left:
       - href: index.qmd
         text: Home
       - about.qmd
+      - sidebar:syllabus
   sidebar:
-    - id: test
-      title: "Test"
-      background: dark
+    - id: syllabus
+      title: "Syllabus"
+      background: light
       collapse-level: 2
       contents:
+        - syllabus/about.qmd
+        - syllabus/grading.qmd
+        - syllabus/academic_success.md
+        - syllabus/textbook.md
+        - syllabus/integrity.md
+        - syllabus/mental_health.md
+        - syllabus/accomodations.md
+        - syllabus/title_9.md
+        - syllabus/aipolicy.qmd
+    - id: content
+      background: "#2d2d2d"
+      style: "floating"
+      search: true
+      contents:
+        - href: index.qmd
+          text: Home
         - about.qmd
         - intro.md
-        - section: 
-          href: automata.md
-          contents: 
-          - regularlanguages.md
-          - contextfree.md
-        - section: 
-          href: computabilitytheory.md
-          contents: 
-          - churchturing.md
-          - decidability.md
-          - reducability.md
-        - section: 
-          href: complexitytheory.md
-          contents: 
-          - intractability.md
+        - dfa.qmd
+        - nondeterminism.qmd
+        - regularexpressions.md
+        - nonregular.md
+        - contextfreegrammar.qmd
+        - pushdown.qmd
+        - contextfreelanguages.md
+        - turingmachines.md
+        - universalturing.md
+        - decidable.md
+        - undecidability.md
+        - undecidableproblems.md
+        - timecomplexity.md
+
 format:
   html:
     theme:
